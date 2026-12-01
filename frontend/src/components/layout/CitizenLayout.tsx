@@ -128,7 +128,7 @@ export function CitizenLayout() {
       <footer className="mt-8 border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-2xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            CivicLens X · Indore Urban Intelligence. Demo access only — this portal is not authenticated.
+            Civic Lens · Indore Urban Intelligence. Demo access only — this portal is not authenticated.
           </p>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>OSM boundary & roads</span>
@@ -184,7 +184,7 @@ export function CitizenLayout() {
             className="mt-1 flex items-center gap-2.5 rounded-md px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
           >
             <HelpCircle className="h-4 w-4" />
-            How to use CivicLens X
+            How to use Civic Lens
           </Link>
           <Link to="/" className="mt-1 px-3 py-2 text-xs text-muted-foreground hover:text-foreground">
             Exit to portal selection

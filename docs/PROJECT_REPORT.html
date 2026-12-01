@@ -1,0 +1,3182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivicLens X — Detailed Project Report</title>
+<style>
+:root { --ink: #111827; --muted: #4b5563; --line: #d1d5db; --accent: #0f766e; }
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; color: var(--ink); background: #fff;
+  font-family: "Georgia", "Cambria", "Times New Roman", serif;
+  font-size: 10.6pt; line-height: 1.55;
+}
+h1, h2, h3, h4 {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #0b3b36; line-height: 1.22;
+}
+h1 { font-size: 22pt; margin: 0 0 10pt; padding-bottom: 6pt; border-bottom: 2.2pt solid var(--accent); page-break-before: always; }
+h1:first-of-type { page-break-before: avoid; font-size: 34pt; border-bottom: none; margin-top: 26mm; letter-spacing: -0.5pt; }
+h1 + h2 { font-size: 17pt; color: #115e59; margin-top: 2pt; }
+h2 { font-size: 14pt; margin: 18pt 0 6pt; page-break-after: avoid; }
+h3 { font-size: 11.6pt; margin: 14pt 0 4pt; page-break-after: avoid; }
+h4 { font-size: 10.6pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 7pt; text-align: justify; }
+ul, ol { margin: 0 0 8pt 18pt; padding: 0; }
+li { margin-bottom: 3pt; }
+strong { color: #0b3b36; }
+a { color: #0f766e; text-decoration: none; word-break: break-word; }
+hr { border: none; border-top: 1pt solid var(--line); margin: 16pt 0; }
+blockquote {
+  margin: 10pt 0; padding: 8pt 12pt; background: #f0fdfa;
+  border-left: 3.5pt solid var(--accent); color: #134e4a;
+}
+blockquote p { margin: 0; }
+table {
+  width: 100%; border-collapse: collapse; margin: 8pt 0 12pt;
+  font-family: "Segoe UI", Arial, sans-serif; font-size: 8.6pt; line-height: 1.35;
+}
+thead { display: table-header-group; }
+th, td { border: 0.6pt solid #cbd5e1; padding: 4pt 5pt; vertical-align: top; text-align: left; }
+th { background: #e6fffb; color: #0b3b36; font-weight: 600; }
+tr { page-break-inside: avoid; }
+tbody tr:nth-child(even) { background: #f8fafc; }
+pre {
+  background: #f6f8fa; border: 0.6pt solid #d8dee4; border-radius: 3pt;
+  padding: 7pt 8pt; margin: 8pt 0 11pt; overflow: hidden;
+  font-family: "Cascadia Mono", "Consolas", monospace; font-size: 8.1pt; line-height: 1.4;
+  white-space: pre-wrap; word-break: break-word; page-break-inside: avoid;
+}
+code { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 8.6pt; background: #f1f5f9; padding: 0 2pt; border-radius: 2pt; }
+pre code { background: none; padding: 0; font-size: inherit; }
+pre.mermaid { background: #ffffff; border: 0.6pt solid #d8dee4; text-align: center; padding: 10pt; }
+pre.mermaid svg { max-width: 100%; height: auto; }
+h1, h2, h3, table, pre, blockquote, img { break-inside: avoid; }
+</style>
+</head>
+<body>
+<h1 id="civiclens-x">CivicLens X</h1>
+<h2 id="a-predictive-urban-intelligence-platform-for-indore">A Predictive Urban Intelligence Platform for Indore</h2>
+<p><strong>Detailed Project Report</strong></p>
+<hr />
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project title</td>
+<td>CivicLens X — Predictive Urban Intelligence for Indore</td>
+</tr>
+<tr>
+<td>Submitted by</td>
+<td><code>&lt;Student Name&gt;</code></td>
+</tr>
+<tr>
+<td>Roll number</td>
+<td><code>&lt;Roll Number&gt;</code></td>
+</tr>
+<tr>
+<td>Course</td>
+<td><code>&lt;B.Tech / BCA / MCA / M.Tech — branch&gt;</code></td>
+</tr>
+<tr>
+<td>Semester / year</td>
+<td><code>&lt;Semester&gt;</code></td>
+</tr>
+<tr>
+<td>Academic session</td>
+<td><code>&lt;2026–27&gt;</code></td>
+</tr>
+<tr>
+<td>Project guide</td>
+<td><code>&lt;Guide Name&gt;</code></td>
+</tr>
+<tr>
+<td>Department</td>
+<td><code>&lt;Department Name&gt;</code></td>
+</tr>
+<tr>
+<td>College / institute</td>
+<td><code>&lt;College Name&gt;</code></td>
+</tr>
+<tr>
+<td>University</td>
+<td><code>&lt;University Name&gt;</code></td>
+</tr>
+<tr>
+<td>Repository</td>
+<td><a href="https://github.com/DKP-RGB/civiclens-x">https://github.com/DKP-RGB/civiclens-x</a></td>
+</tr>
+<tr>
+<td>Report date</td>
+<td>27 November 2026</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>How to use this document.</strong> Everything below describes the actual implementation in the
+repository. Replace the placeholders above and in the certificate/declaration pages, insert
+your own screenshots where the report marks <em>Figure placeholder</em>, and adjust the formatting
+to your university's template. Technical claims are deliberately conservative: the report
+never claims a trained model or measured accuracy, because neither exists.</p>
+</blockquote>
+<hr />
+<h1 id="certificate">Certificate</h1>
+<p>This is to certify that <code>&lt;Student Name&gt;</code>, bearing roll number <code>&lt;Roll Number&gt;</code>, has
+satisfactorily completed the project entitled <strong>"CivicLens X — A Predictive Urban
+Intelligence Platform for Indore"</strong> under my supervision, in partial fulfilment of the
+requirements for the award of the degree of <code>&lt;Degree&gt;</code> in <code>&lt;Branch&gt;</code> from <code>&lt;University&gt;</code>
+during the academic session <code>&lt;2026–27&gt;</code>.</p>
+<p>The work embodied in this report is original and has been carried out by the candidate. It
+has not been submitted elsewhere for the award of any other degree or diploma.</p>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project Guide</strong></td>
+<td><strong>Head of Department</strong></td>
+</tr>
+<tr>
+<td><code>&lt;Guide Name&gt;</code></td>
+<td><code>&lt;HOD Name&gt;</code></td>
+</tr>
+<tr>
+<td>Signature: ____________</td>
+<td>Signature: ____________</td>
+</tr>
+<tr>
+<td>Date: ____________</td>
+<td>Date: ____________</td>
+</tr>
+</tbody>
+</table>
+<p><strong>External Examiner:</strong> ____________________  <strong>Date:</strong> ____________</p>
+<hr />
+<h1 id="declaration">Declaration</h1>
+<p>I hereby declare that the project report entitled <strong>"CivicLens X — A Predictive Urban
+Intelligence Platform for Indore"</strong> is a record of my own work carried out under the
+guidance of <code>&lt;Guide Name&gt;</code>. All sources of data, code libraries, public datasets and
+photographs used are acknowledged in the References and Attribution sections. This report
+has not been submitted, in whole or in part, to any other university or institute for the
+award of any degree or diploma.</p>
+<p>Place: <code>&lt;City&gt;</code>
+Date: <code>&lt;Date&gt;</code></p>
+<p><strong><code>&lt;Student Name&gt;</code></strong>
+<code>&lt;Roll Number&gt;</code></p>
+<hr />
+<h1 id="acknowledgement">Acknowledgement</h1>
+<p>I sincerely thank my project guide, <code>&lt;Guide Name&gt;</code>, for the continuous guidance, technical
+review and honest feedback that shaped this project. I am grateful to the Department of
+<code>&lt;Department&gt;</code> and <code>&lt;College Name&gt;</code> for providing the laboratory facilities and academic
+environment needed to complete the work.</p>
+<p>I also acknowledge the maintainers of the open datasets and tools that make this project
+possible: OpenStreetMap contributors, Open-Meteo, Copernicus DEM, Wikimedia Commons,
+OpenFreeMap, FastAPI, React, MapLibre and the wider open-source community. Their work is
+used under the licences listed in the References section.</p>
+<p>Finally, I thank my family and friends for their encouragement throughout the project.</p>
+<p><strong><code>&lt;Student Name&gt;</code></strong></p>
+<hr />
+<h1 id="abstract">Abstract</h1>
+<p>Indian cities generate a large volume of civic information every day, but that information
+is fragmented. Citizens report potholes and waterlogging on social media or through
+helplines; municipal departments maintain separate work orders; weather and terrain data sit
+in scientific archives; and construction updates appear in news reports. None of these
+sources is joined to the others, so a citizen cannot see why a road floods every monsoon and
+an engineer cannot easily prioritise the next drain repair.</p>
+<p><strong>CivicLens X</strong> is a two-portal, Indore-only prototype that joins these fragments into one
+transparent workflow. The citizen portal lets a resident report an issue with a photograph,
+category and map location, follow the complaint through a five-stage lifecycle, and see the
+relative risk of their locality. The authority portal provides a city-wide risk overview, a
+future risk map, a per-cell explanation explorer, an infrastructure view, a rainfall
+what-if simulator, a preventive action queue and complaint management.</p>
+<p>The system is built as a React + TypeScript single-page application with MapLibre maps and
+Recharts charts, backed by a FastAPI + SQLAlchemy service on SQLite. It uses only free,
+keyless services. Real inputs include the OpenStreetMap city boundary and road/waterway
+network, the Copernicus DEM, OSM land-use polygons, live Open-Meteo weather, Wikimedia
+Commons photographs and sourced city-project dates. The city is divided into <strong>1,887 grid
+cells of 250 m</strong>, grouped into <strong>20 localities</strong>.</p>
+<p>Two scoring components are deliberately kept separate. The older screens use an
+<strong>illustrative logistic scorer</strong> built to make the interface testable. The live city layer
+uses <strong><code>hydro-screening-0.2</code></strong>, a physically based terrain-wetness screening index that
+combines a D8 flow-accumulation topographic wetness index (TWI) computed from the real DEM
+with OSM built-up share, waterway proximity, road density and a live rainfall nowcast. Both
+are labelled as model output. Neither is a trained machine-learning model, because no
+verified, open Indore waterlogging label set exists; the report therefore makes <strong>no
+accuracy claim</strong>. Instead of inventing metrics, the project documents exactly what is real,
+what is derived, what is simulated and what remains future work.</p>
+<p><strong>Keywords:</strong> urban intelligence, waterlogging, GIS, topographic wetness index, OpenStreetMap,
+Open-Meteo, civic complaints, FastAPI, React, MapLibre, Indore.</p>
+<hr />
+<h1 id="table-of-contents">Table of Contents</h1>
+<ol>
+<li><a href="#1-introduction">Introduction</a></li>
+<li><a href="#2-problem-statement-and-objectives">Problem Statement and Objectives</a></li>
+<li><a href="#3-background-and-literature">Background and Literature</a></li>
+<li><a href="#4-system-analysis">System Analysis</a></li>
+<li><a href="#5-requirements-specification">Requirements Specification</a></li>
+<li><a href="#6-system-design-and-architecture">System Design and Architecture</a></li>
+<li><a href="#7-data-sources-and-provenance">Data Sources and Provenance</a></li>
+<li><a href="#8-data-pipeline-and-datasets">Data Pipeline and Datasets</a></li>
+<li><a href="#9-database-design">Database Design</a></li>
+<li><a href="#10-predictive-models">Predictive Models</a></li>
+<li><a href="#11-api-design">API Design</a></li>
+<li><a href="#12-frontend-design-and-implementation">Frontend Design and Implementation</a></li>
+<li><a href="#13-complaint-management-lifecycle">Complaint Management Lifecycle</a></li>
+<li><a href="#14-implementation-and-deployment">Implementation and Deployment</a></li>
+<li><a href="#15-testing-and-validation">Testing and Validation</a></li>
+<li><a href="#16-results-and-discussion">Results and Discussion</a></li>
+<li><a href="#17-limitations">Limitations</a></li>
+<li><a href="#18-future-work">Future Work</a></li>
+<li><a href="#19-conclusion">Conclusion</a></li>
+<li><a href="#20-references">References</a></li>
+<li><a href="#21-appendices">Appendices</a></li>
+</ol>
+<hr />
+<h1 id="1-introduction">1. Introduction</h1>
+<h2 id="11-overview">1.1 Overview</h2>
+<p>CivicLens X is a predictive urban intelligence prototype for <strong>Indore, Madhya Pradesh</strong>. It
+has two audiences and therefore two portals:</p>
+<ul>
+<li><strong>Citizens</strong> report civic problems, track their resolution and understand local risk.</li>
+<li><strong>Authorities</strong> see the city as a grid of risk, inspect why a location scores high, test
+  rainfall scenarios, plan preventive work and manage complaints.</li>
+</ul>
+<p>The project is intentionally restricted to Indore. Every dataset, grid cell, locality and
+photograph belongs to the city; the application rejects or ignores locations outside the
+study boundary. This keeps the work verifiable and avoids the common student-project mistake
+of claiming national coverage from a single-city prototype.</p>
+<h2 id="12-background">1.2 Background</h2>
+<p>Indore is one of India's largest cities and has repeatedly ranked highly in national
+cleanliness surveys. It is also a rapidly growing city with a dense core, expanding suburbs,
+a metro network under phased construction and a monsoon season that exposes drainage
+bottlenecks. Urban waterlogging is rarely caused by rainfall alone. It results from the
+interaction of:</p>
+<ul>
+<li>low-lying terrain and natural drainage lines;</li>
+<li>the share of built-up, impervious surface;</li>
+<li>the capacity and condition of stormwater drains;</li>
+<li>the intensity and duration of rainfall;</li>
+<li>the accumulation of waste in drains; and</li>
+<li>historical patterns of repeated flooding.</li>
+</ul>
+<p>A useful civic system must connect these factors to the complaints citizens actually file.
+CivicLens X is an attempt to build that connection with open data and transparent methods,
+rather than a black-box model trained on invented labels.</p>
+<h2 id="13-motivation">1.3 Motivation</h2>
+<p>The motivation came from three observations:</p>
+<ol>
+<li><strong>Citizen reports are rich but isolated.</strong> A photograph of a flooded road contains
+   location and time information, but it is rarely joined to terrain or rainfall data.</li>
+<li><strong>Dashboards often hide their assumptions.</strong> Many "smart city" demos show confident
+   percentages without explaining the formula, the data source or the uncertainty. That is
+   misleading in a domain where decisions affect public safety.</li>
+<li><strong>Open data is now sufficient for honest screening.</strong> OpenStreetMap, Copernicus DEM and
+   Open-Meteo provide enough real information to build a physically meaningful screening
+   index, even when labelled flood records are unavailable.</li>
+</ol>
+<p>The project therefore optimises for <strong>transparency over impressive-looking numbers</strong>.</p>
+<h2 id="14-the-study-area">1.4 The study area</h2>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>City</td>
+<td>Indore, Madhya Pradesh, India</td>
+</tr>
+<tr>
+<td>Boundary source</td>
+<td>OpenStreetMap relation <code>16636427</code> (ODbL 1.0)</td>
+</tr>
+<tr>
+<td>Analysis grid</td>
+<td>250 m × 250 m cells</td>
+</tr>
+<tr>
+<td>Total cells</td>
+<td>1,887</td>
+</tr>
+<tr>
+<td>Localities</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Terrain</td>
+<td>Copernicus DEM GLO-90, sampled via Open-Meteo</td>
+</tr>
+<tr>
+<td>Coordinate reference</td>
+<td>WGS 84 (EPSG:4326)</td>
+</tr>
+<tr>
+<td>Time zone</td>
+<td>India Standard Time, fixed UTC+05:30</td>
+</tr>
+</tbody>
+</table>
+<p>The 20 localities used for grouping are: Rajwada, Palasia, Vijay Nagar, Bhawarkuan, Sudama
+Nagar, Annapurna Road, Khajrana, Nanda Nagar, Malharganj, Juni Indore, Scheme 78, Silicon
+City, Airport Road, MR-10, Mhow Naka, Vallabh Nagar, Tilak Nagar, Pipliyahana, Bengali
+Square and Bicholi Mardana.</p>
+<h2 id="15-contributions">1.5 Contributions</h2>
+<p>The project makes the following concrete contributions:</p>
+<ol>
+<li>A <strong>reproducible geospatial pipeline</strong> that converts an OSM boundary into a 250 m grid
+   with elevation, slope, road density, waterway distance and land-use shares.</li>
+<li>A <strong>two-portal civic workflow</strong> with real complaint persistence, a five-stage status
+   model, department routing and a timeline.</li>
+<li>A <strong>physically based screening index</strong> that uses D8 flow accumulation and TWI on the real
+   DEM, combined with live rainfall.</li>
+<li>A <strong>live city page</strong> that shows current weather, a 24-hour rain forecast, the risk
+   surface, sourced construction projects and licensed photographs.</li>
+<li>A <strong>provenance layer</strong> that labels every number as verified public data, derived data,
+   simulated data or model output.</li>
+<li>An <strong>honest evaluation</strong>: 36 automated backend tests, a passing production build and
+   documented manual verification, with no fabricated accuracy metrics.</li>
+</ol>
+<h2 id="16-organisation-of-the-report">1.6 Organisation of the report</h2>
+<p>Chapter 2 defines the problem and objectives. Chapters 3–5 cover background, system analysis
+and requirements. Chapters 6–9 describe architecture, data, pipeline and database. Chapter
+10 explains both scoring models in detail. Chapters 11–14 cover the API, frontend,
+complaint lifecycle and deployment. Chapters 15–16 present testing and results. Chapters
+17–19 discuss limitations, future work and conclusions.</p>
+<hr />
+<h1 id="2-problem-statement-and-objectives">2. Problem Statement and Objectives</h1>
+<h2 id="21-problem-statement">2.1 Problem statement</h2>
+<blockquote>
+<p>Indore's civic data is fragmented across citizen reports, municipal work orders, weather
+feeds, terrain maps and news updates. There is no single, transparent system that (a) lets
+a citizen report and follow an issue, (b) shows which 250 m cells are physically prone to
+waterlogging under current rainfall, and (c) explains the factors behind each score
+without pretending to have a trained model where none exists.</p>
+</blockquote>
+<h2 id="22-research-questions">2.2 Research questions</h2>
+<ol>
+<li>Can open, keyless data sources support a useful city-scale waterlogging screening index?</li>
+<li>How can a civic reporting workflow be joined to a geospatial risk surface without
+   overstating model confidence?</li>
+<li>What is the minimum architecture needed to demonstrate the idea credibly in a college
+   project, while leaving a clean path to a trained model later?</li>
+</ol>
+<h2 id="23-objectives">2.3 Objectives</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Objective</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O1</td>
+<td>Build a reproducible 250 m analysis grid for Indore from OSM and DEM data</td>
+<td>Achieved</td>
+</tr>
+<tr>
+<td>O2</td>
+<td>Implement a citizen portal for reporting, tracking and locality risk</td>
+<td>Achieved</td>
+</tr>
+<tr>
+<td>O3</td>
+<td>Implement an authority portal for risk, explanation, simulation and complaints</td>
+<td>Achieved</td>
+</tr>
+<tr>
+<td>O4</td>
+<td>Persist complaints and timeline events in a real database with an API</td>
+<td>Achieved</td>
+</tr>
+<tr>
+<td>O5</td>
+<td>Ingest real weather, land-use and construction data with provenance</td>
+<td>Achieved</td>
+</tr>
+<tr>
+<td>O6</td>
+<td>Implement a physically based screening index using TWI and live rainfall</td>
+<td>Achieved</td>
+</tr>
+<tr>
+<td>O7</td>
+<td>Expose live city data (weather, risk, photos, works) in a graphics-first page</td>
+<td>Achieved</td>
+</tr>
+<tr>
+<td>O8</td>
+<td>Label real, derived, simulated and model-output data everywhere</td>
+<td>Achieved</td>
+</tr>
+<tr>
+<td>O9</td>
+<td>Test the backend and verify the frontend build and key pages</td>
+<td>Achieved</td>
+</tr>
+<tr>
+<td>O10</td>
+<td>Train and validate a supervised model on verified Indore labels</td>
+<td><strong>Not achieved — data unavailable</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Objective O10 is reported honestly as blocked. Training on the 316 synthetic incidents would
+produce meaningless metrics, so the project does not do it. This decision is discussed in
+Chapter 10.</p>
+<h2 id="24-scope">2.4 Scope</h2>
+<p><strong>In scope</strong></p>
+<ul>
+<li>Indore city boundary only.</li>
+<li>250 m grid analysis.</li>
+<li>Waterlogging and road-deterioration risk categories.</li>
+<li>Citizen reporting with photo, category, description and map location.</li>
+<li>Complaint lifecycle and authority management.</li>
+<li>Live weather, terrain-wetness screening, sourced works and licensed photos.</li>
+<li>Local development and optional Docker deployment.</li>
+</ul>
+<p><strong>Out of scope</strong></p>
+<ul>
+<li>Real authentication, user accounts or role-based access control.</li>
+<li>Integration with live Indore Municipal Corporation (IMC) systems.</li>
+<li>Real-time sensor telemetry or CCTV analytics.</li>
+<li>Trained ML with verified accuracy.</li>
+<li>Native mobile applications.</li>
+<li>Any city other than Indore.</li>
+<li>Legal or operational use of the risk scores.</li>
+</ul>
+<h2 id="25-expected-outcomes">2.5 Expected outcomes</h2>
+<p>A working, demonstrable prototype that a citizen can use to file and follow a complaint, an
+authority user can use to inspect risk and plan action, and an examiner can audit for data
+provenance and methodological honesty.</p>
+<hr />
+<h1 id="3-background-and-literature">3. Background and Literature</h1>
+<h2 id="31-urban-waterlogging">3.1 Urban waterlogging</h2>
+<p>Urban waterlogging occurs when rainfall intensity exceeds the capacity of drainage and
+infiltration. Key controls are terrain slope, contributing upslope area, impervious cover,
+drain condition and rainfall duration. In Indian cities, encroachment on natural drains and
+solid-waste blockage are additional causes. A screening system therefore needs at least a
+terrain term, a land-cover term, a drainage-proximity term and a rainfall term.</p>
+<h2 id="32-terrain-analysis-d8-and-twi">3.2 Terrain analysis: D8 and TWI</h2>
+<p>The <strong>D8 algorithm</strong> assigns each raster cell a flow direction toward its steepest
+downslope neighbour among the eight surrounding cells. Flow accumulation counts how many
+upslope cells drain into each cell. The <strong>Topographic Wetness Index</strong> is defined as:</p>
+<pre><code class="language-text">TWI = ln(a / tan β)
+</code></pre>
+<p>where <code>a</code> is the upslope contributing area per unit contour length and <code>β</code> is the local
+slope angle. Higher TWI means flatter, lower, wetter ground with a large contributing area.
+TWI is a standard descriptor in hydrology and terrain analysis; it is not a trained model.
+CivicLens X computes it directly from the real DEM grid.</p>
+<h2 id="33-screening-models-versus-supervised-learning">3.3 Screening models versus supervised learning</h2>
+<p>A supervised flood model needs labelled examples: locations and times where waterlogging was
+independently verified. Such labels are scarce, proprietary or inconsistent for Indian
+cities. Training on synthetic incidents would leak the generator's assumptions into the
+"model" and produce circular metrics. A physically based screening index is the correct
+intermediate step: it encodes domain knowledge, is inspectable and can later be calibrated
+when labels become available.</p>
+<h2 id="34-civic-reporting-platforms">3.4 Civic reporting platforms</h2>
+<p>Existing municipal helplines and portals accept complaints but rarely connect them to
+terrain or weather. Civic technology projects often visualise complaints on a map but stop
+at description. CivicLens X adds a risk surface and an explanation layer, while keeping the
+complaint workflow as the primary citizen interaction.</p>
+<h2 id="35-open-geospatial-data">3.5 Open geospatial data</h2>
+<ul>
+<li><strong>OpenStreetMap (OSM)</strong> provides the city boundary, roads, waterways and land-use polygons
+  under the ODbL licence.</li>
+<li><strong>Copernicus DEM GLO-90</strong> provides elevation; it is accessed through Open-Meteo's elevation
+  API and used under CC-BY 4.0.</li>
+<li><strong>Open-Meteo</strong> provides historical, forecast and live weather without an API key.</li>
+<li><strong>Wikimedia Commons</strong> provides licensed photographs with author and licence metadata.</li>
+</ul>
+<p>The project uses these sources precisely because they are free, keyless and citable.</p>
+<hr />
+<h1 id="4-system-analysis">4. System Analysis</h1>
+<h2 id="41-existing-system-and-gaps">4.1 Existing system and gaps</h2>
+<table>
+<thead>
+<tr>
+<th>Existing approach</th>
+<th>Strength</th>
+<th>Gap addressed by CivicLens X</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Municipal helpline / portal</td>
+<td>Official complaint intake</td>
+<td>No link to terrain, rainfall or cell-level risk</td>
+</tr>
+<tr>
+<td>Social media reports</td>
+<td>Fast, photographic</td>
+<td>No structure, location normalisation or status tracking</td>
+</tr>
+<tr>
+<td>Weather apps</td>
+<td>Accurate rainfall</td>
+<td>No street-level or cell-level interpretation</td>
+</tr>
+<tr>
+<td>Smart-city dashboards</td>
+<td>Attractive visuals</td>
+<td>Often opaque, simulated or vendor-locked</td>
+</tr>
+<tr>
+<td>Research flood models</td>
+<td>Scientific rigour</td>
+<td>Rarely usable by citizens or small teams</td>
+</tr>
+</tbody>
+</table>
+<h2 id="42-proposed-system">4.2 Proposed system</h2>
+<p>A single web application with a role-selection landing page and two portals, backed by a
+FastAPI service. The system:</p>
+<ol>
+<li>normalises every report to a 250 m grid cell and a locality;</li>
+<li>stores the complaint and its timeline in SQLite;</li>
+<li>computes a risk surface from terrain, land use and live rainfall;</li>
+<li>explains the contributing factors for any cell;</li>
+<li>shows real city context (weather, works, photos) on a live page; and</li>
+<li>labels the provenance of every data layer.</li>
+</ol>
+<h2 id="43-feasibility-study">4.3 Feasibility study</h2>
+<h3 id="technical-feasibility">Technical feasibility</h3>
+<p>The stack is entirely open source and runs on a normal laptop. The heaviest computation —
+D8 flow accumulation over 1,887 cells — is trivial and cached in memory. MapLibre renders
+the grid in the browser. No GPU, paid API or cloud account is required.</p>
+<h3 id="economic-feasibility">Economic feasibility</h3>
+<p>Zero recurring cost. All data sources are free and keyless. The only optional paid service
+is a future Gemini key for natural-language explanations, and the system is designed to work
+without it.</p>
+<h3 id="operational-feasibility">Operational feasibility</h3>
+<p>The interface uses plain language and a guide page. A citizen needs only a category, a
+description and a map pin. An authority user sees familiar concepts: risk, complaints,
+departments and actions.</p>
+<h3 id="ethical-and-legal-feasibility">Ethical and legal feasibility</h3>
+<ul>
+<li>No personal data is required beyond an optional name and phone number in the demo.</li>
+<li>No authentication is claimed; the portals are role-selection demos.</li>
+<li>Photographs are attributed with author and licence.</li>
+<li>The system explicitly states that scores are not validated and must not drive real
+  decisions.</li>
+<li>No proprietary or personal data is scraped.</li>
+</ul>
+<h2 id="44-risk-analysis">4.4 Risk analysis</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overpass API unavailable</td>
+<td>High</td>
+<td>Construction layer empty</td>
+<td>Retry mirrors; treat empty response as failure; show "no sites stored yet"</td>
+</tr>
+<tr>
+<td>Open-Meteo unavailable</td>
+<td>Medium</td>
+<td>No live weather</td>
+<td>Cached last response; UI shows offline state</td>
+</tr>
+<tr>
+<td>Commons has no local defect photos</td>
+<td>Certain</td>
+<td>Photos not defect-specific</td>
+<td>Curated Indore street set, explicitly labelled city-wide</td>
+</tr>
+<tr>
+<td>Misinterpretation of risk scores</td>
+<td>Medium</td>
+<td>Wrong decisions</td>
+<td>Model card, disclaimers, "not validated" labels</td>
+</tr>
+<tr>
+<td>No verified labels</td>
+<td>Certain</td>
+<td>No trained model</td>
+<td>Physically based screening index; document the gap</td>
+</tr>
+<tr>
+<td>Browser-only state in older screens</td>
+<td>Medium</td>
+<td>Data not shared</td>
+<td>API-backed complaints for new flows; documented limitation</td>
+</tr>
+<tr>
+<td>Basemap network failure</td>
+<td>Medium</td>
+<td>Blank map</td>
+<td>Plain background fallback keeps the risk grid visible</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="5-requirements-specification">5. Requirements Specification</h1>
+<h2 id="51-functional-requirements-citizen">5.1 Functional requirements — citizen</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CF1</td>
+<td>Select the citizen portal from a role-selection landing page</td>
+</tr>
+<tr>
+<td>CF2</td>
+<td>View a personalised dashboard with local risk and recent complaints</td>
+</tr>
+<tr>
+<td>CF3</td>
+<td>Report an issue with category, title, description, address, map location and optional photo</td>
+</tr>
+<tr>
+<td>CF4</td>
+<td>See the report geo-tagged to a grid cell and locality</td>
+</tr>
+<tr>
+<td>CF5</td>
+<td>View all personal complaints with status and priority</td>
+</tr>
+<tr>
+<td>CF6</td>
+<td>Open a complaint and see its full timeline</td>
+</tr>
+<tr>
+<td>CF7</td>
+<td>View locality-level risk and contributing factors</td>
+</tr>
+<tr>
+<td>CF8</td>
+<td>Read plain-language explanations of risk percentages and data labels</td>
+</tr>
+</tbody>
+</table>
+<h2 id="52-functional-requirements-authority">5.2 Functional requirements — authority</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AF1</td>
+<td>View a city-wide risk overview with headline counts</td>
+</tr>
+<tr>
+<td>AF2</td>
+<td>View a future risk map over the 250 m grid</td>
+</tr>
+<tr>
+<td>AF3</td>
+<td>Explore any cell and see why it scores high or low</td>
+</tr>
+<tr>
+<td>AF4</td>
+<td>View drainage and road asset context</td>
+</tr>
+<tr>
+<td>AF5</td>
+<td>Run a rainfall what-if simulation</td>
+</tr>
+<tr>
+<td>AF6</td>
+<td>View and prioritise preventive actions</td>
+</tr>
+<tr>
+<td>AF7</td>
+<td>List, filter and search complaints</td>
+</tr>
+<tr>
+<td>AF8</td>
+<td>Update complaint status, priority and notes</td>
+</tr>
+<tr>
+<td>AF9</td>
+<td>View a live data-health page for ingestion runs</td>
+</tr>
+<tr>
+<td>AF10</td>
+<td>View live weather, risk surface, works and photos on <code>/city</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="53-non-functional-requirements">5.3 Non-functional requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usability</td>
+<td>Plain-language labels; no unexplained acronyms</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Grid surface responds in well under a second once loaded; live weather cached 5 minutes</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Graceful fallback when any external service fails</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Runs on Windows, Linux or macOS with Python 3.12 and Node 20+</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Typed frontend, typed API schemas, modular services, lint and tests</td>
+</tr>
+<tr>
+<td>Transparency</td>
+<td>Every data layer labelled real / derived / simulated / model output</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Keyboard-reachable controls, ARIA labels on maps, sufficient contrast</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>No secrets committed; CORS restricted to configured origins</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>SQLite for the demo; <code>DATABASE_URL</code> can point to PostgreSQL</td>
+</tr>
+</tbody>
+</table>
+<h2 id="54-hardware-requirements">5.4 Hardware requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Minimum</th>
+<th>Recommended</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>Dual-core</td>
+<td>Quad-core</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>4 GB</td>
+<td>8 GB</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>2 GB free</td>
+<td>5 GB free</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>1280 × 720</td>
+<td>1920 × 1080</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Required for live data and basemap</td>
+<td>Broadband</td>
+</tr>
+</tbody>
+</table>
+<h2 id="55-software-requirements">5.5 Software requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend framework</td>
+<td>React</td>
+<td>19.3</td>
+</tr>
+<tr>
+<td>Build tool</td>
+<td>Vite</td>
+<td>8.3</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>TypeScript</td>
+<td>7.0</td>
+</tr>
+<tr>
+<td>Styling</td>
+<td>Tailwind CSS</td>
+<td>3.4.17</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>React Router</td>
+<td>7.18</td>
+</tr>
+<tr>
+<td>Maps</td>
+<td>MapLibre GL JS</td>
+<td>6.19</td>
+</tr>
+<tr>
+<td>Charts</td>
+<td>Recharts</td>
+<td>3.11</td>
+</tr>
+<tr>
+<td>Icons</td>
+<td>Lucide React</td>
+<td>1.77</td>
+</tr>
+<tr>
+<td>Backend framework</td>
+<td>FastAPI</td>
+<td>0.115.6</td>
+</tr>
+<tr>
+<td>ASGI server</td>
+<td>Uvicorn</td>
+<td>0.34.0</td>
+</tr>
+<tr>
+<td>ORM</td>
+<td>SQLAlchemy</td>
+<td>2.0.36</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Pydantic</td>
+<td>2.10.4</td>
+</tr>
+<tr>
+<td>HTTP client</td>
+<td>HTTPX</td>
+<td>0.28.1</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>SQLite</td>
+<td>Bundled with Python</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>CPython</td>
+<td>3.12.4</td>
+</tr>
+<tr>
+<td>Linting</td>
+<td>Ruff (backend), Oxlint (frontend)</td>
+<td>Current</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>pytest</td>
+<td>Current</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="6-system-design-and-architecture">6. System Design and Architecture</h1>
+<h2 id="61-high-level-architecture">6.1 High-level architecture</h2>
+<pre class="mermaid">flowchart LR
+    subgraph Browser[&quot;Browser — React SPA&quot;]
+        L[Landing / role select] --&gt; C[Citizen portal]
+        L --&gt; A[Authority portal]
+        L --&gt; P[Live city pulse]
+        C --&gt; M[MapLibre + Recharts]
+        A --&gt; M
+        P --&gt; M
+    end
+
+    subgraph API[&quot;FastAPI service&quot;]
+        R1[Complaints router]
+        R2[Risk router]
+        R3[Live / city / media routers]
+        R4[Weather / ingestion routers]
+        S1[Risk services]
+        S2[Hydrology + susceptibility]
+        S3[Commons + city services]
+    end
+
+    subgraph Data[&quot;Data layer&quot;]
+        DB[(SQLite)]
+        J[Bundled JSON datasets]
+        CACHE[In-memory TTL cache]
+    end
+
+    subgraph External[&quot;External free services&quot;]
+        OM[Open-Meteo]
+        OSM[Overpass / OSM]
+        WC[Wikimedia Commons]
+        OFM[OpenFreeMap tiles]
+    end
+
+    C --&gt; R1
+    A --&gt; R1
+    A --&gt; R2
+    P --&gt; R3
+    R1 --&gt; DB
+    R2 --&gt; S1
+    R2 --&gt; S2
+    S1 --&gt; J
+    S2 --&gt; J
+    R3 --&gt; S3
+    R3 --&gt; CACHE
+    S2 --&gt; CACHE
+    S3 --&gt; WC
+    R3 --&gt; OM
+    R4 --&gt; OM
+    R4 --&gt; OSM
+    M --&gt; OFM
+</pre>
+<h2 id="62-component-responsibilities">6.2 Component responsibilities</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frontend/src/pages</code></td>
+<td>Route-level screens for landing, city, citizen and authority</td>
+</tr>
+<tr>
+<td><code>frontend/src/components</code></td>
+<td>Layout, map, charts, domain badges, UI primitives</td>
+</tr>
+<tr>
+<td><code>frontend/src/lib</code></td>
+<td>API client, hooks, risk scorer, formatting utilities</td>
+</tr>
+<tr>
+<td><code>frontend/src/data</code></td>
+<td>Bundled grid, localities, incidents and weather demo data</td>
+</tr>
+<tr>
+<td><code>backend/app/routers</code></td>
+<td>HTTP endpoints and request validation</td>
+</tr>
+<tr>
+<td><code>backend/app/services</code></td>
+<td>Business logic: risk, hydrology, susceptibility, weather, photos, works</td>
+</tr>
+<tr>
+<td><code>backend/app/ingestion</code></td>
+<td>Manual CLI ingestion from Open-Meteo and Overpass</td>
+</tr>
+<tr>
+<td><code>backend/app/models</code></td>
+<td>SQLAlchemy tables</td>
+</tr>
+<tr>
+<td><code>backend/app/schemas</code></td>
+<td>Pydantic request/response models and enums</td>
+</tr>
+<tr>
+<td><code>backend/app/geospatial</code></td>
+<td>Dataset loading and grid helpers</td>
+</tr>
+<tr>
+<td><code>scripts/</code></td>
+<td>Node scripts that build the grid and export frontend/backend data</td>
+</tr>
+</tbody>
+</table>
+<h2 id="63-request-flows">6.3 Request flows</h2>
+<h3 id="citizen-submits-a-complaint">Citizen submits a complaint</h3>
+<pre><code class="language-text">Citizen form
+  → POST /api/v1/complaints
+    → validate category, coordinates, required fields
+    → map coordinates to grid cell and locality
+    → read current risk for that cell
+    → insert complaints row + initial complaint_events row
+    → return complaint with reference number and timeline
+  → frontend shows confirmation and reference
+</code></pre>
+<h3 id="authority-opens-the-risk-map">Authority opens the risk map</h3>
+<pre><code class="language-text">/authority/risk-map
+  → GET /api/v1/risk/surface (live rain by default)
+    → fetch live weather (5-minute cache)
+    → compute TWI from cached D8 terrain
+    → load OSM built-up shares (fallback to proxy)
+    → score all 1,887 cells
+    → return summary + top cells + compact cells
+  → MapLibre colours each 250 m polygon
+</code></pre>
+<h3 id="city-page-loads">City page loads</h3>
+<pre><code class="language-text">/city
+  → GET /api/v1/live/weather
+  → GET /api/v1/risk/surface
+  → GET /api/v1/city/works
+  → GET /api/v1/media/nearby?lat&amp;lng
+  → render weather, rain bars, risk ring, hotspots, works, photos
+</code></pre>
+<h2 id="64-data-flow">6.4 Data flow</h2>
+<pre class="mermaid">flowchart LR
+    subgraph Build[&quot;Grid build — offline scripts&quot;]
+        OSM[OSM boundary] --&gt; GRID[250 m grid]
+        DEM[Copernicus DEM] --&gt; GRID
+        ROADS[OSM roads and waterways] --&gt; GRID
+        GRID --&gt; FE[Frontend JSON]
+        GRID --&gt; BE[Backend JSON]
+    end
+
+    subgraph Ingest[&quot;Manual ingestion — CLI&quot;]
+        ARCH[Open-Meteo archive] --&gt; CLI[Ingestion CLI]
+        LAND[OSM land use] --&gt; CLI
+        WORKS[OSM construction] --&gt; CLI
+        CLI --&gt; DB[(SQLite)]
+    end
+
+    subgraph Serve[&quot;Live serving&quot;]
+        OM[Open-Meteo live] --&gt; LIVE[Live weather]
+        LIVE --&gt; SURF[Screening surface]
+        DB --&gt; SURF
+        BE --&gt; SURF
+        SURF --&gt; CITY[&quot;/city and landing&quot;]
+        SURF --&gt; AUTH[Authority screens]
+    end
+</pre>
+<h2 id="65-key-design-decisions">6.5 Key design decisions</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Rationale</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>250 m grid</td>
+<td>Fine enough for neighbourhood patterns, small enough to render</td>
+<td>Not street-level</td>
+</tr>
+<tr>
+<td>Bundled JSON + API</td>
+<td>UI works offline; API adds persistence and live data</td>
+<td>Some duplication</td>
+</tr>
+<tr>
+<td>Two scorers</td>
+<td>Prototype screens stay stable; live layer uses better physics</td>
+<td>Users must read labels</td>
+</tr>
+<tr>
+<td>Physical screening, no ML</td>
+<td>No verified labels; avoid fake metrics</td>
+<td>No accuracy claim</td>
+</tr>
+<tr>
+<td>Keyless services</td>
+<td>Zero cost, reproducible by examiners</td>
+<td>Rate limits and outages</td>
+</tr>
+<tr>
+<td>SQLite default</td>
+<td>Zero setup for a college demo</td>
+<td>Not production-scale</td>
+</tr>
+<tr>
+<td>Fixed IST offset</td>
+<td>Windows venv lacks tzdata</td>
+<td>No DST (India has none)</td>
+</tr>
+<tr>
+<td>Camel-case JSON</td>
+<td>Matches frontend types</td>
+<td>Python uses snake_case internally</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="7-data-sources-and-provenance">7. Data Sources and Provenance</h1>
+<h2 id="71-source-inventory">7.1 Source inventory</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Source</th>
+<th>Licence / terms</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>City boundary</td>
+<td>OpenStreetMap relation 16636427</td>
+<td>ODbL 1.0</td>
+<td>Grid clipping</td>
+</tr>
+<tr>
+<td>Major roads</td>
+<td>OpenStreetMap</td>
+<td>ODbL 1.0</td>
+<td>Road-density feature</td>
+</tr>
+<tr>
+<td>Waterways</td>
+<td>OpenStreetMap</td>
+<td>ODbL 1.0</td>
+<td>Drainage-proximity feature</td>
+</tr>
+<tr>
+<td>Land-use polygons</td>
+<td>OpenStreetMap</td>
+<td>ODbL 1.0</td>
+<td>Built-up / green / water shares</td>
+</tr>
+<tr>
+<td>Construction features</td>
+<td>OpenStreetMap via Overpass</td>
+<td>ODbL 1.0</td>
+<td>City works layer</td>
+</tr>
+<tr>
+<td>Elevation</td>
+<td>Copernicus DEM GLO-90 via Open-Meteo</td>
+<td>CC-BY 4.0</td>
+<td>Elevation and slope</td>
+</tr>
+<tr>
+<td>Historical weather</td>
+<td>Open-Meteo ERA5 archive</td>
+<td>CC-BY 4.0</td>
+<td>30-day rainfall record</td>
+</tr>
+<tr>
+<td>Forecast weather</td>
+<td>Open-Meteo forecast API</td>
+<td>CC-BY 4.0</td>
+<td>7-day outlook</td>
+</tr>
+<tr>
+<td>Live weather</td>
+<td>Open-Meteo <code>current</code> + <code>minutely_15</code> + <code>hourly</code></td>
+<td>CC-BY 4.0</td>
+<td>City pulse and risk input</td>
+</tr>
+<tr>
+<td>Photographs</td>
+<td>Wikimedia Commons</td>
+<td>Per-image (CC BY, CC BY-SA, public domain)</td>
+<td>City page mosaic</td>
+</tr>
+<tr>
+<td>Project dates</td>
+<td>PIB, Wikipedia, Free Press Journal</td>
+<td>Cited per row</td>
+<td>Works cards</td>
+</tr>
+<tr>
+<td>Basemap</td>
+<td>OpenFreeMap</td>
+<td>© OpenStreetMap contributors</td>
+<td>Map tiles</td>
+</tr>
+<tr>
+<td>Incidents</td>
+<td>Generated for this project</td>
+<td>Synthetic</td>
+<td>Demo history</td>
+</tr>
+<tr>
+<td>Complaints</td>
+<td>Seeded for this project</td>
+<td>Synthetic</td>
+<td>Demo workflow</td>
+</tr>
+<tr>
+<td>Population</td>
+<td>Illustrative</td>
+<td>Simulated</td>
+<td>Context only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="72-what-is-real-derived-simulated-and-modelled">7.2 What is real, derived, simulated and modelled</h2>
+<p>This distinction is enforced in the UI and documented in the README.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Classification</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boundary, roads, waterways</td>
+<td>Verified public data</td>
+<td>Directly from OSM</td>
+</tr>
+<tr>
+<td>Elevation, slope</td>
+<td>Verified public data</td>
+<td>Copernicus DEM samples</td>
+</tr>
+<tr>
+<td>Built-up share</td>
+<td>Verified public data where mapped</td>
+<td>OSM land-use sampling; proxy elsewhere</td>
+</tr>
+<tr>
+<td>TWI</td>
+<td>Derived</td>
+<td>Computed from the real DEM</td>
+</tr>
+<tr>
+<td>Live weather</td>
+<td>Verified public data</td>
+<td>Open-Meteo current conditions</td>
+</tr>
+<tr>
+<td>Rainfall forecast</td>
+<td>Verified public data</td>
+<td>Open-Meteo forecast</td>
+</tr>
+<tr>
+<td>City project dates</td>
+<td>Verified public data</td>
+<td>Only where a cited source states a date</td>
+</tr>
+<tr>
+<td>Photographs</td>
+<td>Verified public data</td>
+<td>Real Commons images, attributed</td>
+</tr>
+<tr>
+<td>Risk scores</td>
+<td>Model output</td>
+<td>Physical screening index, not validated</td>
+</tr>
+<tr>
+<td>Incidents</td>
+<td>Simulated</td>
+<td>316 synthetic reports</td>
+</tr>
+<tr>
+<td>Population</td>
+<td>Simulated</td>
+<td>Illustrative</td>
+</tr>
+<tr>
+<td>Asset register</td>
+<td>Simulated</td>
+<td>No IMC inventory connected</td>
+</tr>
+<tr>
+<td>Complaints</td>
+<td>Simulated / user-entered</td>
+<td>Demo data and local reports</td>
+</tr>
+</tbody>
+</table>
+<h2 id="73-licensing-and-attribution">7.3 Licensing and attribution</h2>
+<p>The application displays:</p>
+<ul>
+<li>"© OpenStreetMap contributors" for map data;</li>
+<li>Open-Meteo attribution for weather;</li>
+<li>per-photo author and licence on every Commons image;</li>
+<li>source name and link for every city project; and</li>
+<li>a README attribution section listing all sources.</li>
+</ul>
+<p>No dataset is redistributed in a way that violates its licence. Derived grid data is
+generated locally and committed as JSON for reproducibility.</p>
+<h2 id="74-data-quality-notes">7.4 Data quality notes</h2>
+<ul>
+<li>OSM land-use coverage is partial: about <strong>46%</strong> of cells contain a mapped polygon.</li>
+<li>OSM construction features may lag reality and are not an official schedule.</li>
+<li>Commons has <strong>no geotagged Indore waterlogging or pothole archive</strong>; nearby results are
+  place photographs, not defect records.</li>
+<li>Open-Meteo's archive ends about five days before the current date.</li>
+<li>Overpass is intermittently at capacity and returns HTTP 502.</li>
+</ul>
+<p>These limitations are surfaced in the interface rather than hidden.</p>
+<hr />
+<h1 id="8-data-pipeline-and-datasets">8. Data Pipeline and Datasets</h1>
+<h2 id="81-grid-generation">8.1 Grid generation</h2>
+<p>The pipeline is implemented in <code>scripts/</code>:</p>
+<pre><code class="language-bash">node scripts/extract_boundary.mjs    # OSM relation 16636427 → boundary GeoJSON
+node scripts/generate_grid.mjs       # 250 m grid clipped to boundary
+node scripts/fetch_elevation.mjs     # elevation samples via Open-Meteo (cached)
+node scripts/build_frontend_data.mjs # typed frontend data
+node scripts/export_backend_data.mjs # plain JSON for FastAPI
+</code></pre>
+<p>For each cell the pipeline stores:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Stable cell identifier (e.g. <code>I1740</code>)</td>
+</tr>
+<tr>
+<td><code>lng</code>, <code>lat</code></td>
+<td>Cell centre</td>
+</tr>
+<tr>
+<td><code>localityId</code></td>
+<td>Nearest / containing locality</td>
+</tr>
+<tr>
+<td><code>elevation</code></td>
+<td>DEM elevation in metres</td>
+</tr>
+<tr>
+<td><code>slope</code></td>
+<td>Slope in degrees</td>
+</tr>
+<tr>
+<td><code>waterDistance</code></td>
+<td>Distance to nearest mapped waterway (m)</td>
+</tr>
+<tr>
+<td><code>roadDensity</code></td>
+<td>Normalised length of major roads in the cell</td>
+</tr>
+<tr>
+<td><code>impervious</code></td>
+<td>Simulated built-up proxy (fallback)</td>
+</tr>
+<tr>
+<td><code>histWaterlogging</code></td>
+<td>Simulated incidents within 750 m over 18 months</td>
+</tr>
+<tr>
+<td><code>histRoadDamage</code></td>
+<td>Simulated road-damage incidents</td>
+</tr>
+<tr>
+<td><code>dataCompleteness</code></td>
+<td>Share of features with real data</td>
+</tr>
+</tbody>
+</table>
+<h2 id="82-land-use-sampling">8.2 Land-use sampling</h2>
+<p><code>backend/app/ingestion/features.py</code> converts OSM land-use polygons into per-cell shares:</p>
+<ol>
+<li>Each 250 m cell is sampled at <strong>nine points</strong> in a 3 × 3 pattern, 80 m apart.</li>
+<li>Each point is tested against the polygons with a point-in-polygon test.</li>
+<li>Overlap precedence is <strong>water &gt; built-up &gt; green</strong>.</li>
+<li>The resulting shares are stored as values between 0 and 1.</li>
+</ol>
+<p>Cells without a mapped polygon keep the bundled proxy and are labelled
+<code>builtup_source: simulated_proxy</code> in the API response.</p>
+<h2 id="83-weather-ingestion">8.3 Weather ingestion</h2>
+<p><code>python -m app.ingestion.cli weather</code> performs two imports:</p>
+<ul>
+<li><strong>Archive:</strong> 30 days of daily rainfall from Open-Meteo ERA5.</li>
+<li><strong>Forecast:</strong> 7 days of daily rainfall from the forecast endpoint.</li>
+</ul>
+<p>Rows are written to <code>weather_daily</code> and <code>weather_forecast</code>. The newest successful run per
+source is recorded in <code>ingestion_runs</code>. A failed run stores the HTTP error instead of being
+silently dropped. The forecast endpoint reports <code>stale: true</code> when the newest success is
+older than <code>FORECAST_STALE_HOURS</code> (default 12).</p>
+<h2 id="84-live-weather">8.4 Live weather</h2>
+<p><code>GET /api/v1/live/weather</code> requests:</p>
+<ul>
+<li><code>current</code>: temperature, humidity, wind, weather code and precipitation;</li>
+<li><code>minutely_15</code>: the next 24 hours at 15-minute resolution;</li>
+<li><code>hourly</code>: 24 hourly points for the rain chart.</li>
+</ul>
+<p>The response includes a nowcast summary:</p>
+<pre><code class="language-json">{
+  &quot;current&quot;: { &quot;temperature&quot;: 25.2, &quot;precipitation&quot;: 0.0, &quot;weatherCode&quot;: 3 },
+  &quot;nowcastMm&quot;: { &quot;next1h&quot;: 0.0, &quot;next3h&quot;: 0.0, &quot;next24h&quot;: 0.0 },
+  &quot;hourly&quot;: [ { &quot;time&quot;: &quot;...&quot;, &quot;precipitation&quot;: 0.0 } ]
+}
+</code></pre>
+<p>Responses are cached for five minutes to stay well inside Open-Meteo's free limits.</p>
+<h2 id="85-construction-ingestion">8.5 Construction ingestion</h2>
+<p><code>python -m app.ingestion.cli works</code> queries Overpass for OSM <code>construction</code> features inside
+the Indore boundary. The client:</p>
+<ul>
+<li>sends a real <code>User-Agent</code> with a URL (Overpass requires it);</li>
+<li>tries three public mirrors;</li>
+<li>uses a relation-area query because the bounding-box query times out;</li>
+<li>treats an empty response as a failure so a busy server cannot wipe stored data; and</li>
+<li>writes successful features to <code>construction_sites</code>.</li>
+</ul>
+<p>At the time of writing the last successful run stored <strong>0 sites</strong>, because Overpass was at
+capacity. The city page therefore shows "no sites stored yet" instead of stale or invented
+data.</p>
+<h2 id="86-photographs">8.6 Photographs</h2>
+<p><code>GET /api/v1/media/nearby?lat&amp;lng&amp;radius&amp;limit</code> uses the Commons geosearch generator. Each
+photo is scored by title relevance, filtered against off-topic words (paintings, flowers,
+logos, etc.) and returned with:</p>
+<ul>
+<li>title, author, licence and licence URL;</li>
+<li>Commons page URL;</li>
+<li>image and thumbnail URLs;</li>
+<li>dimensions.</li>
+</ul>
+<p>If fewer than three relevant photos are found, the endpoint returns a curated set of eight
+verified Indore street/landmark photos and sets <code>scope: "city"</code>, with a note that they are
+not photos of the exact location.</p>
+<h2 id="87-dataset-summary">8.7 Dataset summary</h2>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Count</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grid cells</td>
+<td>1,887</td>
+<td>250 m, clipped to Indore</td>
+</tr>
+<tr>
+<td>Localities</td>
+<td>20</td>
+<td>Grouping layer</td>
+</tr>
+<tr>
+<td>Simulated incidents</td>
+<td>316</td>
+<td>177 waterlogging, 70 potholes, 39 drainage, 22 road damage, 8 garbage</td>
+</tr>
+<tr>
+<td>Seed complaints</td>
+<td>24</td>
+<td>Across all five statuses</td>
+</tr>
+<tr>
+<td>Land-use polygons ingested</td>
+<td>632</td>
+<td>OSM</td>
+</tr>
+<tr>
+<td>Cells with mapped built-up share</td>
+<td>868</td>
+<td>≈46% of cells</td>
+</tr>
+<tr>
+<td>Curated photos</td>
+<td>8</td>
+<td>Real Indore, attributed</td>
+</tr>
+<tr>
+<td>Sourced projects</td>
+<td>4</td>
+<td>Metro Yellow Line, airport extension, Indore–Ujjain, Ring Road</td>
+</tr>
+<tr>
+<td>Construction sites stored</td>
+<td>0</td>
+<td>Overpass unavailable at last run</td>
+</tr>
+<tr>
+<td>Weather archive days</td>
+<td>30</td>
+<td>ERA5</td>
+</tr>
+<tr>
+<td>Forecast days</td>
+<td>7</td>
+<td>Open-Meteo</td>
+</tr>
+</tbody>
+</table>
+<p>The ingestion summary reports approximately <strong>32.7% built-up</strong>, <strong>0.9% green</strong> and <strong>0.1%
+water</strong> across sampled cells.</p>
+<hr />
+<h1 id="9-database-design">9. Database Design</h1>
+<h2 id="91-entityrelationship-diagram">9.1 Entity–relationship diagram</h2>
+<pre class="mermaid">erDiagram
+    COMPLAINTS ||--o{ COMPLAINT_EVENTS : has
+    COMPLAINTS {
+        string id PK
+        string ref UK
+        string category
+        string title
+        text description
+        string address
+        string locality_id
+        float lng
+        float lat
+        string status
+        string priority
+        string citizen_name
+        string citizen_phone
+        string assigned_department
+        string linked_cell_id
+        float risk_at_report
+        string image_url
+        string image_provenance
+        text resolution_note
+        string created_at
+        string updated_at
+    }
+    COMPLAINT_EVENTS {
+        int id PK
+        string complaint_id FK
+        string status
+        text label
+        string at
+        string actor
+        text note
+    }
+    WEATHER_DAILY {
+        string date PK
+        float precipitation_mm
+        float temp_max
+        float temp_min
+        string source
+        string fetched_at
+    }
+    WEATHER_FORECAST {
+        string date PK
+        float precipitation_mm
+        float temp_max
+        float temp_min
+        string source
+        string fetched_at
+    }
+    CELL_FEATURES {
+        string cell_id PK
+        float built_up_share
+        float green_share
+        float water_share
+        int samples
+        string source
+        string fetched_at
+    }
+    INGESTION_RUNS {
+        int id PK
+        string source
+        string status
+        string started_at
+        string finished_at
+        int rows
+        text message
+    }
+    CONSTRUCTION_SITES {
+        string osm_id PK
+        string kind
+        string name
+        float lat
+        float lng
+        string tags
+        string fetched_at
+    }
+</pre>
+<h2 id="92-table-definitions">9.2 Table definitions</h2>
+<h3 id="complaints"><code>complaints</code></h3>
+<p>Stores one row per citizen report. <code>ref</code> is a human-readable reference number. Coordinates
+are stored as floats. <code>linked_cell_id</code> joins the report to the 250 m grid. <code>risk_at_report</code>
+captures the risk score at the time of filing, so later analysis can compare the report with
+the model state. <code>image_url</code> and <code>image_provenance</code> record an optional photo and its origin.</p>
+<h3 id="complaint_events"><code>complaint_events</code></h3>
+<p>Stores the timeline. Each row has a status, human-readable label, timestamp, actor
+(<code>citizen</code>, <code>authority</code> or <code>system</code>) and optional note. The relationship is ordered by <code>at</code>
+and cascades on delete.</p>
+<h3 id="weather_daily-and-weather_forecast"><code>weather_daily</code> and <code>weather_forecast</code></h3>
+<p>Store daily rainfall and temperature with source and fetch time. They are separate tables
+because observations and forecasts have different reliability and retention needs.</p>
+<h3 id="cell_features"><code>cell_features</code></h3>
+<p>Stores measured land-use shares per cell. <code>samples</code> records how many sample points
+contributed. <code>source</code> distinguishes OSM ingestion from fallback.</p>
+<h3 id="ingestion_runs"><code>ingestion_runs</code></h3>
+<p>An audit trail: source, status, start/finish time, row count and error message. This powers
+the authority Data Health page.</p>
+<h3 id="construction_sites"><code>construction_sites</code></h3>
+<p>Stores OSM construction features with kind, name, coordinates, raw tags and fetch time.</p>
+<h2 id="93-design-notes">9.3 Design notes</h2>
+<ul>
+<li>Timestamps are ISO-8601 UTC strings stored as text, so SQLite and PostgreSQL return the
+  same wire format.</li>
+<li>Enumerated values are validated by Pydantic and stored as strings for readability.</li>
+<li>Foreign keys cascade on complaint deletion.</li>
+<li>The schema is created automatically at startup for the demo; migrations are future work.</li>
+<li><code>DATABASE_URL</code> can switch to PostgreSQL without code changes.</li>
+</ul>
+<hr />
+<h1 id="10-predictive-models">10. Predictive Models</h1>
+<h2 id="101-why-two-models">10.1 Why two models</h2>
+<p>The project contains two clearly separated scoring components.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Used by</th>
+<th>Purpose</th>
+<th>Trained?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prototype logistic scorer</td>
+<td>Older citizen/authority screens</td>
+<td>Stable demo UI</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>hydro-screening-0.2</code></td>
+<td><code>/city</code>, landing snapshot, <code>/risk/surface</code></td>
+<td>Physically based live screening</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Keeping them separate avoids breaking the existing interface while allowing the live layer
+to use better physics. The UI labels which model produced a number.</p>
+<h2 id="102-prototype-logistic-scorer">10.2 Prototype logistic scorer</h2>
+<p>Implemented in <code>frontend/src/lib/risk.ts</code> and ported to <code>backend/app/services/risk.py</code>.</p>
+<h3 id="inputs">Inputs</h3>
+<ul>
+<li>1 h, 3 h and 24 h rainfall;</li>
+<li>elevation and slope;</li>
+<li>distance to the nearest mapped waterway;</li>
+<li>impervious-surface proxy;</li>
+<li>road density;</li>
+<li>historical incident count;</li>
+<li>locality baseline weight;</li>
+<li>optional drainage multiplier and impervious override.</li>
+</ul>
+<h3 id="formula">Formula</h3>
+<pre><code class="language-text">z = -5.35
+    + 1.2  · R24
+    + 0.5  · R3
+    + 0.3  · R1
+    + 2.6  · (1 − E)
+    + 0.3  · F
+    + 0.55 · (1 − D)
+    + 0.7  · I
+    + 0.3  · Rd
+    + 1.0  · H
+    + 1.0  · (S_l − 0.5)
+
+P = 1 / (1 + e^(−z))
+</code></pre>
+<p>where:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Normalisation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R1</code>, <code>R3</code>, <code>R24</code></td>
+<td>Rainfall intensity / accumulation</td>
+<td>Divided by 25, 45 and 120 mm, capped at 1.6</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td>Normalised elevation</td>
+<td>0 = lowest, 1 = highest</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>Slope factor</td>
+<td>Normalised</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>Drainage score</td>
+<td><code>(1 − waterDistance / 1500) × multiplier</code></td>
+</tr>
+<tr>
+<td><code>I</code></td>
+<td>Impervious proxy</td>
+<td>0–1</td>
+</tr>
+<tr>
+<td><code>Rd</code></td>
+<td>Road density</td>
+<td>0–1</td>
+</tr>
+<tr>
+<td><code>H</code></td>
+<td>Historical incident term</td>
+<td>Count divided by 10, capped</td>
+</tr>
+<tr>
+<td><code>S_l</code></td>
+<td>Locality baseline</td>
+<td>0–1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="classification">Classification</h3>
+<table>
+<thead>
+<tr>
+<th>Probability</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt; 0.25</code></td>
+<td>Low</td>
+</tr>
+<tr>
+<td><code>0.25 – 0.50</code></td>
+<td>Moderate</td>
+</tr>
+<tr>
+<td><code>0.50 – 0.70</code></td>
+<td>High</td>
+</tr>
+<tr>
+<td><code>≥ 0.70</code></td>
+<td>Critical</td>
+</tr>
+</tbody>
+</table>
+<h3 id="status">Status</h3>
+<p>This scorer is <strong>illustrative</strong>. It is not trained, not calibrated and not validated. It
+exists so the interface can be built and tested, and its output shape allows a real model to
+replace it later without changing page components.</p>
+<h2 id="103-hydro-screening-02">10.3 <code>hydro-screening-0.2</code></h2>
+<p>Implemented in <code>backend/app/services/susceptibility.py</code> and <code>hydrology.py</code>.</p>
+<h3 id="step-1-d8-flow-direction-and-accumulation">Step 1 — D8 flow direction and accumulation</h3>
+<p>For each cell, the algorithm inspects the eight neighbours and selects the steepest
+downslope direction:</p>
+<pre><code class="language-text">gradient = (elevation(cell) − elevation(neighbour)) / distance
+distance = 250 m (orthogonal) or 250√2 m (diagonal)
+</code></pre>
+<p>Cells with no lower neighbour are sinks and retain their upstream area. Accumulation is
+computed by processing cells from highest to lowest elevation.</p>
+<h3 id="step-2-topographic-wetness-index">Step 2 — Topographic Wetness Index</h3>
+<pre><code class="language-text">a   = upslopeCells × 250 m
+β   = max(slope, 0.2°)
+TWI = ln(a / tan β)
+</code></pre>
+<p>TWI is then min–max normalised across the grid to <code>W ∈ [0, 1]</code>, where higher means wetter,
+flatter and downstream.</p>
+<h3 id="step-3-rainfall-factor">Step 3 — Rainfall factor</h3>
+<pre><code class="language-text">Rf = 0.45 · min(1.6, r1 / 25)
+   + 0.25 · min(1.6, r3 / 45)
+   + 0.45 · min(1.6, r24 / 120)
+</code></pre>
+<h3 id="step-4-screening-score">Step 4 — Screening score</h3>
+<pre><code class="language-text">G = 1 − min(1, waterDistance / 1500)
+
+z = −4.9
+    + 2.6 · W
+    + 1.3 · B
+    + 0.9 · G
+    + 0.5 · Rd
+    + 2.0 · Rf
+
+P = 1 / (1 + e^(−z))
+</code></pre>
+<p>where:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>W</code></td>
+<td>Normalised TWI</td>
+<td>Derived from real DEM</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>Built-up share</td>
+<td>OSM land use where mapped, otherwise proxy</td>
+</tr>
+<tr>
+<td><code>G</code></td>
+<td>Drainage gap</td>
+<td>Real OSM waterway distance</td>
+</tr>
+<tr>
+<td><code>Rd</code></td>
+<td>Road density</td>
+<td>Real OSM roads</td>
+</tr>
+<tr>
+<td><code>Rf</code></td>
+<td>Rainfall factor</td>
+<td>Live Open-Meteo nowcast</td>
+</tr>
+</tbody>
+</table>
+<h3 id="step-5-classification">Step 5 — Classification</h3>
+<p>The same thresholds as the prototype scorer are used: low <code>&lt; 0.25</code>, moderate <code>0.25–0.50</code>,
+high <code>0.50–0.70</code>, critical <code>≥ 0.70</code>.</p>
+<h3 id="model-card">Model card</h3>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;hydro-screening-0.2&quot;,
+  &quot;name&quot;: &quot;Terrain-wetness screening index&quot;,
+  &quot;kind&quot;: &quot;physically-based screening index&quot;,
+  &quot;trained&quot;: false,
+  &quot;validated&quot;: false,
+  &quot;note&quot;: &quot;Combines DEM-derived topographic wetness, real OSM land-use and waterway proximity with a live rainfall nowcast. Weights follow standard wetness and flash-flood screening practice. There are no verified Indore waterlogging labels, so this model has not been trained, calibrated or validated.&quot;
+}
+</code></pre>
+<h3 id="worked-example-dry-day">Worked example (dry day)</h3>
+<p>On 25 November 2026, with 0.0 mm of rain in the nowcast:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean probability</td>
+<td>7.76%</td>
+</tr>
+<tr>
+<td>Highest cell</td>
+<td><code>I1740</code></td>
+</tr>
+<tr>
+<td>Highest probability</td>
+<td>43.92%</td>
+</tr>
+<tr>
+<td>Rainfall inputs</td>
+<td>0 / 0 / 0 mm</td>
+</tr>
+<tr>
+<td>Cells scored</td>
+<td>1,887</td>
+</tr>
+</tbody>
+</table>
+<p>The non-zero baseline comes from terrain and land-use terms. It is a <strong>relative screening
+score</strong>, not a calibrated flood probability. A dry day still ranks low-lying, heavily
+built-up cells above higher, greener ones.</p>
+<h2 id="104-simulator">10.4 Simulator</h2>
+<p><code>POST /api/v1/risk/simulate</code> re-scores the prototype formula under changed rainfall,
+drainage and imperviousness. It answers questions such as:</p>
+<ul>
+<li>What happens if 60 mm falls in three hours?</li>
+<li>How much does improving drainage reduce the score?</li>
+<li>Which cells move from moderate to high?</li>
+</ul>
+<p>It is a <strong>sensitivity tool</strong>, not a forecast. The live screening model can be explored by
+changing the rainfall inputs in the request to <code>/risk/surface</code>.</p>
+<h2 id="105-why-there-is-no-trained-ml-model">10.5 Why there is no trained ML model</h2>
+<p>A supervised model requires labels: verified records of where and when waterlogging
+occurred. For Indore, no open, consistent, georeferenced label set is available to this
+project. The 316 incidents in the repository are synthetic. Training on them would:</p>
+<ol>
+<li>learn the generator's assumptions rather than reality;</li>
+<li>produce high metrics that measure self-consistency, not predictive skill; and</li>
+<li>mislead anyone reading the report.</li>
+</ol>
+<p>The project therefore stops at a transparent physical screening index and states the gap
+explicitly. This is a deliberate methodological choice, not an omission.</p>
+<h2 id="106-how-the-models-should-be-interpreted">10.6 How the models should be interpreted</h2>
+<ul>
+<li>Scores are <strong>relative within Indore</strong>, not absolute flood probabilities.</li>
+<li>A score of 40% does not mean "40% chance of flooding"; it means the cell ranks high on
+  the combined terrain, land-use, drainage and rainfall terms.</li>
+<li>Scores must not be used for engineering design, insurance or emergency response.</li>
+<li>When verified labels become available, the same feature set can support calibration and
+  supervised learning.</li>
+</ul>
+<hr />
+<h1 id="11-api-design">11. API Design</h1>
+<h2 id="111-conventions">11.1 Conventions</h2>
+<ul>
+<li>Base path: <code>/api/v1</code>.</li>
+<li>Query and path parameters use <code>snake_case</code>.</li>
+<li>JSON responses use <code>camelCase</code> to match the TypeScript client.</li>
+<li>Errors use standard HTTP status codes with a JSON <code>detail</code> field.</li>
+<li>Interactive documentation is available at <code>/docs</code>.</li>
+<li>CORS origins are configured through environment variables.</li>
+</ul>
+<h2 id="112-endpoint-catalogue">11.2 Endpoint catalogue</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/health</code></td>
+<td>Liveness</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/health/ready</code></td>
+<td>Database readiness</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/meta</code></td>
+<td>Model card, grid info, provenance, disclaimers</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/localities</code></td>
+<td>20 Indore localities</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/grid</code></td>
+<td>1,887 grid cells and metadata</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/incidents</code></td>
+<td>Simulated incidents, filterable</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/complaints</code></td>
+<td>List with status/priority/category/search filters</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/v1/complaints</code></td>
+<td>Create a complaint and link its cell</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/complaints/{id}</code></td>
+<td>Complaint with timeline</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/api/v1/complaints/{id}</code></td>
+<td>Update status/priority, append event</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/v1/complaints/{id}/notes</code></td>
+<td>Add a timeline note</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/risk</code></td>
+<td>Full risk surface for a category and inputs</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/risk/summary</code></td>
+<td>Compact summary and top cells</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/risk/surface</code></td>
+<td><code>hydro-screening-0.2</code>, live rain by default</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/risk/cells/{cell_id}</code></td>
+<td>Single cell with factors</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/v1/risk/simulate</code></td>
+<td>Re-score under a scenario</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/weather/daily</code></td>
+<td>Stored daily weather</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/weather/forecast</code></td>
+<td>Stored forecast with staleness flag</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/ingestion/runs</code></td>
+<td>Ingestion audit trail</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/ingestion/features/summary</code></td>
+<td>Land-use coverage summary</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/ingestion/features/{cell_id}</code></td>
+<td>Land-use shares for a cell</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/live/weather</code></td>
+<td>Live current conditions and nowcast</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/media/nearby</code></td>
+<td>Licensed Commons photos near a point</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/city/works</code></td>
+<td>Sourced projects and mapped construction</td>
+</tr>
+</tbody>
+</table>
+<h2 id="113-example-risk-surface">11.3 Example — risk surface</h2>
+<pre><code class="language-http">GET /api/v1/risk/surface?rain1h=0&amp;rain3h=0&amp;rain24h=0
+</code></pre>
+<p>If the three rainfall parameters are omitted, the endpoint uses the live Open-Meteo
+nowcast and sets <code>source</code> to <code>open-meteo-live</code>. If Open-Meteo is unreachable it falls back
+to the demo scenario and sets <code>source</code> to <code>demo-fallback</code>. Explicit parameters set
+<code>source</code> to <code>request</code>.</p>
+<pre><code class="language-json">{
+  &quot;model&quot;: {
+    &quot;id&quot;: &quot;hydro-screening-0.2&quot;,
+    &quot;trained&quot;: false,
+    &quot;validated&quot;: false
+  },
+  &quot;inputs&quot;: { &quot;rain1h&quot;: 0, &quot;rain3h&quot;: 0, &quot;rain24h&quot;: 0, &quot;source&quot;: &quot;request&quot; },
+  &quot;summary&quot;: {
+    &quot;meanProbability&quot;: 0.0776,
+    &quot;counts&quot;: { &quot;low&quot;: 1600, &quot;moderate&quot;: 250, &quot;high&quot;: 30, &quot;critical&quot;: 7 },
+    &quot;totalCells&quot;: 1887,
+    &quot;cellsWithMeasuredBuiltUp&quot;: 868
+  },
+  &quot;topCells&quot;: [
+    {
+      &quot;cellId&quot;: &quot;I1740&quot;,
+      &quot;probability&quot;: 0.4392,
+      &quot;level&quot;: &quot;moderate&quot;,
+      &quot;wetness&quot;: 0.81,
+      &quot;builtUpShare&quot;: 0.62,
+      &quot;builtUpSource&quot;: &quot;osm_landuse&quot;
+    }
+  ],
+  &quot;cells&quot;: [&quot;… 1,887 compact rows …&quot;]
+}
+</code></pre>
+<blockquote>
+<p>The counts above illustrate the response shape. Read the live response for exact current
+values; they change with rainfall.</p>
+</blockquote>
+<h2 id="114-example-create-a-complaint">11.4 Example — create a complaint</h2>
+<pre><code class="language-http">POST /api/v1/complaints
+Content-Type: application/json
+
+{
+  &quot;category&quot;: &quot;waterlogging&quot;,
+  &quot;title&quot;: &quot;Knee-deep water near the bus stop&quot;,
+  &quot;description&quot;: &quot;Water has been standing since last night and is entering shops.&quot;,
+  &quot;address&quot;: &quot;AB Road, near Palasia bus stop&quot;,
+  &quot;locality_id&quot;: &quot;palasia&quot;,
+  &quot;lng&quot;: 75.8866,
+  &quot;lat&quot;: 22.7244,
+  &quot;citizen_name&quot;: &quot;Demo Citizen&quot;,
+  &quot;citizen_phone&quot;: &quot;9000000000&quot;,
+  &quot;priority&quot;: &quot;high&quot;
+}
+</code></pre>
+<p>The service:</p>
+<ol>
+<li>validates the category and coordinates;</li>
+<li>finds the containing grid cell and locality;</li>
+<li>reads the current risk for that cell;</li>
+<li>creates the complaint with a reference number and <code>submitted</code> status;</li>
+<li>appends the first timeline event; and</li>
+<li>returns the full complaint.</li>
+</ol>
+<h2 id="115-error-handling">11.5 Error handling</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unknown complaint</td>
+<td><code>404</code> with <code>detail</code></td>
+</tr>
+<tr>
+<td>Invalid category or coordinates</td>
+<td><code>422</code> validation error</td>
+</tr>
+<tr>
+<td>External weather timeout</td>
+<td>Cached value or <code>503</code> with a clear message</td>
+</tr>
+<tr>
+<td>Overpass failure</td>
+<td>Ingestion run marked failed; stored data preserved</td>
+</tr>
+<tr>
+<td>Commons failure</td>
+<td>Curated fallback where possible; otherwise empty list with note</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="12-frontend-design-and-implementation">12. Frontend Design and Implementation</h1>
+<h2 id="121-stack-and-design-system">12.1 Stack and design system</h2>
+<p>The frontend is a Vite + React + TypeScript single-page application. Tailwind provides
+utility styling; a small shadcn-style component layer provides buttons, cards, badges,
+dialogs, tooltips and toasts. Lucide supplies icons. Inter is bundled locally so the app
+does not depend on Google Fonts.</p>
+<p>The visual language is deliberately calm: dark authority surfaces, light citizen surfaces,
+teal accents, and colour-blind-safe risk colours from green through amber and orange to red.</p>
+<h2 id="122-routes">12.2 Routes</h2>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Page</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Landing</td>
+<td>Role selection, live snapshot, portal cards</td>
+</tr>
+<tr>
+<td><code>/city</code></td>
+<td>City Pulse</td>
+<td>Live weather, rain, risk, works and photos</td>
+</tr>
+<tr>
+<td><code>/guide</code></td>
+<td>Guide</td>
+<td>Plain-language help and data labels</td>
+</tr>
+<tr>
+<td><code>/citizen</code></td>
+<td>Citizen Dashboard</td>
+<td>Personal overview and local risk</td>
+</tr>
+<tr>
+<td><code>/citizen/report</code></td>
+<td>Report Issue</td>
+<td>Complaint form with map and photo</td>
+</tr>
+<tr>
+<td><code>/citizen/complaints</code></td>
+<td>My Complaints</td>
+<td>List and filters</td>
+</tr>
+<tr>
+<td><code>/citizen/complaints/:id</code></td>
+<td>Complaint Detail</td>
+<td>Timeline and status</td>
+</tr>
+<tr>
+<td><code>/citizen/risk</code></td>
+<td>Locality Risk</td>
+<td>Local risk and factors</td>
+</tr>
+<tr>
+<td><code>/authority</code></td>
+<td>Authority Dashboard</td>
+<td>City risk overview</td>
+</tr>
+<tr>
+<td><code>/authority/risk-map</code></td>
+<td>Future Risk Map</td>
+<td>Grid risk surface</td>
+</tr>
+<tr>
+<td><code>/authority/predictions</code></td>
+<td>Prediction Explorer</td>
+<td>Per-cell explanation</td>
+</tr>
+<tr>
+<td><code>/authority/infrastructure</code></td>
+<td>Infrastructure</td>
+<td>Drainage and road assets</td>
+</tr>
+<tr>
+<td><code>/authority/data</code></td>
+<td>Data Health</td>
+<td>Ingestion audit</td>
+</tr>
+<tr>
+<td><code>/authority/simulator</code></td>
+<td>Simulator</td>
+<td>Rainfall what-if</td>
+</tr>
+<tr>
+<td><code>/authority/actions</code></td>
+<td>Preventive Actions</td>
+<td>Prioritised queue</td>
+</tr>
+<tr>
+<td><code>/authority/complaints</code></td>
+<td>Complaint Management</td>
+<td>Filters and updates</td>
+</tr>
+<tr>
+<td><code>/authority/complaints/:id</code></td>
+<td>Complaint Detail</td>
+<td>Authority action panel</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Not Found</td>
+<td>Friendly fallback</td>
+</tr>
+</tbody>
+</table>
+<h2 id="123-page-descriptions">12.3 Page descriptions</h2>
+<h3 id="landing-page">Landing page (<code>/</code>)</h3>
+<p>A short, graphics-first introduction: the project name, a one-line promise, a live rain
+badge, a compact stat strip and two portal cards. It also links to <code>/city</code>. The risk
+snapshot uses the <strong>live surface model</strong> and the grid map, so its numbers agree with
+<code>/city</code>. If the API is offline it falls back to the bundled scorer and says so.</p>
+<h3 id="city-pulse-city">City Pulse (<code>/city</code>)</h3>
+<p>The most visual page. It shows:</p>
+<ul>
+<li>current temperature, condition, humidity, wind and rain from Open-Meteo;</li>
+<li>a 24-hour rainfall bar chart with an explicit "no rain expected" state;</li>
+<li>a mean-risk ring with critical and high counts;</li>
+<li>the top five hotspot cells;</li>
+<li>sourced city project cards with citations and "as of" dates;</li>
+<li>mapped OSM construction sites when available; and</li>
+<li>a six-photo mosaic of real Indore streets and landmarks with author and licence.</li>
+</ul>
+<p>Loading placeholders are used instead of misleading empty states.</p>
+<h3 id="guide-page-guide">Guide page (<code>/guide</code>)</h3>
+<p>Explains how to choose a portal, what a risk percentage means, how to read the map, what
+each data label means, key terms and common questions. It is the main defence against
+misinterpretation.</p>
+<h3 id="citizen-pages">Citizen pages</h3>
+<ul>
+<li><strong>Dashboard:</strong> greeting, local risk, recent complaints and quick actions.</li>
+<li><strong>Report:</strong> category picker, title, description, address, map pin, optional photo,
+  priority and consent note. The form validates required fields and shows the linked cell.</li>
+<li><strong>My Complaints:</strong> searchable list with status and priority filters.</li>
+<li><strong>Complaint Detail:</strong> reference, status stepper, full timeline, location and linked risk.</li>
+<li><strong>Locality Risk:</strong> locality selector, risk distribution and plain-language factors.</li>
+</ul>
+<h3 id="authority-pages">Authority pages</h3>
+<ul>
+<li><strong>Overview:</strong> headline risk summary from the API, with <code>Live API</code>, <code>Syncing…</code> and
+  <code>Bundled fallback</code> states.</li>
+<li><strong>Future Risk Map:</strong> full-screen grid map with legend, cell selection and risk details.</li>
+<li><strong>Prediction Explorer:</strong> choose a cell and see each factor's contribution.</li>
+<li><strong>Infrastructure:</strong> drainage and road asset context, with simulated-data labels.</li>
+<li><strong>Data Health:</strong> last ingestion runs, row counts, errors and forecast staleness.</li>
+<li><strong>Simulator:</strong> sliders for rainfall, drainage and imperviousness, with immediate re-score.</li>
+<li><strong>Preventive Actions:</strong> prioritised queue with rationale and status.</li>
+<li><strong>Complaint Management:</strong> table, filters, search and status updates.</li>
+</ul>
+<h2 id="124-live-data-hooks">12.4 Live data hooks</h2>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Endpoint</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>useLiveWeather</code></td>
+<td><code>/live/weather</code></td>
+<td>15 s timeout, offline state</td>
+</tr>
+<tr>
+<td><code>useRiskSurface</code></td>
+<td><code>/risk/surface</code></td>
+<td>15 s timeout, live/offline state</td>
+</tr>
+<tr>
+<td><code>useCityPulse</code></td>
+<td>weather + surface + works + photos</td>
+<td>Parallel fetch with per-section errors</td>
+</tr>
+</tbody>
+</table>
+<p>Each hook uses <code>AbortController</code>, cleans up on unmount and exposes a <code>reload</code> function.</p>
+<h2 id="125-map-rendering">12.5 Map rendering</h2>
+<p><code>IndoreMap</code> wraps MapLibre and supports:</p>
+<ul>
+<li>OSM boundary outline;</li>
+<li>250 m grid fill coloured by risk or by change;</li>
+<li>optional heatmap;</li>
+<li>incident points;</li>
+<li>locality labels and dots;</li>
+<li>selected-cell highlighting;</li>
+<li>light and dark themes;</li>
+<li>a plain-background fallback if tiles fail.</li>
+</ul>
+<p>The grid is drawn as GeoJSON polygons generated from cell centres, so it remains visible
+even when the basemap cannot load.</p>
+<h2 id="126-responsiveness-and-accessibility">12.6 Responsiveness and accessibility</h2>
+<ul>
+<li>Layouts collapse to a single column on mobile.</li>
+<li>Navigation becomes a sheet/drawer.</li>
+<li>Maps expose <code>aria-label</code> and keyboard controls.</li>
+<li>Colour is never the only signal; badges and text labels accompany risk colours.</li>
+<li>Focus states are visible, and interactive elements are real buttons or links.</li>
+</ul>
+<hr />
+<h1 id="13-complaint-management-lifecycle">13. Complaint Management Lifecycle</h1>
+<h2 id="131-states">13.1 States</h2>
+<pre><code class="language-text">submitted → under_review → inspection_scheduled → in_progress → resolved
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>submitted</code></td>
+<td>Complaint received, validated and geo-tagged</td>
+</tr>
+<tr>
+<td><code>under_review</code></td>
+<td>Zone office reviewing the report and risk context</td>
+</tr>
+<tr>
+<td><code>inspection_scheduled</code></td>
+<td>Field inspection scheduled with the department</td>
+</tr>
+<tr>
+<td><code>in_progress</code></td>
+<td>Crew assigned and work order opened</td>
+</tr>
+<tr>
+<td><code>resolved</code></td>
+<td>Work completed and marked resolved</td>
+</tr>
+</tbody>
+</table>
+<h2 id="132-creation-flow">13.2 Creation flow</h2>
+<ol>
+<li>The citizen chooses a category.</li>
+<li>The form captures title, description, address, map location, priority and optional photo.</li>
+<li>The backend validates the payload and maps the point to a grid cell.</li>
+<li>The current risk for that cell is stored as <code>risk_at_report</code>.</li>
+<li>The department is assigned from the category.</li>
+<li>The complaint is inserted with a reference number and <code>submitted</code> status.</li>
+<li>The first timeline event is written.</li>
+<li>The response returns the complaint, reference and timeline.</li>
+</ol>
+<h2 id="133-department-routing">13.3 Department routing</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Department</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Potholes</td>
+<td>Roads &amp; Bridges Department</td>
+</tr>
+<tr>
+<td>Road damage</td>
+<td>Roads &amp; Bridges Department</td>
+</tr>
+<tr>
+<td>Waterlogging</td>
+<td>Stormwater &amp; Drainage Cell</td>
+</tr>
+<tr>
+<td>Drainage</td>
+<td>Stormwater &amp; Drainage Cell</td>
+</tr>
+<tr>
+<td>Garbage</td>
+<td>Solid Waste Management</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>Indore Municipal Corporation — Zone Office</td>
+</tr>
+</tbody>
+</table>
+<h2 id="134-authority-flow">13.4 Authority flow</h2>
+<p>An authority user can:</p>
+<ul>
+<li>filter by status, priority, category and free text;</li>
+<li>open a complaint and read the citizen description and timeline;</li>
+<li>change status and priority;</li>
+<li>add a note; and</li>
+<li>mark a complaint resolved with a resolution note.</li>
+</ul>
+<p>Every change appends a <code>complaint_events</code> row with actor <code>authority</code> and a timestamp.</p>
+<h2 id="135-seed-data">13.5 Seed data</h2>
+<p>The demo ships 24 seed complaints across all five statuses: 4 submitted, 6 under review,
+3 inspection scheduled, 4 in progress and 7 resolved. They provide a realistic list for
+demonstration without pretending to be real citizen records.</p>
+<hr />
+<h1 id="14-implementation-and-deployment">14. Implementation and Deployment</h1>
+<h2 id="141-repository-structure">14.1 Repository structure</h2>
+<pre><code class="language-text">civiclens-x/
+├── frontend/
+│   ├── src/
+│   │   ├── components/     # layout, map, charts, domain, ui
+│   │   ├── data/           # bundled grid, localities, incidents, weather
+│   │   ├── lib/            # api client, hooks, risk scorer, utils
+│   │   ├── pages/          # landing, city, guide, citizen, authority
+│   │   ├── store/          # local demo store
+│   │   └── types/          # shared TypeScript types
+│   ├── package.json
+│   └── vite.config.ts
+├── backend/
+│   ├── app/
+│   │   ├── core/           # configuration
+│   │   ├── data/           # JSON datasets
+│   │   ├── database/       # engine and session
+│   │   ├── geospatial/     # dataset helpers
+│   │   ├── ingestion/      # Open-Meteo, Overpass, features, CLI
+│   │   ├── models/         # SQLAlchemy tables
+│   │   ├── routers/        # API endpoints
+│   │   ├── schemas/        # Pydantic models and enums
+│   │   ├── services/       # risk, hydrology, susceptibility, weather, photos, works
+│   │   └── main.py
+│   ├── tests/
+│   └── requirements.txt
+├── scripts/                # grid and data build scripts
+├── docs/
+├── docker-compose.yml
+└── README.md
+</code></pre>
+<h2 id="142-local-setup">14.2 Local setup</h2>
+<h3 id="backend">Backend</h3>
+<pre><code class="language-powershell">cd backend
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+Copy-Item .env.example .env
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+</code></pre>
+<p>API: <a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a> · Docs: <a href="http://127.0.0.1:8000/docs">http://127.0.0.1:8000/docs</a></p>
+<h3 id="frontend">Frontend</h3>
+<pre><code class="language-powershell">cd frontend
+npm install
+Copy-Item .env.example .env
+npm run dev
+</code></pre>
+<p>App: <a href="http://localhost:5173">http://localhost:5173</a></p>
+<h3 id="environment-variables">Environment variables</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DATABASE_URL</code></td>
+<td>SQLAlchemy connection string</td>
+<td><code>sqlite:///./civiclens.db</code></td>
+</tr>
+<tr>
+<td><code>CORS_ORIGINS</code></td>
+<td>Allowed frontend origins</td>
+<td>Local dev origins</td>
+</tr>
+<tr>
+<td><code>USER_AGENT</code></td>
+<td>Required by Overpass and Commons</td>
+<td>Project name + repo URL</td>
+</tr>
+<tr>
+<td><code>FORECAST_STALE_HOURS</code></td>
+<td>Forecast freshness threshold</td>
+<td><code>12</code></td>
+</tr>
+<tr>
+<td><code>VITE_API_BASE_URL</code></td>
+<td>Frontend API base</td>
+<td><code>http://127.0.0.1:8000</code></td>
+</tr>
+<tr>
+<td><code>GEMINI_API_KEY</code></td>
+<td>Optional future explanations</td>
+<td>Empty</td>
+</tr>
+</tbody>
+</table>
+<p>No key is required for any current feature.</p>
+<h2 id="143-ingestion-commands">14.3 Ingestion commands</h2>
+<pre><code class="language-powershell">cd backend
+.\.venv\Scripts\activate
+python -m app.ingestion.cli weather    # archive + forecast
+python -m app.ingestion.cli landuse    # OSM landuse → cell shares
+python -m app.ingestion.cli works      # OSM construction sites
+python -m app.ingestion.cli all
+</code></pre>
+<p>Ingestion is manual by design. The API does not call external services at startup, so the
+demo starts quickly and predictably.</p>
+<h2 id="144-docker">14.4 Docker</h2>
+<pre><code class="language-bash">docker compose up --build
+</code></pre>
+<ul>
+<li>Frontend: <a href="http://localhost:8080">http://localhost:8080</a></li>
+<li>API docs: <a href="http://localhost:8000/docs">http://localhost:8000/docs</a></li>
+</ul>
+<p>The stack runs the frontend behind nginx and the API on SQLite in a named volume. Set
+<code>DATABASE_URL</code> to a PostgreSQL/PostGIS instance if needed.</p>
+<h2 id="145-notable-implementation-details">14.5 Notable implementation details</h2>
+<table>
+<thead>
+<tr>
+<th>Detail</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed IST offset (<code>UTC+05:30</code>)</td>
+<td>The Windows virtual environment lacks <code>tzdata</code>, so <code>ZoneInfo("Asia/Kolkata")</code> fails</td>
+</tr>
+<tr>
+<td>User-Agent includes a URL</td>
+<td>Wikimedia Commons returns 403 without it</td>
+</tr>
+<tr>
+<td>Overpass relation-area query</td>
+<td>Bounding-box queries time out for Indore</td>
+</tr>
+<tr>
+<td>Empty Overpass response treated as failure</td>
+<td>Prevents a busy server from wiping stored data</td>
+</tr>
+<tr>
+<td>In-memory TTL cache</td>
+<td>Keeps live endpoints fast and inside free limits</td>
+</tr>
+<tr>
+<td>5-minute weather cache</td>
+<td>Balances freshness and rate limits</td>
+</tr>
+<tr>
+<td>Grid polygons from cell centres</td>
+<td>Map stays usable without basemap tiles</td>
+</tr>
+<tr>
+<td>Camel-case JSON</td>
+<td>Matches TypeScript interfaces directly</td>
+</tr>
+<tr>
+<td><code>baseUrl</code> avoided in <code>tsconfig</code></td>
+<td>TypeScript 7 removed it</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="15-testing-and-validation">15. Testing and Validation</h1>
+<h2 id="151-strategy">15.1 Strategy</h2>
+<p>Testing is layered:</p>
+<ol>
+<li><strong>Unit and integration tests</strong> for the backend using pytest and FastAPI's test client.</li>
+<li><strong>Static checks</strong> with Ruff for Python and Oxlint for TypeScript.</li>
+<li><strong>Production build</strong> with <code>tsc -b &amp;&amp; vite build</code>.</li>
+<li><strong>Manual browser verification</strong> with headless Chrome against the running app.</li>
+<li><strong>Live endpoint checks</strong> against real Open-Meteo, Commons and the local database.</li>
+</ol>
+<h2 id="152-backend-test-suite">15.2 Backend test suite</h2>
+<p>The suite contains <strong>36 tests</strong> across six files:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Tests</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_complaints.py</code></td>
+<td>12</td>
+<td>Create, list, filter, detail, update, notes, validation</td>
+</tr>
+<tr>
+<td><code>test_health.py</code></td>
+<td>3</td>
+<td>Liveness and readiness</td>
+</tr>
+<tr>
+<td><code>test_ingestion.py</code></td>
+<td>4</td>
+<td>Ingestion runs, feature summary, stored weather</td>
+</tr>
+<tr>
+<td><code>test_live.py</code></td>
+<td>6</td>
+<td>Hydrology, screening model, live weather, photo filtering, city works</td>
+</tr>
+<tr>
+<td><code>test_meta.py</code></td>
+<td>4</td>
+<td>Metadata, localities, grid, incidents</td>
+</tr>
+<tr>
+<td><code>test_risk.py</code></td>
+<td>7</td>
+<td>Risk surface, summary, cell detail, simulation</td>
+</tr>
+</tbody>
+</table>
+<p>Result:</p>
+<pre><code class="language-text">....................................                                     [100%]
+36 passed
+</code></pre>
+<p><code>ruff check app tests</code> reports <strong>All checks passed</strong>.</p>
+<h2 id="153-frontend-verification">15.3 Frontend verification</h2>
+<ul>
+<li><code>npm run build</code> completes successfully.</li>
+<li>Oxlint reports only pre-existing fast-refresh and component-export warnings, no errors.</li>
+<li>Headless Chrome verification confirmed:</li>
+<li>the landing page renders the live rain badge, stats and grid map;</li>
+<li><code>/city</code> loads 6 photos, all with non-zero natural width;</li>
+<li>no section remains stuck on "Loading";</li>
+<li>the risk surface, works and photo sections all render.</li>
+</ul>
+<h2 id="154-live-verification-results">15.4 Live verification results</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Live weather</td>
+<td>25.2 °C, 0.0 mm at test time</td>
+</tr>
+<tr>
+<td>Risk surface</td>
+<td>1,887 cells, mean 7.76%, top <code>I1740</code> at 43.92%</td>
+</tr>
+<tr>
+<td>Photos</td>
+<td>6 returned with author and licence</td>
+</tr>
+<tr>
+<td>City works</td>
+<td>4 sourced projects, 0 mapped construction sites</td>
+</tr>
+<tr>
+<td>Data health</td>
+<td>Last ingestion run visible</td>
+</tr>
+<tr>
+<td>Offline fallback</td>
+<td>Landing and authority overview fall back cleanly</td>
+</tr>
+</tbody>
+</table>
+<h2 id="155-what-testing-does-not-prove">15.5 What testing does not prove</h2>
+<ul>
+<li>It does not prove predictive accuracy; no labelled data exists.</li>
+<li>It does not prove production scalability; SQLite and a single process are demo choices.</li>
+<li>It does not prove accessibility conformance; manual checks are not a formal audit.</li>
+<li>It does not prove the correctness of OSM or Open-Meteo data.</li>
+</ul>
+<p>These are stated openly rather than implied away.</p>
+<hr />
+<h1 id="16-results-and-discussion">16. Results and Discussion</h1>
+<h2 id="161-functional-results">16.1 Functional results</h2>
+<p>The prototype delivers:</p>
+<ul>
+<li>a working role-selection landing page;</li>
+<li>a complete citizen flow from report to timeline;</li>
+<li>a complete authority flow from risk map to complaint update;</li>
+<li>a live city page with real weather, works and photos;</li>
+<li>persistent complaints with department routing;</li>
+<li>a data-health page for ingestion; and</li>
+<li>consistent provenance labels.</li>
+</ul>
+<h2 id="162-live-data-results">16.2 Live data results</h2>
+<p>At the time of verification:</p>
+<ul>
+<li>Open-Meteo returned current conditions and a 24-hour nowcast;</li>
+<li>the screening model scored all 1,887 cells in well under a second after cache warm-up;</li>
+<li>Commons returned licensed Indore photographs with attribution;</li>
+<li>the works endpoint returned four sourced projects;</li>
+<li>Overpass returned no construction features, and the UI correctly showed none.</li>
+</ul>
+<p>The last point is important: a less honest project would have filled the gap with invented
+sites. CivicLens X shows the empty state.</p>
+<h2 id="163-model-output-results">16.3 Model output results</h2>
+<p>On a dry day the mean screening score was <strong>7.76%</strong>, with the highest cell at <strong>43.92%</strong>.
+Because the rainfall term was zero, this ranking came entirely from terrain wetness, built-up
+share, drainage proximity and road density. That is the expected behaviour of a physical
+screening index: even without rain, low and heavily built cells rank higher.</p>
+<p>The result should be read as a <strong>relative ranking</strong>, not as a calibrated probability. The
+report repeats this because it is the most likely source of misinterpretation.</p>
+<h2 id="164-discussion">16.4 Discussion</h2>
+<p>The project demonstrates that useful urban screening does not require a trained model or
+paid data. It requires:</p>
+<ol>
+<li>a clean spatial unit (the 250 m grid);</li>
+<li>real terrain and land-use inputs;</li>
+<li>a live rainfall signal;</li>
+<li>a transparent formula; and</li>
+<li>honest labels.</li>
+</ol>
+<p>The hardest part was not the UI or the API; it was <strong>data provenance</strong>. Open datasets are
+partial, inconsistent and sometimes unavailable. The engineering response was to make
+failure visible: fallbacks, stale flags, source labels and empty states.</p>
+<p>The second hardest part was <strong>resisting fake accuracy</strong>. A student project is rewarded for
+impressive metrics, but inventing them would undermine the entire premise. The decision to
+ship an unvalidated physical index, clearly labelled, is the project's main methodological
+contribution.</p>
+<h2 id="165-figures-to-include">16.5 Figures to include</h2>
+<p>Insert your own screenshots at these points:</p>
+<table>
+<thead>
+<tr>
+<th>Figure</th>
+<th>Suggested content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fig. 1</td>
+<td>Landing page with role cards and live snapshot</td>
+</tr>
+<tr>
+<td>Fig. 2</td>
+<td><code>/city</code> weather and rain chart</td>
+</tr>
+<tr>
+<td>Fig. 3</td>
+<td><code>/city</code> risk ring and hotspot list</td>
+</tr>
+<tr>
+<td>Fig. 4</td>
+<td><code>/city</code> works cards and photo mosaic</td>
+</tr>
+<tr>
+<td>Fig. 5</td>
+<td>Citizen report form with map pin</td>
+</tr>
+<tr>
+<td>Fig. 6</td>
+<td>Complaint detail timeline</td>
+</tr>
+<tr>
+<td>Fig. 7</td>
+<td>Authority overview</td>
+</tr>
+<tr>
+<td>Fig. 8</td>
+<td>Future risk map with legend</td>
+</tr>
+<tr>
+<td>Fig. 9</td>
+<td>Prediction explorer factor breakdown</td>
+</tr>
+<tr>
+<td>Fig. 10</td>
+<td>Simulator before/after</td>
+</tr>
+<tr>
+<td>Fig. 11</td>
+<td>Complaint management table</td>
+</tr>
+<tr>
+<td>Fig. 12</td>
+<td>Data health page</td>
+</tr>
+<tr>
+<td>Fig. 13</td>
+<td>API docs (<code>/docs</code>)</td>
+</tr>
+<tr>
+<td>Fig. 14</td>
+<td>Test run output</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="17-limitations">17. Limitations</h1>
+<ol>
+<li><strong>No verified labels.</strong> There is no trained model and no accuracy metric. The screening
+   index is physically based and unvalidated.</li>
+<li><strong>Two scoring paths.</strong> Older screens use the prototype scorer; <code>/city</code> and the landing
+   snapshot use the live index. They can disagree, and the UI labels which is which.</li>
+<li><strong>Partial land-use coverage.</strong> About 46% of cells have a mapped OSM land-use polygon;
+   the rest use a proxy.</li>
+<li><strong>Overpass instability.</strong> Construction ingestion can fail for hours. The city page then
+   shows no mapped sites rather than stale data.</li>
+<li><strong>No local defect photos.</strong> Commons has no geotagged Indore waterlogging or pothole
+   archive. Photos are city context, not defect evidence.</li>
+<li><strong>Missing completion dates.</strong> Several major works have no published completion date; the
+   UI leaves the field blank instead of guessing.</li>
+<li><strong>Synthetic incidents and complaints.</strong> The 316 incidents and 24 seed complaints are
+   demo data.</li>
+<li><strong>No authentication.</strong> Portals are role-selection demos, not secure systems.</li>
+<li><strong>Local-only complaint state in older screens.</strong> The API-backed flow persists, but some
+   legacy screens still use browser storage.</li>
+<li><strong>SQLite and single process.</strong> Suitable for a demo, not for production load.</li>
+<li><strong>Basemap dependency.</strong> Tiles need network access; the grid still renders without them.</li>
+<li><strong>Bundle size.</strong> MapLibre and Recharts are loaded eagerly; code splitting is future work.</li>
+<li><strong>No formal accessibility audit.</strong> Basic checks only.</li>
+<li><strong>Not for operational use.</strong> Scores must not drive real engineering or emergency
+    decisions.</li>
+<li><strong>Metadata lag.</strong> <code>GET /meta</code> still describes the original prototype scorer; the live
+    screening model card is returned by <code>GET /risk/surface</code>. Unifying the two is a small
+    but pending cleanup.</li>
+</ol>
+<hr />
+<h1 id="18-future-work">18. Future Work</h1>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Labels</td>
+<td>Partner with IMC or a research group to obtain verified waterlogging records</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Calibrate the screening index; later train and validate a supervised model</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Report precision, recall, calibration and spatial cross-validation honestly</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Add drain network, culvert capacity and waste-collection data</td>
+</tr>
+<tr>
+<td>Real-time</td>
+<td>Add sensor or CCTV ingestion where legally available</td>
+</tr>
+<tr>
+<td>Photos</td>
+<td>Allow citizens to attach verified before/after photos with consent</td>
+</tr>
+<tr>
+<td>Explanations</td>
+<td>Add optional Gemini-generated plain-language summaries with rule-based fallback</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>Move every screen to the live API and remove bundled duplication</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Code-split MapLibre and Recharts; add server-side tile caching</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>PostgreSQL/PostGIS, container orchestration and monitoring</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Formal WCAG audit and keyboard testing</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>Progressive web app with offline report drafts</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>User study with citizens and municipal staff</td>
+</tr>
+</tbody>
+</table>
+<p>The most important next step is <strong>verified labels</strong>. Everything else is engineering; labels
+are the scientific bottleneck.</p>
+<hr />
+<h1 id="19-conclusion">19. Conclusion</h1>
+<p>CivicLens X shows that a small, well-scoped civic intelligence system can be built from
+free and open data without exaggerating what it knows. It joins citizen reports, terrain,
+land use, drainage proximity and live rainfall into a single workflow for Indore. It gives
+citizens a way to report and follow issues, and authorities a way to see risk, understand
+its drivers, test scenarios and manage complaints.</p>
+<p>The project's defining choice is honesty. It does not claim a trained model, a measured
+accuracy or complete data coverage. Instead it ships a transparent physical screening index,
+labels every layer by provenance, and documents its gaps. That makes it a defensible college
+project and a sound foundation for the harder work that follows: obtaining verified labels,
+calibrating the index and eventually validating a supervised model.</p>
+<hr />
+<h1 id="20-references">20. References</h1>
+<ol>
+<li>OpenStreetMap contributors. <em>OpenStreetMap</em>. <a href="https://www.openstreetmap.org">https://www.openstreetmap.org</a> (ODbL 1.0).</li>
+<li>Open-Meteo. <em>Free Weather API</em>. <a href="https://open-meteo.com">https://open-meteo.com</a> (CC-BY 4.0).</li>
+<li>Copernicus. <em>Copernicus DEM GLO-90</em>. European Space Agency.</li>
+<li>Wikimedia Commons. <a href="https://commons.wikimedia.org">https://commons.wikimedia.org</a> (per-image licences).</li>
+<li>OpenFreeMap. <a href="https://openfreemap.org">https://openfreemap.org</a>.</li>
+<li>FastAPI. <a href="https://fastapi.tiangolo.com">https://fastapi.tiangolo.com</a>.</li>
+<li>SQLAlchemy. <a href="https://www.sqlalchemy.org">https://www.sqlalchemy.org</a>.</li>
+<li>React. <a href="https://react.dev">https://react.dev</a>.</li>
+<li>MapLibre GL JS. <a href="https://maplibre.org">https://maplibre.org</a>.</li>
+<li>Recharts. <a href="https://recharts.org">https://recharts.org</a>.</li>
+<li>Tailwind CSS. <a href="https://tailwindcss.com">https://tailwindcss.com</a>.</li>
+<li>Beven, K. J., and Kirkby, M. J. "A physically based, variable contributing area model of
+    basin hydrology." <em>Hydrological Sciences Bulletin</em>, 1979.</li>
+<li>O'Callaghan, J. F., and Mark, D. M. "The extraction of drainage networks from digital
+    elevation data." <em>Computer Vision, Graphics, and Image Processing</em>, 1984.</li>
+<li>Press Information Bureau. <em>Indore Metro</em> press release.
+    <a href="https://www.pib.gov.in">https://www.pib.gov.in</a>.</li>
+<li>Wikipedia. <em>Indore Metro</em>. <a href="https://en.wikipedia.org/wiki/Indore_Metro">https://en.wikipedia.org/wiki/Indore_Metro</a>.</li>
+<li>Free Press Journal. <em>Indore–Ujjain Metro only after Simhastha 2028</em>.
+    <a href="https://www.freepressjournal.in">https://www.freepressjournal.in</a>.</li>
+<li>CivicLens X repository. <a href="https://github.com/DKP-RGB/civiclens-x">https://github.com/DKP-RGB/civiclens-x</a>.</li>
+</ol>
+<hr />
+<h1 id="21-appendices">21. Appendices</h1>
+<h2 id="appendix-a-sample-api-responses">Appendix A — Sample API responses</h2>
+<h3 id="get-apiv1meta-abridged-actual-field-names"><code>GET /api/v1/meta</code> (abridged, actual field names)</h3>
+<pre><code class="language-json">{
+  &quot;app&quot;: &quot;CivicLens X&quot;,
+  &quot;phase&quot;: &quot;4 - public data ingestion (frontend still runs on bundled data)&quot;,
+  &quot;city&quot;: &quot;Indore&quot;,
+  &quot;grid&quot;: { &quot;cellSizeMeters&quot;: 250, &quot;totalCells&quot;: 1887 },
+  &quot;model&quot;: {
+    &quot;name&quot;: &quot;Waterlogging risk - prototype scorer&quot;,
+    &quot;version&quot;: &quot;0.1.0-prototype&quot;,
+    &quot;algorithm&quot;: &quot;Transparent logistic scoring (XGBoost planned for Phase 5)&quot;,
+    &quot;status&quot;: &quot;API prototype - no trained ML model yet&quot;,
+    &quot;horizonHours&quot;: 24,
+    &quot;trainedAt&quot;: null,
+    &quot;metrics&quot;: { &quot;precision&quot;: null, &quot;recall&quot;: null, &quot;f1&quot;: null, &quot;prAuc&quot;: null },
+    &quot;dataSources&quot;: [&quot;…&quot;],
+    &quot;disclaimer&quot;: &quot;Prototype only. Risk values are illustrative…&quot;
+  },
+  &quot;localities&quot;: [&quot;… 20 items …&quot;],
+  &quot;provenance&quot;: [&quot;…&quot;],
+  &quot;disclaimers&quot;: [&quot;…&quot;]
+}
+</code></pre>
+<blockquote>
+<p><code>/meta</code> still describes the original prototype scorer. The live screening index has its
+own model card, returned by <code>GET /api/v1/risk/surface</code> under the <code>model</code> key. This is a
+known documentation gap noted in Chapter 17.</p>
+</blockquote>
+<h3 id="get-apiv1cityworks-abridged"><code>GET /api/v1/city/works</code> (abridged)</h3>
+<pre><code class="language-json">{
+  &quot;asOf&quot;: &quot;2026-11-25&quot;,
+  &quot;projects&quot;: [
+    {
+      &quot;id&quot;: &quot;indore-metro-yellow-line&quot;,
+      &quot;name&quot;: &quot;Indore Metro — Yellow Line&quot;,
+      &quot;status&quot;: &quot;operational&quot;,
+      &quot;summary&quot;: &quot;About 17–18 km and 16 stations in service.&quot;,
+      &quot;sourceName&quot;: &quot;Press Information Bureau&quot;,
+      &quot;sourceUrl&quot;: &quot;https://www.pib.gov.in/...&quot;
+    }
+  ],
+  &quot;sites&quot;: [],
+  &quot;lastIngestedAt&quot;: &quot;2026-11-25T12:32:03.846Z&quot;
+}
+</code></pre>
+<h2 id="appendix-b-command-reference">Appendix B — Command reference</h2>
+<pre><code class="language-powershell"># Backend
+cd backend
+.\.venv\Scripts\activate
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+python -m pytest -q
+python -m ruff check app tests
+
+# Ingestion
+python -m app.ingestion.cli weather
+python -m app.ingestion.cli landuse
+python -m app.ingestion.cli works
+
+# Frontend
+cd frontend
+npm install
+npm run dev
+npm run build
+npm run lint
+</code></pre>
+<h2 id="appendix-c-viva-questions-and-short-answers">Appendix C — Viva questions and short answers</h2>
+<p><strong>Q1. Is this a machine-learning project?</strong>
+It contains model output, but no trained ML model. It uses a physically based screening
+index because no verified Indore waterlogging labels exist. Training on synthetic incidents
+would produce meaningless metrics.</p>
+<p><strong>Q2. What is TWI?</strong>
+The topographic wetness index, <code>ln(a / tan β)</code>. It measures how wet and flat a location is,
+given its upslope contributing area and slope. It is computed here from the real DEM using
+D8 flow accumulation.</p>
+<p><strong>Q3. Why 250 m cells?</strong>
+They are fine enough to show neighbourhood patterns and coarse enough to render 1,887
+polygons smoothly in a browser.</p>
+<p><strong>Q4. How do you know the data is real?</strong>
+Every layer is labelled. Boundary, roads, waterways, elevation, land use, weather and photos
+come from cited public sources. Incidents, population and assets are simulated and labelled
+as such. The README and <code>/guide</code> explain the difference.</p>
+<p><strong>Q5. What happens when an external API fails?</strong>
+The system falls back: cached weather, bundled scorer, curated photos, empty construction
+state. It never invents data.</p>
+<p><strong>Q6. Can this be used by the municipal corporation today?</strong>
+No. It is a prototype with simulated complaints, no authentication and an unvalidated model.
+It is a foundation, not an operational system.</p>
+<p><strong>Q7. What is the biggest limitation?</strong>
+The absence of verified labels. That blocks training, calibration and any honest accuracy
+claim.</p>
+<p><strong>Q8. What would you do with more time?</strong>
+Obtain verified waterlogging records, calibrate the screening index, validate it with
+spatial cross-validation, and connect the remaining screens to the live API.</p>
+<h2 id="appendix-d-screenshot-checklist">Appendix D — Screenshot checklist</h2>
+<ul>
+<li>[ ] Landing page, desktop</li>
+<li>[ ] Landing page, mobile</li>
+<li>[ ] City pulse, weather and rain chart</li>
+<li>[ ] City pulse, risk ring and hotspots</li>
+<li>[ ] City pulse, works and photos</li>
+<li>[ ] Guide page</li>
+<li>[ ] Citizen dashboard</li>
+<li>[ ] Report form with map</li>
+<li>[ ] Complaint detail timeline</li>
+<li>[ ] Locality risk</li>
+<li>[ ] Authority overview</li>
+<li>[ ] Future risk map</li>
+<li>[ ] Prediction explorer</li>
+<li>[ ] Infrastructure</li>
+<li>[ ] Simulator</li>
+<li>[ ] Preventive actions</li>
+<li>[ ] Complaint management</li>
+<li>[ ] Data health</li>
+<li>[ ] API docs</li>
+<li>[ ] Test output</li>
+<li>[ ] Database tables (optional)</li>
+</ul>
+<h2 id="appendix-e-glossary">Appendix E — Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEM</td>
+<td>Digital Elevation Model</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Eight-direction flow routing algorithm</td>
+</tr>
+<tr>
+<td>TWI</td>
+<td>Topographic Wetness Index</td>
+</tr>
+<tr>
+<td>OSM</td>
+<td>OpenStreetMap</td>
+</tr>
+<tr>
+<td>ODbL</td>
+<td>Open Database Licence</td>
+</tr>
+<tr>
+<td>GIS</td>
+<td>Geographic Information System</td>
+</tr>
+<tr>
+<td>SPA</td>
+<td>Single-Page Application</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Application Programming Interface</td>
+</tr>
+<tr>
+<td>CORS</td>
+<td>Cross-Origin Resource Sharing</td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>Time To Live (cache expiry)</td>
+</tr>
+<tr>
+<td>IST</td>
+<td>Indian Standard Time, UTC+05:30</td>
+</tr>
+<tr>
+<td>IMC</td>
+<td>Indore Municipal Corporation</td>
+</tr>
+<tr>
+<td>PIB</td>
+<td>Press Information Bureau</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>End of report.</strong></p>
+
+<script type="module">
+  try {
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+    mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose', flowchart: { htmlLabels: true, curve: 'basis' } });
+    await mermaid.run({ nodes: document.querySelectorAll('pre.mermaid') });
+    document.body.dataset.mermaidReady = 'true';
+  } catch (error) {
+    document.body.dataset.mermaidReady = 'failed';
+    console.error(error);
+  }
+</script>
+
+</body>
+</html>

@@ -230,7 +230,7 @@ export function IndoreMap({
       map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 90 }), 'bottom-left')
     }
     map.addControl(
-      new maplibregl.AttributionControl({ compact: true, customAttribution: 'CivicLens X · Indore' }),
+      new maplibregl.AttributionControl({ compact: true, customAttribution: 'Civic Lens · Indore' }),
       'bottom-right',
     )
 
@@ -448,7 +448,7 @@ export function IndoreMap({
       } else if (!map.isStyleLoaded()) {
         setError('The basemap style could not be loaded.')
       }
-      console.warn('CivicLens X map:', message || event)
+      console.warn('Civic Lens map:', message || event)
     })
 
     const observer = new ResizeObserver(() => map.resize())

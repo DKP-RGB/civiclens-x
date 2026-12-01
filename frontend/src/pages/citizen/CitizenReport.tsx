@@ -140,7 +140,7 @@ export function CitizenReport() {
       if (result.distanceMeters > 2000) {
         toast({
           title: 'Outside the supported area',
-          description: 'CivicLens X currently accepts reports inside the Indore City study boundary only.',
+          description: 'Civic Lens currently accepts reports inside the Indore City study boundary only.',
           variant: 'error',
         })
         return

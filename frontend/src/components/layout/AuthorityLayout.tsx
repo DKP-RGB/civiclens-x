@@ -293,7 +293,7 @@ export function AuthorityLayout() {
               className="flex items-center gap-2 rounded-md px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
             >
               <BookOpen className="h-4 w-4" />
-              How to use CivicLens X
+              How to use Civic Lens
             </Link>
             <Link
               to="/"

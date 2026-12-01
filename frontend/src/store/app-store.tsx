@@ -83,7 +83,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
     } catch (error) {
-      console.warn('CivicLens X: could not persist demo state', error)
+      console.warn('Civic Lens: could not persist demo state', error)
     }
   }, [state])
 

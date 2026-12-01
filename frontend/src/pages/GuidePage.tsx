@@ -73,7 +73,7 @@ const FAQ = [
   },
   {
     q: 'Does it work for other cities?',
-    a: 'No. CivicLens X is built only for Indore. Locations outside the Indore study boundary are rejected.',
+    a: 'No. Civic Lens is built only for Indore. Locations outside the Indore study boundary are rejected.',
   },
   {
     q: 'Is my complaint sent to the municipal corporation?',
@@ -111,10 +111,10 @@ export function GuidePage() {
           2-minute guide
         </div>
         <h1 className="mt-4 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-          How to use CivicLens X
+          How to use Civic Lens
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          CivicLens X shows where waterlogging and road damage are most likely in Indore, and lets
+          Civic Lens shows where waterlogging and road damage are most likely in Indore, and lets
           citizens report issues that feed the same map. This page explains the score, the colours and
           which numbers are real.
         </p>
@@ -304,7 +304,7 @@ export function GuidePage() {
         </div>
 
         <p className="mt-6 text-center text-[10px] leading-relaxed text-muted-foreground">
-          CivicLens X · Indore Urban Intelligence · Prototype, not an operational warning system.
+          Civic Lens · Indore Urban Intelligence · Prototype, not an operational warning system.
         </p>
       </main>
     </div>

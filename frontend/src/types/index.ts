@@ -1,4 +1,4 @@
-// Core domain types shared across the CivicLens X frontend.
+// Core domain types shared across the Civic Lens frontend.
 // Phase 2 uses bundled mock data behind these types; Phase 9 swaps the source
 // for the FastAPI backend without changing page components.
 

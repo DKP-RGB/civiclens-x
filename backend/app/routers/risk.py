@@ -106,6 +106,11 @@ def get_surface(
     built_up = {
         row.cell_id: row.built_up_share
         for row in db.execute(select(CellFeature)).scalars()
+        # The ingestion writes a row for every cell, including cells with no
+        # mapped land-use. A row with all three shares at zero means "not
+        # mapped", so those cells must keep the bundled proxy instead of being
+        # treated as measured zero built-up.
+        if row.built_up_share > 0 or row.green_share > 0 or row.water_share > 0
     }
     return susceptibility.compute_surface(
         susceptibility.RainfallInputs(rain1h, rain3h, rain24h, source),
