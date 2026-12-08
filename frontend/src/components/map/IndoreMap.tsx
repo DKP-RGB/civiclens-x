@@ -1,11 +1,18 @@
 import * as React from 'react'
 import * as maplibregl from 'maplibre-gl'
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import type { Feature, FeatureCollection, Point, Polygon } from 'geojson'
 import { Loader2, MapPin, Route, Waves } from 'lucide-react'
 import type { CellRisk, Incident, LatLng, Locality, RiskLevel } from '@/types'
 import { RISK_LEVEL_META } from '@/lib/status'
 import { cn } from '@/lib/utils'
+
+// MapLibre resolves its worker relative to `import.meta.url`. In a bundled
+// production build that points at `/assets/maplibre-gl-worker.mjs`, which Vite
+// does not emit, so the map silently falls back to a blank canvas. Bundling the
+// worker here gives MapLibre a URL that exists in both dev and production.
+maplibregl.setWorkerUrl(maplibreWorkerUrl)
 
 export type MapColorMode = 'risk' | 'delta'
 
