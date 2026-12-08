@@ -1,4 +1,4 @@
-# Civic Lens
+# CivicLens
 
 ## A Predictive Urban Intelligence Platform for Indore
 
@@ -8,7 +8,7 @@
 
 | Field | Details |
 | --- | --- |
-| Project title | Civic Lens — Predictive Urban Intelligence for Indore |
+| Project title | CivicLens — Predictive Urban Intelligence for Indore |
 | Submitted by | `<Student Name>` |
 | Roll number | `<Roll Number>` |
 | Course | `<B.Tech / BCA / MCA / M.Tech — branch>` |
@@ -32,7 +32,7 @@
 # Certificate
 
 This is to certify that `<Student Name>`, bearing roll number `<Roll Number>`, has
-satisfactorily completed the project entitled **"Civic Lens — A Predictive Urban
+satisfactorily completed the project entitled **"CivicLens — A Predictive Urban
 Intelligence Platform for Indore"** under my supervision, in partial fulfilment of the
 requirements for the award of the degree of `<Degree>` in `<Branch>` from `<University>`
 during the academic session `<2026–27>`.
@@ -55,7 +55,7 @@ has not been submitted elsewhere for the award of any other degree or diploma.
 
 # Declaration
 
-I hereby declare that the project report entitled **"Civic Lens — A Predictive Urban
+I hereby declare that the project report entitled **"CivicLens — A Predictive Urban
 Intelligence Platform for Indore"** is a record of my own work carried out under the
 guidance of `<Guide Name>`. All sources of data, code libraries, public datasets and
 photographs used are acknowledged in the References and Attribution sections. This report
@@ -97,7 +97,7 @@ in scientific archives; and construction updates appear in news reports. None of
 sources is joined to the others, so a citizen cannot see why a road floods every monsoon and
 an engineer cannot easily prioritise the next drain repair.
 
-**Civic Lens** is a two-portal, Indore-only prototype that joins these fragments into one
+**CivicLens** is a two-portal, Indore-only prototype that joins these fragments into one
 transparent workflow. The citizen portal lets a resident report an issue with a photograph,
 category and map location, follow the complaint through a five-stage lifecycle, and see the
 relative risk of their locality. The authority portal provides a city-wide risk overview, a
@@ -156,7 +156,7 @@ Open-Meteo, civic complaints, FastAPI, React, MapLibre, Indore.
 
 ## 1.1 Overview
 
-Civic Lens is a predictive urban intelligence prototype for **Indore, Madhya Pradesh**. It
+CivicLens is a predictive urban intelligence prototype for **Indore, Madhya Pradesh**. It
 has two audiences and therefore two portals:
 
 - **Citizens** report civic problems, track their resolution and understand local risk.
@@ -184,7 +184,7 @@ interaction of:
 - historical patterns of repeated flooding.
 
 A useful civic system must connect these factors to the complaints citizens actually file.
-Civic Lens is an attempt to build that connection with open data and transparent methods,
+CivicLens is an attempt to build that connection with open data and transparent methods,
 rather than a black-box model trained on invented labels.
 
 ## 1.3 Motivation
@@ -337,7 +337,7 @@ TWI = ln(a / tan β)
 where `a` is the upslope contributing area per unit contour length and `β` is the local
 slope angle. Higher TWI means flatter, lower, wetter ground with a large contributing area.
 TWI is a standard descriptor in hydrology and terrain analysis; it is not a trained model.
-Civic Lens computes it directly from the real DEM grid.
+CivicLens computes it directly from the real DEM grid.
 
 ## 3.3 Screening models versus supervised learning
 
@@ -352,7 +352,7 @@ when labels become available.
 
 Existing municipal helplines and portals accept complaints but rarely connect them to
 terrain or weather. Civic technology projects often visualise complaints on a map but stop
-at description. Civic Lens adds a risk surface and an explanation layer, while keeping the
+at description. CivicLens adds a risk surface and an explanation layer, while keeping the
 complaint workflow as the primary citizen interaction.
 
 ## 3.5 Open geospatial data
@@ -372,7 +372,7 @@ The project uses these sources precisely because they are free, keyless and cita
 
 ## 4.1 Existing system and gaps
 
-| Existing approach | Strength | Gap addressed by Civic Lens |
+| Existing approach | Strength | Gap addressed by CivicLens |
 | --- | --- | --- |
 | Municipal helpline / portal | Official complaint intake | No link to terrain, rainfall or cell-level risk |
 | Social media reports | Fast, photographic | No structure, location normalisation or status tracking |
@@ -1710,7 +1710,7 @@ At the time of verification:
 - Overpass returned no construction features, and the UI correctly showed none.
 
 The last point is important: a less honest project would have filled the gap with invented
-sites. Civic Lens shows the empty state.
+sites. CivicLens shows the empty state.
 
 ## 16.3 Model output results
 
@@ -1823,7 +1823,7 @@ are the scientific bottleneck.
 
 # 19. Conclusion
 
-Civic Lens shows that a small, well-scoped civic intelligence system can be built from
+CivicLens shows that a small, well-scoped civic intelligence system can be built from
 free and open data without exaggerating what it knows. It joins citizen reports, terrain,
 land use, drainage proximity and live rainfall into a single workflow for Indore. It gives
 citizens a way to report and follow issues, and authorities a way to see risk, understand
@@ -1859,7 +1859,7 @@ calibrating the index and eventually validating a supervised model.
 15. Wikipedia. *Indore Metro*. <https://en.wikipedia.org/wiki/Indore_Metro>.
 16. Free Press Journal. *Indore–Ujjain Metro only after Simhastha 2028*.
     <https://www.freepressjournal.in>.
-17. Civic Lens repository. <https://github.com/DKP-RGB/civiclens-x>.
+17. CivicLens repository. <https://github.com/DKP-RGB/civiclens-x>.
 
 ---
 
@@ -1871,7 +1871,7 @@ calibrating the index and eventually validating a supervised model.
 
 ```json
 {
-  "app": "Civic Lens",
+  "app": "CivicLens",
   "phase": "4 - public data ingestion (frontend still runs on bundled data)",
   "city": "Indore",
   "grid": { "cellSizeMeters": 250, "totalCells": 1887 },

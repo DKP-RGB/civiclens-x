@@ -1,4 +1,4 @@
-// Core domain types shared across the Civic Lens frontend.
+// Core domain types shared across the CivicLens frontend.
 // Phase 2 uses bundled mock data behind these types; Phase 9 swaps the source
 // for the FastAPI backend without changing page components.
 
@@ -42,7 +42,7 @@ export interface Locality {
   /** Approximate centroid from public place data — not an official ward boundary. */
   coordinatesNote: string
   description: string
-  /** Simulated baseline susceptibility used by the illustrative risk score. */
+  /** Simulated baseline susceptibility used by the demo scorer and as a model feature. */
   baseSusceptibility: number
   populationEstimate: number
 }

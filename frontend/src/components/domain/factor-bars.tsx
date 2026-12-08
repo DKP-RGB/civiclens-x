@@ -36,7 +36,7 @@ export function FactorBars({ factors, className }: { factors: RiskFactor[]; clas
         </div>
       ))}
       <p className="pt-1 text-[10px] leading-relaxed text-muted-foreground">
-        Shares are normalised across the displayed drivers. Illustrative scoring, not a trained SHAP
+        Shares are normalised across the displayed drivers. Trained-model shares are coefficient × standardised input, not a SHAP
         explanation.
       </p>
     </div>

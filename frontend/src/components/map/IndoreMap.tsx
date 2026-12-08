@@ -14,6 +14,10 @@ export interface MapLayers {
   heatmap: boolean
   incidents: boolean
   labels: boolean
+  /** Toggle the OpenStreetMap transportation layers in the basemap. */
+  roads?: boolean
+  /** Toggle mapped water polygons and waterway lines in the basemap. */
+  waterlines?: boolean
 }
 
 export interface IndoreMapProps {
@@ -150,7 +154,7 @@ export function IndoreMap({
   incidents = [],
   localities = [],
   theme = 'dark',
-  layers = { grid: true, heatmap: false, incidents: true, labels: true },
+  layers = { grid: true, heatmap: false, incidents: true, labels: true, roads: true, waterlines: true },
   selectedCellId,
   onSelectCell,
   onSelectIncident,
@@ -230,7 +234,7 @@ export function IndoreMap({
       map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 90 }), 'bottom-left')
     }
     map.addControl(
-      new maplibregl.AttributionControl({ compact: true, customAttribution: 'Civic Lens · Indore' }),
+      new maplibregl.AttributionControl({ compact: true, customAttribution: 'CivicLens · Indore' }),
       'bottom-right',
     )
 
@@ -448,7 +452,7 @@ export function IndoreMap({
       } else if (!map.isStyleLoaded()) {
         setError('The basemap style could not be loaded.')
       }
-      console.warn('Civic Lens map:', message || event)
+      console.warn('CivicLens map:', message || event)
     })
 
     const observer = new ResizeObserver(() => map.resize())
@@ -526,6 +530,29 @@ export function IndoreMap({
     map.setLayoutProperty('locality-labels', 'visibility', layers.labels ? 'visible' : 'none')
     map.setLayoutProperty('locality-dots', 'visibility', layers.labels ? 'visible' : 'none')
   }, [layers, ready])
+
+  // Roads and waterlines are basemap layers rather than new geometry. Toggle
+  // them by their OpenStreetMap source-layer so the same control works across
+  // the OpenFreeMap styles without downloading anything extra.
+  React.useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    const showRoads = layers.roads ?? true
+    const showWater = layers.waterlines ?? true
+    for (const layer of map.getStyle()?.layers ?? []) {
+      const sourceLayer = (layer as { 'source-layer'?: string })['source-layer']
+      if (!sourceLayer) continue
+      let visible: boolean | null = null
+      if (sourceLayer === 'transportation') visible = showRoads
+      else if (sourceLayer === 'waterway' || sourceLayer === 'water') visible = showWater
+      if (visible === null) continue
+      try {
+        map.setLayoutProperty(layer.id, 'visibility', visible ? 'visible' : 'none')
+      } catch {
+        // A style can replace a layer while the map is loading; skip it.
+      }
+    }
+  }, [layers.roads, layers.waterlines, ready])
 
   React.useEffect(() => {
     const map = mapRef.current

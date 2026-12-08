@@ -69,7 +69,7 @@ class ComplaintCreate(CamelModel):
             INDORE_BOUNDS["min_lng"] <= loc.lng <= INDORE_BOUNDS["max_lng"]
             and INDORE_BOUNDS["min_lat"] <= loc.lat <= INDORE_BOUNDS["max_lat"]
         ):
-            raise ValueError("Location must be inside Indore. CivicLens X does not cover other cities.")
+            raise ValueError("Location must be inside Indore. CivicLens does not cover other cities.")
         return self
 
 

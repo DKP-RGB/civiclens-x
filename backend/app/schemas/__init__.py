@@ -1,1 +1,1 @@
-﻿"""CivicLens X backend package."""
+"""CivicLens backend package."""

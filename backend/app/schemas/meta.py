@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
+
+from pydantic import Field
 
 from app.schemas.common import CamelModel
 from app.schemas.risk import GridCellOut, LocalityOut
@@ -29,6 +31,8 @@ class ModelInfoOut(CamelModel):
     horizon_hours: int
     trained_at: str | None = None
     metrics: ModelMetricsOut
+    targets: dict[str, Any] = Field(default_factory=dict)
+    caveats: list[str] = Field(default_factory=list)
     data_sources: list[DataSourceOut]
     disclaimer: str
 

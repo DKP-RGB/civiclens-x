@@ -105,8 +105,8 @@ export function AuthorityDashboard() {
             <ProvenanceBadge kind="simulated" label="Demo scenario" />
           </>
         }
-        title="Indore risk overview"
-        description="A city-wide view of predicted waterlogging risk, open complaints and preventive work. Every number is traceable to its source layer."
+        title="Indore prediction overview"
+        description="Three trained models for road damage, waterlogging and water-contact contamination exposure, alongside open complaints and preventive work. Every number is traceable to its source layer."
         actions={
           <>
             <Link
@@ -114,7 +114,7 @@ export function AuthorityDashboard() {
               className={buttonVariants({ variant: 'outline', size: 'sm', className: 'gap-1.5' })}
             >
               <MapPinned className="h-3.5 w-3.5" />
-              Risk map
+              Prediction map
             </Link>
             <Link to="/authority/predictions" className={buttonVariants({ size: 'sm', className: 'gap-1.5' })}>
               <Crosshair className="h-3.5 w-3.5" />
@@ -192,9 +192,10 @@ export function AuthorityDashboard() {
           <Card>
             <CardHeader className="flex-row items-start justify-between gap-3 pb-3">
               <div>
-                <CardTitle className="text-base">City risk surface</CardTitle>
+                <CardTitle className="text-base">Waterlogging demonstration surface</CardTitle>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Waterlogging probability · {horizon.rain24h.toFixed(0)} mm simulated rain in 24 h
+                  Illustrative scenario · {horizon.rain24h.toFixed(0)} mm simulated rain in 24 h · trained
+                  heads are on the prediction map
                 </p>
               </div>
               <div className="flex items-center gap-1.5">
@@ -449,15 +450,15 @@ export function AuthorityDashboard() {
               <p className="mt-0.5 text-2xs text-muted-foreground">{MODEL_INFO.algorithm}</p>
               <InlineNote tone="warning" className="mt-2">
                 <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />
-                {MODEL_INFO.status}. No accuracy metrics are claimed until a trained, validated model
-                exists.
+                {MODEL_INFO.status}. Held-out metrics on the simulated split are reported on the
+                prediction map; they are not a real Indore accuracy claim.
               </InlineNote>
               <Link
-                to="/authority/predictions"
+                to="/authority/risk-map"
                 className="mt-2 inline-flex items-center gap-1 text-2xs font-medium text-primary hover:underline"
               >
                 <Building2 className="h-3 w-3" />
-                Inspect model context
+                Open the prediction map
               </Link>
             </CardContent>
           </Card>

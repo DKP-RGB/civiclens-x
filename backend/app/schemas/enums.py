@@ -12,6 +12,7 @@ IncidentCategory = Literal[
 ]
 
 RiskCategory = Literal["waterlogging", "road_deterioration"]
+PredictionTarget = Literal["waterlogging", "road_damage", "contamination"]
 RiskLevel = Literal["low", "moderate", "high", "critical"]
 
 ComplaintStatus = Literal[

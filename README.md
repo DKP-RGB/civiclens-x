@@ -1,8 +1,8 @@
-# Civic Lens
+# CivicLens
 
 **Predictive urban intelligence for Indore, Madhya Pradesh.**
 
-Civic Lens is a two-portal prototype: citizens report and follow civic issues, while
+CivicLens is a two-portal prototype: citizens report and follow civic issues, while
 authorities see a forward-looking risk surface for waterlogging and road deterioration,
 inspect why each 250 m cell scores the way it does, simulate rainfall scenarios and run a
 preventive action queue.

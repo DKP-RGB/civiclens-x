@@ -19,7 +19,7 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
-    app_name: str = "CivicLens X"
+    app_name: str = "CivicLens"
     app_env: str = "development"
     app_version: str = "0.3.0"
     api_prefix: str = "/api/v1"
@@ -39,10 +39,10 @@ class Settings(BaseSettings):
 
     # Phase 6: Gemini explanations. Blank means the rule-based fallback is used.
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     model_dir: str = str(BACKEND_DIR / "artifacts")
-    model_version: str = "0.1.0-prototype"
+    model_version: str = "0.3.0"
 
     # Phase 4: keyless public data ingestion.
     city_name: str = "Indore"
@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     ingestion_timeout_seconds: float = 120.0
     forecast_stale_hours: int = 12
     user_agent: str = (
-        "CivicLensX/0.4 (https://github.com/DKP-RGB/civiclens-x; "
+        "CivicLens/0.4 (https://github.com/DKP-RGB/civiclens-x; "
         "Indore urban intelligence prototype)"
     )
 

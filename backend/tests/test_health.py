@@ -8,7 +8,7 @@ def test_health(client):
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["app"] == "CivicLens X"
+    assert body["app"] == "CivicLens"
 
 
 def test_ready(client):

@@ -1,17 +1,17 @@
 ﻿import type { ModelInfo } from '@/types'
 
 export const MODEL_INFO: ModelInfo = {
-  name: 'Waterlogging risk - prototype scorer',
-  version: '0.1.0-prototype',
-  algorithm: 'Transparent logistic scoring (XGBoost planned for Phase 5)',
-  status: 'Frontend prototype - no trained ML model yet',
+  name: 'CivicLens incident-trained logistic models',
+  version: '0.3.0',
+  algorithm: 'L2 logistic regression (IRLS) · calibrated · waterlogging, road damage and contamination heads',
+  status: 'Trained on simulated incident labels; not validated on verified Indore outcomes',
   horizonHours: 24,
-  trainedAt: null,
+  trainedAt: '2026-12-08',
   metrics: {
-    precision: null,
-    recall: null,
-    f1: null,
-    prAuc: null,
+    precision: 0.25,
+    recall: 0.4,
+    f1: 0.3077,
+    prAuc: 0.1893,
   },
   dataSources: [
     {
@@ -30,33 +30,33 @@ export const MODEL_INFO: ModelInfo = {
       note: 'OpenStreetMap major roads and mapped waterways. Municipal stormwater drain records are not available.',
     },
     {
-      label: 'Historical incidents',
+      label: 'Training labels',
       provenance: 'simulated',
-      note: 'Synthetic incident records used to exercise the pipeline. They are not real Indore complaints.',
+      note: '316 synthetic incidents mapped to 250 m cells: waterlogging/drainage, pothole/road damage, and water-contact (drainage/garbage/waterlogging) labels. Not real complaints.',
     },
     {
-      label: 'Rainfall scenario in this view',
+      label: 'Locality susceptibility prior',
       provenance: 'simulated',
-      note: 'Demo monsoon spell (12/30/105 mm). The scorer has not been switched to live rainfall yet.',
+      note: 'Simulated locality baseline used by the demo incident generator and as one model feature.',
     },
     {
-      label: 'Rainfall observations & forecast (backend)',
+      label: 'Impervious-surface proxy',
+      provenance: 'simulated',
+      note: 'Bundled built-up proxy used as a model feature. The OSM land-use layer is available but not yet wired into the trained head.',
+    },
+    {
+      label: 'Water-quality samples',
+      provenance: 'simulated',
+      note: 'None exist. The contamination head is a weak proxy exposure screen, not a laboratory measurement.',
+    },
+    {
+      label: 'Rainfall observations & forecast',
       provenance: 'public_dataset',
-      note: 'Open-Meteo ERA5 archive and 7-day forecast for Indore, ingested by the backend CLI. Not yet used by this view.',
-    },
-    {
-      label: 'Impervious-surface proxy in this view',
-      provenance: 'simulated',
-      note: 'Built-up proxy derived from distance to centre and road density. The scorer does not consume the land-use layer yet.',
-    },
-    {
-      label: 'Land-use shares (backend)',
-      provenance: 'public_dataset',
-      note: 'OpenStreetMap landuse polygons sampled per 250 m cell into built-up, green and water shares. Ingested on demand; not yet used by this view.',
+      note: 'Open-Meteo ERA5 archive and 7-day forecast for Indore, ingested by the backend. Live rainfall is not yet a model input.',
     },
   ],
   disclaimer:
-    'Prototype only. Risk values are illustrative and must not be used for operational decisions. The Phase 5 XGBoost model will be trained, calibrated and validated on Indore-relevant data before any accuracy claim is made.',
+    'Trained models, simulated labels. The reported metrics describe a seeded 70/15/15 split of simulated incidents, not real Indore outcomes. Probabilities are calibrated to the simulated prevalence; risk levels are relative bands within the 1,887 cells. The contamination head is a weak proxy screen. Do not use for operational warnings.',
 }
 
 export const MODEL_METRIC_ROWS = [

@@ -1,4 +1,4 @@
-"""CivicLens X FastAPI application.
+"""CivicLens FastAPI application.
 
 Phase 4 scope: complaint persistence, risk scoring parity with the frontend,
 dataset metadata, and provenance-tracked ingestion of real public weather and
@@ -19,7 +19,18 @@ from fastapi.staticfiles import StaticFiles
 from app.core.config import get_settings
 from app.database.seed import seed_if_empty
 from app.database.session import SessionLocal, create_all
-from app.routers import city, complaints, health, ingestion, live, meta, risk, weather
+from app.routers import (
+    assistant,
+    city,
+    complaints,
+    health,
+    ingestion,
+    live,
+    meta,
+    predictions,
+    risk,
+    weather,
+)
 
 logger = logging.getLogger("civiclens")
 
@@ -35,18 +46,20 @@ async def lifespan(_: FastAPI):
         if created:
             logger.info("Seeded %s demo complaints", created)
     settings.upload_path.mkdir(parents=True, exist_ok=True)
-    logger.info("CivicLens X API ready (%s)", settings.app_env)
+    logger.info("CivicLens API ready (%s)", settings.app_env)
     yield
 
 
 settings.upload_path.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(
-    title="CivicLens X API",
+    title="CivicLens API",
     version=settings.app_version,
     description=(
-        "Predictive urban intelligence for Indore. Risk scores are illustrative "
-        "prototype output, not a trained model. See /api/v1/meta for provenance."
+        "Trained prediction models for road damage, waterlogging and water-contact "
+        "contamination exposure in Indore, plus map surfaces and grounded "
+        "explanations. Labels are simulated; see /api/v1/meta and "
+        "/api/v1/predictions/models for the model card."
     ),
     lifespan=lifespan,
 )
@@ -67,6 +80,8 @@ app.include_router(ingestion.router, prefix=settings.api_prefix)
 app.include_router(live.router, prefix=settings.api_prefix)
 app.include_router(city.router, prefix=settings.api_prefix)
 app.include_router(meta.router, prefix=settings.api_prefix)
+app.include_router(predictions.router, prefix=settings.api_prefix)
+app.include_router(assistant.router, prefix=settings.api_prefix)
 
 app.mount("/uploads", StaticFiles(directory=str(settings.upload_path)), name="uploads")
 

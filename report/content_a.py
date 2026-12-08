@@ -2,22 +2,26 @@
 """Report content: abstract and Chapters 1-3."""
 
 ABSTRACT = (
-    "Civic Lens is a predictive urban intelligence platform built exclusively for Indore, Madhya "
+    "CivicLens is a predictive urban intelligence platform built exclusively for Indore, Madhya "
     "Pradesh. Indian cities generate a large volume of civic data, yet complaints about waterlogging, "
     "potholes and blocked drains are usually handled one at a time and only after damage has occurred. "
     "Citizens cannot see what may happen next, and officials cannot easily compare a complaint with the "
-    "terrain, drainage and rainfall around it. Civic Lens connects these fragments in one working system. "
+    "terrain, drainage and rainfall around it. CivicLens connects these fragments in one working system. "
     "A 250 m grid of 1,887 cells is built over the Indore boundary and enriched with open land-use data "
-    "from OpenStreetMap, elevation from the Copernicus DEM and live rainfall from Open-Meteo. A "
-    "deterministic terrain-wetness screening model, hydro-screening-0.2, combines D8 flow accumulation, "
-    "the Topographic Wetness Index, built-up share and a rainfall factor to produce a 0-1 susceptibility "
-    "index for every cell. Two role-based portals sit on top: a citizen portal for reporting issues with "
-    "photos and map points and for tracking them, and an authority portal with an intelligence dashboard, "
-    "future risk map, prediction explorer, what-if rainfall simulator, preventive action centre and "
-    "complaint management. The system is implemented with React, TypeScript, MapLibre and FastAPI over "
-    "SQLite. It runs on free, keyless services and labels every number as verified, derived, simulated or "
-    "modelled. All 36 backend tests pass. The index screens locations for investigation; it is not a "
-    "trained or validated flood predictor, and this report states that limitation openly."
+    "from OpenStreetMap, elevation from the Copernicus DEM and live rainfall from Open-Meteo. Three "
+    "supervised prediction heads - waterlogging, road damage and water-contact contamination exposure - "
+    "are trained on 316 simulated incident records with a stratified 70/15/15 split, standardised L2 "
+    "logistic regression, balanced class weights and an intercept prior correction. Held-out ROC-AUC is "
+    "0.655 for waterlogging, 0.614 for road damage and 0.641 for the weak-proxy contamination head; every "
+    "figure describes the simulated dataset only. A deterministic terrain-wetness screen, "
+    "hydro-screening-0.2, remains as a second, uncalibrated artefact. Two role-based portals sit on top: a "
+    "citizen portal for reporting issues with photos and map points and for tracking them, and an "
+    "authority portal whose prediction map switches between the three heads, toggles roads and waterlines, "
+    "and asks Gemini to explain a selected cell using only the computed model facts. The system is "
+    "implemented with React, TypeScript, MapLibre and FastAPI over SQLite. It runs on free, keyless "
+    "services apart from Gemini and labels every number as verified, derived, simulated or modelled. All "
+    "44 backend tests pass. The models rank cells for inspection; they are not validated flood or pavement "
+    "forecasts, and this report states that limitation openly."
 )
 
 BLOCKS_A = [
@@ -54,7 +58,7 @@ BLOCKS_A = [
      "This project defines predictive urban intelligence as the combination of four things: a spatial "
      "unit of analysis, an evidence base attached to that unit, a transparent model that turns evidence "
      "into a forward-looking signal, and a workflow that lets people act on the signal and report back. "
-     "A map alone is not intelligence. A complaint list alone is not intelligence. Civic Lens is designed "
+     "A map alone is not intelligence. A complaint list alone is not intelligence. CivicLens is designed "
      "around the loop that connects them, for one city only, with the provenance of every number made "
      "explicit."),
 
@@ -83,30 +87,31 @@ BLOCKS_A = [
      "The problem addressed by this project can therefore be stated precisely. There is no open, "
      "Indore-specific system that (a) organises terrain, land-use and rainfall evidence on a common grid, "
      "(b) produces an explainable forward-looking susceptibility signal at street scale, and (c) connects "
-     "that signal to a citizen reporting loop and an authority action loop. Civic Lens is an attempt to "
+     "that signal to a citizen reporting loop and an authority action loop. CivicLens is an attempt to "
      "build that system, and to be explicit about what its model can and cannot prove."),
 
     ("h2", "1.3 Objectives of the Integrated Skill Project"),
-    ("p", "The project has six objectives, each of which is demonstrated in the working system rather than described only on paper."),
+    ("p", "The project has seven objectives, each of which is demonstrated in the working system rather than described only on paper."),
     ("numbers", [
         "Build an Indore-only spatial frame: a 250 m grid of 1,887 cells clipped to the city, grouped into 20 localities, used by every layer of the platform.",
         "Create a provenance-first evidence base from open data: OpenStreetMap land use and waterways, Copernicus elevation, Open-Meteo rainfall, Wikimedia Commons photographs and sourced city works.",
-        "Implement a transparent susceptibility model, hydro-screening-0.2, that combines D8 flow accumulation, Topographic Wetness Index, built-up share, drainage proximity, road density and a live rainfall factor.",
+        "Train three supervised prediction heads - waterlogging, road damage and water-contact contamination exposure - and replace hand-tuned weights with coefficients estimated from the recorded incident history.",
+        "Serve the trained surfaces on a simple map that switches target, toggles roads and waterlines, and explains any cell with Gemini grounded on the computed facts.",
         "Deliver a citizen portal for viewing risk, reporting an issue with a photo and a map point, tracking complaint status and understanding locality-level risk in plain language.",
-        "Deliver an authority portal with an intelligence dashboard, future risk map, prediction explorer, infrastructure view, what-if simulator, preventive action centre and complaint management.",
-        "Verify the system with automated tests and manual browser checks, document every data source and limitation, and never present an unvalidated index as a measured accuracy.",
+        "Deliver an authority portal with the prediction map, an intelligence dashboard, a scenario explorer, infrastructure view, what-if simulator, preventive action centre and complaint management.",
+        "Verify the system with automated tests and manual browser checks, document every data source and limitation, and never present simulated-label metrics as a measured Indore accuracy.",
     ]),
     ("p",
      "Success was defined in functional terms rather than in model accuracy. The system succeeds if a new "
-     "user can open the landing page, choose a role, see a live risk map that agrees with the API, file a "
-     "complaint that appears in the authority queue with a timeline, change its status, and see that change "
-     "in the citizen view - all without a login, a paid key or a manual database edit. A second success "
-     "criterion is honesty: every screen must distinguish verified records, public datasets, simulated "
-     "data and model output."),
+     "user can open the landing page, choose a role, see a live prediction map that agrees with the API, "
+     "file a complaint that appears in the authority queue with a timeline, change its status, and see that "
+     "change in the citizen view - all without a login or a paid map key. A second success criterion is "
+     "honesty: every screen must distinguish verified records, public datasets, simulated data and model "
+     "output, and every metric must say that it describes simulated labels."),
 
     ("h2", "1.4 Scope and Limitations of the Project"),
     ("p",
-     "The scope is deliberately narrow. Civic Lens covers the Indore municipal boundary and nothing else. "
+     "The scope is deliberately narrow. CivicLens covers the Indore municipal boundary and nothing else. "
      "Any report whose map point falls outside the study boundary is rejected with a clear message. The "
      "platform addresses two related classes of urban distress - waterlogging and road or drainage "
      "defects - because they share the same spatial drivers and the same citizen audience. It provides "
@@ -114,32 +119,35 @@ BLOCKS_A = [
      "production municipal service: there is no real authentication, no integration with an official "
      "grievance database and no live sensor feed."),
     ("table",
-     "Table 1.1: Scope boundaries of Civic Lens",
+     "Table 1.1: Scope boundaries of CivicLens",
      ["Dimension", "In scope", "Out of scope"],
      [
          ["Geography", "Indore municipal boundary and its 250 m grid", "Other cities, districts or states"],
          ["Hazards", "Waterlogging, potholes, drainage, road damage, garbage", "Fire, air quality, crime, structural collapse"],
          ["Users", "Citizen and authority demo roles", "Real identity, SSO or role-based access control"],
          ["Data", "OpenStreetMap, Copernicus DEM, Open-Meteo, Wikimedia Commons", "Municipal SCADA, CCTV, IoT water-level sensors"],
-         ["Modelling", "Deterministic terrain-wetness screening index", "Trained, calibrated and validated ML prediction"],
+         ["Modelling", "Three trained logistic heads (simulated labels) plus a deterministic terrain screen", "Validated prediction of real Indore outcomes"],
          ["Deployment", "Local development, SQLite, static frontend build", "Multi-tenant cloud, high availability, disaster recovery"],
      ],
      [1.25, 2.7, 2.55]),
     ("p",
      "The limitations follow from the scope and are stated wherever the system presents a number."),
     ("bullets", [
-        "The susceptibility index has not been trained or validated. No open, verified, address-level waterlogging inventory exists for Indore, so there is no ground truth to fit or to score against. The index is a screening aid, not a probability of flooding.",
+        "The three prediction heads are trained, but their labels are simulated incident records. Held-out metrics describe a seeded 70/15/15 split of that dataset, not real Indore outcomes; no open, verified, address-level waterlogging or pavement inventory exists to fit or score against.",
+        "The contamination head has no water-quality samples at all. It is a weak proxy that treats waterlogging, drainage and garbage reports as a contamination-pressure signal and must be read as exposure screening, not a laboratory result.",
+        "Probabilities are calibrated to the simulated prevalence and risk levels are relative bands within the 1,887 cells (top 3% critical, next 12% high, next 25% moderate). They rank cells against each other; they are not absolute flood or pavement probabilities.",
         "OpenStreetMap coverage is uneven. Only 906 of 1,887 cells (48%) contain any mapped land use, and 868 (46%) contain mapped built-up area. Unmapped cells fall back to a simulated land-use proxy, and the API reports the count of measured cells with every response.",
         "The Copernicus DEM is a 30 m surface model resampled to 250 m cells. It cannot resolve a drain, a culvert or a single low-lying plot. Terrain wetness is therefore a neighbourhood indicator, not a parcel-level diagnosis.",
-        "Rainfall is taken from a gridded weather service, not from rain gauges inside Indore. A convective cell can miss the airport grid point and still flood a ward.",
+        "Rainfall is taken from a gridded weather service, not from rain gauges inside Indore. Live rainfall is displayed beside the trained surface but is not yet an input to it; the heads are static susceptibility models.",
         "Photographs returned near a complaint are real, licensed Wikimedia Commons images of Indore, but they are nearby illustrations, not a verified record of the specific defect.",
         "The demo has no authentication, stores data in a local SQLite file and does not encrypt the database. It must not be used for real personal data in its current form.",
         "The interface is English-only and optimised for a desktop browser, with responsive layouts for tablet and mobile but no native application.",
+        "Gemini is the only paid or keyed dependency. It receives a compact JSON context of computed facts, and a deterministic rule-based explanation is used whenever the key is missing or the service is unavailable.",
     ]),
 
     ("h2", "1.5 Industry / Real-World Relevance & Skill Alignment"),
     ("p",
-     "Civic Lens sits at the intersection of three growing areas of practice: urban digital governance, "
+     "CivicLens sits at the intersection of three growing areas of practice: urban digital governance, "
      "geospatial data engineering, and full-stack product development. The Smart Cities Mission and the "
      "National Urban Digital Mission have pushed Indian municipal bodies toward integrated command "
      "centres and data dashboards, but the scarce skill is not installing a dashboard. It is building a "
@@ -149,12 +157,13 @@ BLOCKS_A = [
      "The technical work maps directly to industry roles. The ingestion layer exercises API clients, "
      "caching, retries, rate limits, licensing and audit trails - the daily work of a data engineer. The "
      "grid and terrain pipeline exercises spatial joins, raster concepts, flow accumulation and "
-     "normalisation - the core of a GIS analyst's toolkit. The screening model exercises feature design, "
-     "logistic scoring, threshold selection and model cards - the honest end of applied machine learning, "
-     "where a model that cannot be validated is labelled as such. The portals exercise React component "
-     "design, state management, accessible colour, map interaction and charting - front-end engineering "
-     "with a real user journey. The test suite, linting and documentation exercise the professional habits "
-     "that separate a demo from maintainable software."),
+     "normalisation - the core of a GIS analyst's toolkit. The trained heads exercise feature design, "
+     "logistic regression, class weighting, calibration, threshold selection and model cards - the honest "
+     "end of applied machine learning, where a model fitted on simulated labels is labelled as such. The "
+     "explanation layer adds prompt grounding and deterministic fallbacks. The portals exercise React "
+     "component design, state management, accessible colour, map interaction and charting - front-end "
+     "engineering with a real user journey. The test suite, linting and documentation exercise the "
+     "professional habits that separate a demo from maintainable software."),
     ("p",
      "There is also a civic and ethical dimension. A risk map can stigmatise a neighbourhood, justify "
      "spending or be read as a promise. The project therefore treats provenance as a product feature: the "
@@ -163,15 +172,15 @@ BLOCKS_A = [
      "judgement that public-sector technology teams increasingly expect from graduates."),
     ("p",
      "Finally, the project demonstrates end-to-end ownership. One developer designed the schema, wrote the "
-     "ingestion jobs, implemented the model, built 13 routes across two portals, captured screenshots, "
-     "wrote 36 automated tests and produced this report. That breadth is the intended outcome of an "
-     "Integrated Skill Project, and it is the strongest argument for the approach taken here."),
+     "ingestion jobs, trained the three prediction heads, built 16 routes across two portals, captured "
+     "screenshots, wrote 44 automated tests and produced this report. That breadth is the intended outcome "
+     "of an Integrated Skill Project, and it is the strongest argument for the approach taken here."),
 
     ("h2", "1.6 Organization of the Report"),
     ("p",
      "Chapter 2 surveys municipal grievance systems, civic reporting platforms, flood forecasting "
      "services and urban flood susceptibility research, compares them on data needs, cost and Indore fit, "
-     "and identifies the gap that Civic Lens fills. Chapter 3 turns the problem into functional and "
+     "and identifies the gap that CivicLens fills. Chapter 3 turns the problem into functional and "
      "non-functional requirements, specifies the hardware and software stack, and tests technical, "
      "economic, operational and legal feasibility."),
     ("p",
@@ -187,7 +196,7 @@ BLOCKS_A = [
 
     ("h2", "2.1 Review of Existing Solutions / Case Studies"),
     ("p",
-     "Five families of systems are relevant to Civic Lens. Each solves part of the problem well, and each "
+     "Five families of systems are relevant to CivicLens. Each solves part of the problem well, and each "
      "leaves a specific gap when applied to street-level waterlogging in Indore."),
     ("p",
      "Municipal grievance redressal systems. Most Indian urban local bodies operate a complaint register, "
@@ -231,7 +240,7 @@ BLOCKS_A = [
      "product, and licences can dominate a municipal budget. Open data portals such as Bhuvan, maintained "
      "by ISRO, and OpenStreetMap itself provide the raw layers but not the workflow."),
     ("p",
-     "Two technical foundations deserve separate mention because Civic Lens uses them directly. The D8 "
+     "Two technical foundations deserve separate mention because CivicLens uses them directly. The D8 "
      "algorithm, published by O'Callaghan and Mark in 1984, assigns each cell to its steepest downhill "
      "neighbour and accumulates upstream area. The Topographic Wetness Index, published by Beven and "
      "Kirkby in 1979, combines upslope area with slope as ln(a / tan beta) and has become a standard "
@@ -253,7 +262,7 @@ BLOCKS_A = [
          ["Hydraulic modelling (HEC-RAS, LISFLOOD)", "Cross-sections, drains, roughness, calibration", "Yes, high fidelity", "None", "Free software, costly expertise", "Data not available openly"],
          ["Supervised susceptibility mapping", "Verified flood inventory plus conditioning factors", "Yes, if trained", "None", "Research cost", "No Indore inventory"],
          ["Commercial dashboard / digital twin", "Any layered data", "Visualisation only", "Weak", "Licence heavy", "Cost and lock-in"],
-         ["Civic Lens (this project)", "OSM, Copernicus DEM, Open-Meteo, complaints", "Screening index, not a forecast", "Yes, two portals", "Zero licence, keyless", "Built for Indore"],
+         ["CivicLens (this project)", "OSM, Copernicus DEM, Open-Meteo, simulated incident labels", "Three trained heads, calibrated and banded", "Yes, two portals", "Zero licence, Gemini key optional", "Built for Indore"],
      ],
      [1.5, 1.45, 0.95, 0.95, 0.8, 1.1],
      8.5),
@@ -278,21 +287,21 @@ BLOCKS_A = [
 
     ("h2", "2.4 Justification for the Proposed System"),
     ("p",
-     "Civic Lens responds to each gap with a deliberate design choice rather than a feature list."),
+     "CivicLens responds to each gap with a deliberate design choice rather than a feature list."),
     ("table",
      "Table 2.2: Gap-to-design mapping",
-     ["Identified gap", "Design response in Civic Lens"],
+     ["Identified gap", "Design response in CivicLens"],
      [
          ["Global or district-scale products", "A single study boundary and a 250 m grid built only for Indore, with out-of-boundary reports rejected."],
-         ["No verified labels", "A deterministic, published-method screening index labelled trained: false and validated: false, with no accuracy claim."],
-         ["Black-box models", "A logistic formula with named inputs and weights, factor-level explanations in the API and a plain-language guide page."],
+         ["No verified labels", "Three trained heads with an honest model card: metrics on a held-out split of simulated labels, calibrated to the simulated prevalence and shown as relative bands, with no real-world accuracy claim."],
+         ["Black-box models", "A transparent logistic model with named features and coefficients, factor shares in the API, a model card and a grounded Gemini explanation."],
          ["Static maps and stale data", "Live Open-Meteo rainfall drives the surface on request; a five-minute cache limits load without freezing the view."],
          ["Separate reporting and analysis", "Complaints are linked to the same grid cell and locality as the model, and appear in both portals with a shared timeline."],
          ["Licensing cost", "OpenStreetMap, Copernicus DEM, Open-Meteo, Wikimedia Commons, OpenFreeMap, MapLibre and FastAPI, all free and keyless."],
      ],
      [2.1, 4.4]),
     ("p",
-     "The justification is therefore not that Civic Lens predicts floods better than an established "
+     "The justification is therefore not that CivicLens predicts floods better than an established "
      "service. It does not claim to. The justification is that it closes a specific operational loop, at a "
      "specific scale, with data that actually exist, and with a level of transparency that lets a "
      "non-specialist decide whether to trust a number. That combination is missing from the systems "
@@ -319,14 +328,16 @@ BLOCKS_A = [
          ["FR-08", "Show a complaint detail page with a chronological event timeline.", "Both", "M"],
          ["FR-09", "Explain locality-level risk and give practical advice in plain language.", "Citizen", "S"],
          ["FR-10", "Show an authority intelligence dashboard with counts, trends and top hotspots.", "Authority", "M"],
-         ["FR-11", "Provide a future risk map that can be re-scored for a rainfall scenario.", "Authority", "M"],
-         ["FR-12", "Provide a prediction explorer filtered by locality, category and risk level.", "Authority", "S"],
+         ["FR-11", "Provide a trained prediction map that switches between waterlogging, road damage and contamination.", "Authority", "M"],
+         ["FR-12", "Provide a cell explorer filtered by locality, category and risk level.", "Authority", "S"],
          ["FR-13", "Show infrastructure context, including sourced city works and mapped construction.", "Authority", "S"],
          ["FR-14", "Provide a what-if simulator for 1 h, 3 h and 24 h rainfall.", "Authority", "M"],
          ["FR-15", "Generate a preventive action work list from the highest-risk cells and open complaints.", "Authority", "S"],
          ["FR-16", "Allow the authority to change complaint status and priority and add a note.", "Authority", "M"],
          ["FR-17", "Expose a data-health page with ingestion runs, coverage and model provenance.", "Authority", "S"],
          ["FR-18", "Expose a machine-readable metadata endpoint with model card and disclaimers.", "System", "M"],
+         ["FR-19", "Train and version three prediction heads and expose held-out metrics and caveats.", "System", "M"],
+         ["FR-20", "Explain a selected cell with a grounded LLM and a deterministic fallback.", "Both", "S"],
      ],
      [0.65, 4.1, 1.0, 0.75],
      9.5),
@@ -352,7 +363,7 @@ BLOCKS_A = [
          ["NFR-04", "Reliability", "One failing external service must not blank a page.", "Independent fetches with per-source error states."],
          ["NFR-05", "Security", "Validate all input; no secrets in the repository; no real personal data.", "Pydantic schemas, boundary checks, .gitignore, code review."],
          ["NFR-06", "Maintainability", "Typed Python and TypeScript; lint clean; modular services.", "ruff, oxlint, TypeScript build, module boundaries."],
-         ["NFR-07", "Testability", "Core model and workflow covered by automated tests.", "36 pytest tests across six files."],
+         ["NFR-07", "Testability", "Core model and workflow covered by automated tests.", "44 pytest tests across seven files."],
          ["NFR-08", "Accessibility", "Colour is never the only carrier of meaning; contrast checked manually.", "Legend labels, text statuses, focus states."],
          ["NFR-09", "Portability", "Runs on Windows, Linux or macOS with Python 3.12 and Node 20+.", "Documented setup; no OS-specific runtime dependency."],
          ["NFR-10", "Transparency", "Every model response carries a model card and provenance flags.", "API inspection and data-health page."],

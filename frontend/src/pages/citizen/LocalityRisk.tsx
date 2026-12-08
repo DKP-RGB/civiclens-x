@@ -194,7 +194,7 @@ export function LocalityRisk() {
                     Highest-risk cells
                   </CardTitle>
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    Ranked by illustrative waterlogging probability
+                    Ranked by scenario waterlogging probability
                   </p>
                 </div>
               </div>
@@ -298,7 +298,7 @@ export function LocalityRisk() {
               <RiskTrendChart data={trend} height={150} />
               <InlineNote className="mt-2">
                 <Info className="mt-0.5 h-3 w-3 shrink-0" />
-                Trend is a scenario re-scoring of the same illustrative formula, not a time-series model.
+                Trend is a scenario re-scoring, not a time-series model. The trained heads are on the authority prediction map.
               </InlineNote>
             </CardContent>
           </Card>

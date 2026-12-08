@@ -17,6 +17,8 @@ TEST_DB.unlink(missing_ok=True)
 shutil.rmtree(TEST_UPLOADS, ignore_errors=True)
 os.environ["DATABASE_URL"] = f"sqlite:///{TEST_DB.as_posix()}"
 os.environ["UPLOAD_DIR"] = str(TEST_UPLOADS)
+# Keep the test suite offline and deterministic: force the rule-based fallback.
+os.environ["GEMINI_API_KEY"] = ""
 
 
 @pytest.fixture(scope="session")

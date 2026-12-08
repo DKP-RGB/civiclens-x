@@ -41,7 +41,7 @@ function NotFound() {
         </span>
         <h1 className="mt-4 text-2xl font-semibold tracking-tight">This page is outside the map</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Civic Lens only covers Indore. The link may be old, or the page may not exist in this prototype.
+          CivicLens only covers Indore. The link may be old, or the page may not exist in this prototype.
         </p>
         <Link to="/" className={buttonVariants({ className: 'mt-5 gap-1.5' })}>
           <ArrowLeft className="h-4 w-4" />

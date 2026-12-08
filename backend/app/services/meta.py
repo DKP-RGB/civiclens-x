@@ -1,19 +1,12 @@
-"""Static metadata: model card, data provenance and disclaimers."""
+"""Static metadata: trained model card, data provenance and disclaimers."""
 
 from __future__ import annotations
 
+from typing import Any
+
 from app.core.config import get_settings
 from app.geospatial.dataset import grid_meta, localities
-
-MODEL_INFO = {
-    "name": "Waterlogging risk - prototype scorer",
-    "version": "0.1.0-prototype",
-    "algorithm": "Transparent logistic scoring (XGBoost planned for Phase 5)",
-    "status": "API prototype - no trained ML model yet",
-    "horizonHours": 24,
-    "trainedAt": None,
-    "metrics": {"precision": None, "recall": None, "f1": None, "prAuc": None},
-}
+from app.services import training
 
 DATA_SOURCES = [
     {
@@ -32,51 +25,70 @@ DATA_SOURCES = [
         "note": "OpenStreetMap major roads and mapped waterways. Municipal stormwater drain records are not available.",
     },
     {
-        "label": "Historical incidents",
+        "label": "Historical incidents (training labels)",
         "provenance": "simulated",
-        "note": "Synthetic incident records used to exercise the pipeline. They are not real Indore complaints.",
+        "note": "316 synthetic incident records are mapped to 250 m cells to form the labels. They are not real Indore complaints.",
     },
     {
         "label": "Rainfall observations & forecast",
         "provenance": "public_dataset",
-        "note": "Open-Meteo ERA5 archive and 7-day forecast for Indore, stored by the ingestion CLI. Real public data, not yet wired into the risk scorer.",
-    },
-    {
-        "label": "Risk scenario rainfall",
-        "provenance": "simulated",
-        "note": "Demo monsoon scenario (12 mm/h, 30 mm/3 h, 105 mm/24 h) still used by the illustrative scorer until the Phase 5 model switch.",
+        "note": "Open-Meteo ERA5 archive and 7-day forecast for Indore, ingested by the backend CLI.",
     },
     {
         "label": "Impervious surface (OSM landuse)",
         "provenance": "public_dataset",
-        "note": "OpenStreetMap landuse polygons sampled per 250 m cell to estimate built-up, green and water shares. Ingested on demand via the CLI.",
+        "note": "OpenStreetMap landuse polygons sampled per 250 m cell. The trained models use the bundled impervious proxy.",
     },
     {
-        "label": "Built-up proxy in the scorer",
+        "label": "Locality susceptibility prior",
         "provenance": "simulated",
-        "note": "The risk scorer still uses a distance-to-centre and road-density proxy rather than the ingested landuse shares.",
+        "note": "Simulated locality baseline used by the demo incident generator and as one model feature.",
+    },
+    {
+        "label": "Water-quality samples",
+        "provenance": "simulated",
+        "note": "None exist in the repository. The contamination head is a weak proxy screen, not a water-quality measurement.",
     },
 ]
 
 DISCLAIMERS = [
-    "Prototype only. Risk values are illustrative and must not be used for operational decisions.",
-    "No precision, recall or PR-AUC is claimed until a model is trained and validated on Indore data.",
+    "The three prediction heads are trained, but their labels are simulated incident records.",
+    "Reported metrics describe a 70/15/15 split of that simulated dataset, not real Indore outcomes.",
+    "The contamination head has no water-quality labels and must be read as exposure screening.",
+    "Trained coefficients are static susceptibility: live rainfall is not an input yet.",
     "Seeded complaints, incidents, population and asset records are simulated.",
-    "Ingested weather and landuse rows are real public data, but the risk scorer still runs on a demo rainfall scenario and a built-up proxy.",
 ]
 
 MODEL_DISCLAIMER = (
-    "Prototype only. Risk values are illustrative and must not be used for operational "
-    "decisions. The Phase 5 XGBoost model will be trained, calibrated and validated on "
-    "Indore-relevant data before any accuracy claim is made."
+    "Trained on simulated Indore incident labels. Metrics are not a claim of real "
+    "accuracy. Use the surface to rank inspections, never as an operational warning."
 )
+
+
+def _legacy_metrics(card: dict[str, Any]) -> dict[str, Any]:
+    water = card["targets"].get("waterlogging", {})
+    test = (water.get("metrics") or {}).get("test") or {}
+    return {
+        "precision": test.get("precision"),
+        "recall": test.get("recall"),
+        "f1": test.get("f1"),
+        "prAuc": test.get("prAuc"),
+    }
 
 
 def model_info() -> dict:
     settings = get_settings()
+    card = training.load_artifact()["modelCard"]
     return {
-        **MODEL_INFO,
+        "name": card["name"],
         "version": settings.model_version,
+        "algorithm": card["algorithm"],
+        "status": "Trained on simulated incident labels; not validated on verified outcomes",
+        "horizonHours": 24,
+        "trainedAt": card["trainedAt"],
+        "metrics": _legacy_metrics(card),
+        "targets": card["targets"],
+        "caveats": card["caveats"],
         "dataSources": DATA_SOURCES,
         "disclaimer": MODEL_DISCLAIMER,
     }
@@ -86,7 +98,7 @@ def meta_payload() -> dict:
     settings = get_settings()
     return {
         "app": settings.app_name,
-        "phase": "4 - public data ingestion (frontend still runs on bundled data)",
+        "phase": "5 - trained prediction models and grounded explanations",
         "city": "Indore",
         "grid": grid_meta(),
         "model": model_info(),

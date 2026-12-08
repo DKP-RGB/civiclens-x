@@ -351,8 +351,8 @@ export function ComplaintDetail() {
                   </div>
                 ) : null}
                 <InlineNote className="mt-1">
-                  Illustrative scorer, not a trained ML model. Risk is context for the authority review, not
-                  the reason the complaint was accepted.
+                  Scenario scorer, not the trained prediction model. Risk is context for the authority
+                  review, not the reason the complaint was accepted.
                 </InlineNote>
               </CardContent>
             </Card>

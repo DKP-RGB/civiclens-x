@@ -175,6 +175,99 @@ export interface CityWorks {
   sources: Array<{ name: string; url: string; license: string }>
 }
 
+export type PredictionTarget = 'waterlogging' | 'road_damage' | 'contamination'
+
+export interface PredictionFactor {
+  key: string
+  label: string
+  detail: string
+  direction: 'increases' | 'reduces'
+  contribution: number
+}
+
+export interface PredictionCell {
+  cellId: string
+  lng: number
+  lat: number
+  localityId: string
+  probability: number
+  level: 'low' | 'moderate' | 'high' | 'critical'
+  factors: PredictionFactor[]
+  uncertainty: number
+  dataCompleteness: number
+}
+
+export interface TargetMetrics {
+  rocAuc: number
+  prAuc: number
+  precision: number
+  recall: number
+  f1: number
+  brier: number
+  logLoss: number
+  threshold: number
+  n: number
+  positives: number
+}
+
+export interface PredictionTargetCard {
+  title: string
+  labelDefinition: string
+  positives: number
+  prevalence: number
+  metrics: { validation: TargetMetrics; test: TargetMetrics }
+}
+
+export interface PredictionModelCard {
+  id: string
+  name: string
+  kind: string
+  algorithm: string
+  trained: boolean
+  validated: boolean
+  trainedAt: string
+  note: string
+  caveats: string[]
+  targets: Record<PredictionTarget, PredictionTargetCard>
+}
+
+export interface PredictionSurface {
+  model: PredictionModelCard
+  target: PredictionTarget
+  title: string
+  labelDefinition: string
+  summary: {
+    meanProbability: number
+    counts: Record<'low' | 'moderate' | 'high' | 'critical', number>
+    criticalCells: number
+    highCells: number
+    totalCells: number
+    trainingPositives: number
+    prevalence: number
+  }
+  metrics: { validation: TargetMetrics; test: TargetMetrics }
+  bands: { critical: number; high: number; moderate: number }
+  coefficients: Record<string, number>
+  topCells: PredictionCell[]
+  cells: PredictionCell[]
+}
+
+export interface ExplanationResponse {
+  cellId: string
+  target: PredictionTarget
+  title: string
+  probability: number
+  level: 'low' | 'moderate' | 'high' | 'critical'
+  factors: PredictionFactor[]
+  provider: 'gemini' | 'rule_based'
+  model: string
+  text: string
+  generatedAt: string
+  error: string | null
+  cached: boolean
+  caveat: string
+}
+
 export interface SurfaceCell {
   cellId: string
   lng: number
@@ -249,6 +342,28 @@ export function fetchLiveWeather(signal?: AbortSignal) {
 
 export function fetchRiskSurface(signal?: AbortSignal) {
   return getJson<RiskSurface>('/risk/surface', signal)
+}
+
+export function fetchPredictionSurface(target: PredictionTarget, signal?: AbortSignal) {
+  const params = new URLSearchParams({ target })
+  return getJson<PredictionSurface>(`/predictions/surface?${params.toString()}`, signal)
+}
+
+export async function fetchExplanation(
+  cellId: string,
+  target: PredictionTarget,
+  signal?: AbortSignal,
+): Promise<ExplanationResponse> {
+  const response = await fetch(`${API_BASE_URL}/assistant/explain`, {
+    method: 'POST',
+    signal,
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ cellId, target }),
+  })
+  if (!response.ok) {
+    throw new ApiError(`Request failed with HTTP ${response.status}`, response.status)
+  }
+  return (await response.json()) as ExplanationResponse
 }
 
 export function fetchCityWorks(signal?: AbortSignal) {

@@ -183,8 +183,8 @@ export function CitizenDashboard() {
             <div className="mt-4 flex items-start gap-2 rounded-lg border border-border bg-muted/30 px-3 py-2 text-[10px] leading-relaxed text-muted-foreground">
               <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
               <span>
-                Risk values come from an illustrative frontend scorer, not a trained ML model. The trained
-                waterlogging model and Gemini explanations arrive in later phases.
+                This citizen view uses the illustrative scenario scorer. The trained waterlogging, road
+                damage and contamination models are on the authority prediction map.
               </span>
             </div>
           </CardContent>

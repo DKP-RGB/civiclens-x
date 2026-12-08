@@ -81,7 +81,7 @@ export function complaintSummary(complaint: Complaint, risk?: CellRisk): string 
   const context = isWater
     ? `The linked cell ${risk.cell.id} currently carries ${pct(risk.probability)} waterlogging risk for the next 24 hours.`
     : `The linked cell ${risk.cell.id} carries a road deterioration pressure index of ${Math.round(risk.probability * 100)}/100.`
-  return `${base} ${context} This summary is rule-based; Gemini narrative generation is enabled after backend integration.`
+  return `${base} ${context} This summary is rule-based; the prediction map uses Gemini for trained-model explanations.`
 }
 
 export function cityBrief(

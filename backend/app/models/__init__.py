@@ -1,4 +1,4 @@
-"""ORM models for CivicLens X."""
+"""ORM models for CivicLens."""
 
 from app.models.cell_feature import CellFeature
 from app.models.complaint import Complaint

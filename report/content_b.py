@@ -6,7 +6,7 @@ BLOCKS_B = [
 
     ("h2", "4.1 High-Level System Architecture / Block Diagram"),
     ("p",
-     "Civic Lens is a three-tier web system with a clear separation between presentation, API and data. "
+     "CivicLens is a three-tier web system with a clear separation between presentation, API and data. "
      "The frontend is a single-page React application built by Vite. It never talks to a database or an "
      "external service directly; every read and write passes through the FastAPI backend, which owns "
      "validation, provenance and caching. The backend is stateless apart from a process-local cache, so it "
@@ -17,19 +17,19 @@ BLOCKS_B = [
     ("p",
      "The presentation layer contains five surfaces: the landing page with role selection, the City Pulse "
      "page, the citizen portal, the authority portal and a shared component kit for maps, charts, cards and "
-     "empty states. The API layer exposes eight router groups under /api/v1 plus the health and root "
+     "empty states. The API layer exposes nine router groups under /api/v1 plus the health and root "
      "endpoints. The domain layer holds the logic that is worth testing in isolation: the complaint state "
-     "machine, the prototype scorer, the hydro-screening model, D8/TWI terrain analysis, the live weather "
-     "cache, the Commons client and the city works registry. The data layer combines SQLite with bundled "
-     "JSON datasets and curated assets. The external layer is called only on demand, never during "
-     "application start-up."),
+     "machine, the trained prediction heads, the hydro-screening model, D8/TWI terrain analysis, the live "
+     "weather cache, the Gemini explanation client, the Commons client and the city works registry. The "
+     "data layer combines SQLite with bundled JSON datasets, a regenerable model artefact and curated "
+     "assets. The external layer is called only on demand, never during application start-up."),
     ("p", "Five design principles shaped the architecture."),
     ("bullets", [
         "One boundary, one grid. Every feature - risk, complaints, photos, works - is expressed on the same 1,887-cell Indore grid, so layers can be joined without reconciliation.",
         "Provenance is data, not decoration. Responses carry a source and a status flag; the interface renders that flag next to the number it qualifies.",
         "Graceful degradation. Each live source fails independently. A missing weather call leaves the rest of the city page intact; an offline API leaves the landing page with a bundled fallback.",
         "No hidden compute at start-up. Network ingestion is an explicit command, not a side effect of booting the server. This keeps demos reproducible and avoids rate-limit surprises.",
-        "Deterministic before predictive. The model that ships is a documented formula with fixed weights, not an opaque artefact whose behaviour cannot be explained in a viva.",
+        "Trained, but never overclaimed. Coefficients are fitted on recorded history and shipped as a versioned artefact, yet every response states that the labels are simulated and that the model is unvalidated on real Indore outcomes.",
     ]),
 
     ("h2", "4.2 Process Flow & Control Diagrams"),
@@ -45,6 +45,23 @@ BLOCKS_B = [
      "a new nowcast and updates the cache. The screening service then loads the terrain cache, the measured "
      "land-use shares and the grid, scores all 1,887 cells, classifies each one and returns a compact JSON "
      "payload of about 376 KB. The browser colours the grid and draws the top cells as ranked markers."),
+    ("p",
+     "Prediction surface request. The authority prediction map calls GET /api/v1/predictions/surface with a "
+     "target of waterlogging, road_damage or contamination. The router loads the versioned artefact, "
+     "standardises the six cell features with the stored scaler, applies the fitted coefficients and the "
+     "calibrated intercept, and returns 1,887 scored cells together with the model card, the held-out "
+     "metrics and the relative band cut points. The artefact is trained lazily and cached to disk the first "
+     "time it is missing, so a fresh checkout needs no manual build step. The map draws the surface, and the "
+     "roads and waterlines switches toggle OpenStreetMap basemap layers by source-layer without downloading "
+     "new geometry."),
+    ("p",
+     "Explanation request. When a cell is selected, the browser posts its id and target to "
+     "/api/v1/assistant/explain. The backend assembles a compact JSON context from the computed score, the "
+     "signed coefficient contributions, the cell attributes, the label definition and the simulated-label "
+     "caveat. Gemini receives only that context, with a system instruction forbidding invented facts, and "
+     "returns two to four sentences. If the key is absent, the request fails or the service is rate-limited, "
+     "a deterministic rule-based explanation is returned with the same structure, so the panel never "
+     "breaks."),
     ("p",
      "Complaint creation. The citizen submits a title, description, category, locality, photo and map "
      "point. Pydantic validates the payload, and the service checks the point against the Indore boundary. "
@@ -91,9 +108,11 @@ BLOCKS_B = [
      ["Module", "Location", "Responsibility"],
      [
          ["Grid and dataset", "app/geospatial/dataset.py", "Loads the bundled grid, localities, incidents and complaint seeds; provides lookup maps."],
-         ["Risk service", "app/services/risk.py", "Prototype logistic scorer, thresholds, factor explanations and simulation."],
+         ["Training service", "app/services/training.py", "Features, labels, 70/15/15 split, IRLS logistic fit, calibration, bands, metrics and the versioned artefact."],
+         ["Risk service", "app/services/risk.py", "Scenario logistic scorer, thresholds, factor explanations and simulation."],
          ["Hydrology", "app/services/hydrology.py", "D8 flow direction, flow accumulation and Topographic Wetness Index over the grid."],
          ["Screening model", "app/services/susceptibility.py", "hydro-screening-0.2 score, rainfall factor, classification and model card."],
+         ["Explanation client", "app/services/gemini.py", "Grounded Gemini call, retry, error sanitisation, TTL cache and rule-based fallback."],
          ["Complaint service", "app/services/complaints.py", "Creation, boundary check, cell linkage, routing, status transitions and timeline."],
          ["Live weather", "app/services/live_weather.py", "Open-Meteo nowcast, IST handling and a five-minute TTL cache."],
          ["Media client", "app/services/commons.py", "Commons geosearch, relevance filtering, licence extraction and curated fallback."],
@@ -163,13 +182,13 @@ BLOCKS_B = [
      "interface's contract about what a number means."),
     ("p",
      "Figure 4.5 shows the landing page. It is intentionally a role chooser, not a login screen: two large "
-     "cards, a live rain badge, three statistics and a risk grid that agrees with the authority map. "
-     "Figure 4.6 shows the authority overview, where the same surface is read as a management summary "
-     "with counts, a trend chart and a ranked hotspot list."),
+     "cards, a trained waterlogging snapshot with critical and high counts, three statistics and a live "
+     "rain badge. Figure 4.6 shows the authority overview, where the live-rain scenario is read as a "
+     "management summary beside a direct link to the trained prediction map."),
     ("fig", "screenshots/01-landing.png", 4.9,
-     "Figure 4.5: Landing page with role selection, live rain badge and the Indore risk grid."),
+     "Figure 4.5: Landing page with role selection, a trained prediction snapshot and the Indore grid."),
     ("fig", "screenshots/11-authority-overview.png", 4.9,
-     "Figure 4.6: Authority intelligence dashboard reading the live risk summary."),
+     "Figure 4.6: Authority overview with the illustrative live-rain scenario, hotspot ranking and a link to the trained prediction map."),
     ("p",
      "Table 4.3 lists every user-facing route. The public routes need no role; citizen and authority "
      "routes are grouped under a shared layout with the same navigation and status badges."),
@@ -177,7 +196,7 @@ BLOCKS_B = [
      "Table 4.3: User-facing routes",
      ["Route", "Portal", "Purpose"],
      [
-         ["/", "Public", "Role selection, live rain badge, stats and a compact risk grid"],
+         ["/", "Public", "Role selection, trained prediction snapshot, rain badge and stats"],
          ["/city", "Public", "City Pulse: live weather, 24 h rain, risk ring, hotspots, works and photos"],
          ["/guide", "Public", "Two-minute explanation of the score, colours and data provenance"],
          ["/citizen", "Citizen", "Dashboard with the nearest risk, quick report and recent complaints"],
@@ -186,8 +205,8 @@ BLOCKS_B = [
          ["/citizen/complaints/:id", "Citizen", "Complaint detail and event timeline"],
          ["/citizen/risk", "Citizen", "Locality risk, drivers and practical advice"],
          ["/authority", "Authority", "Intelligence dashboard with counts, trends and top hotspots"],
-         ["/authority/risk-map", "Authority", "Future risk map with rainfall scenario controls"],
-         ["/authority/predictions", "Authority", "Prediction explorer by locality, category and level"],
+         ["/authority/risk-map", "Authority", "Trained prediction map: three targets, roads/waterlines and grounded explanation"],
+         ["/authority/predictions", "Authority", "Cell explorer by locality, category and level"],
          ["/authority/infrastructure", "Authority", "Infrastructure context, sourced works and construction"],
          ["/authority/data", "Authority", "Data health, ingestion runs and coverage"],
          ["/authority/simulator", "Authority", "What-if rainfall simulator with before/after delta"],
@@ -218,7 +237,9 @@ BLOCKS_B = [
          ["3", "Public data ingestion", "Open-Meteo archive and forecast, OSM land use, cell features, ingestion audit", "Ingestion runs, feature summary tests"],
          ["4", "Live city layer", "Live weather, risk surface, Commons photos, sourced works, City Pulse page", "Live endpoint tests, browser checks"],
          ["5", "Terrain model", "Copernicus DEM, D8/TWI hydrology, hydro-screening-0.2, model card", "Determinism and range tests"],
-         ["6", "Hardening and report", "36 tests, lint clean, screenshots, documentation, this report", "pytest, ruff, oxlint, build, PDF review"],
+         ["6", "Trained predictions", "Three logistic heads, 70/15/15 split, calibration, relative bands, model artefact, prediction API", "Metric recomputation, calibration and band tests"],
+         ["7", "Explanations and map", "Gemini-grounded cell explanations, prediction map, roads/waterlines toggles, rebrand", "Fallback tests, live Gemini check, browser walkthrough"],
+         ["8", "Hardening and report", "44 tests, lint clean, screenshots, documentation, this report", "pytest, ruff, oxlint, build, PDF review"],
      ],
      [0.6, 1.6, 2.6, 1.7],
      9),
@@ -230,13 +251,13 @@ BLOCKS_B = [
      "contains no secrets and no machine-specific state."),
     ("p",
      "Testing ran alongside development rather than at the end. A service was considered complete when its "
-     "happy path, its boundary condition and its failure mode had a test. The model was tested for "
-     "determinism and range, not for accuracy, because accuracy cannot be established without labels. The "
-     "frontend was checked by building it, linting it and driving it with headless Chrome at the same "
-     "viewport used for the report screenshots."),
+     "happy path, its boundary condition and its failure mode had a test. The prediction heads were tested "
+     "for determinism, calibration and band coverage; their accuracy is reported only on a held-out split "
+     "of simulated labels. The frontend was checked by building it, linting it and driving it with headless "
+     "Chrome at the same viewport used for the report screenshots."),
 
     ("h2", "5.2 Module-Wise Implementation Details"),
-    ("p", "The implementation is best understood as eight modules, each with a single reason to change."),
+    ("p", "The implementation is best understood as ten modules, each with a single reason to change."),
     ("table",
      "Table 5.2: Implementation modules",
      ["Module", "What it does", "Notable implementation detail"],
@@ -245,7 +266,9 @@ BLOCKS_B = [
          ["Ingestion", "Pulls Open-Meteo archive/forecast and OSM land use; records each run.", "Idempotent upserts; an empty Overpass result is treated as failure so stored data are never wiped."],
          ["Land-use features", "Samples OSM polygons into per-cell built-up, green and water shares.", "632 polygons; 906 cells with any land use; 868 with built-up; shares normalised to the cell."],
          ["Terrain model", "Builds D8 directions, accumulation and TWI from Copernicus elevation.", "Cached once per process; sinks retain upstream area; slope floored at 0.2 degrees."],
+         ["Trained predictions", "Fits waterlogging, road-damage and contamination heads on cell labels.", "Pure-Python IRLS; balanced weights; intercept prior correction; relative bands; JSON artefact."],
          ["Screening model", "Combines wetness, built-up share, drainage gap, road density and rainfall.", "Weights fixed and published; output labelled trained false, validated false."],
+         ["Explanation layer", "Turns a computed cell context into two to four sentences.", "Gemini with a strict system prompt, retry, sanitised errors, TTL cache and rule-based fallback."],
          ["Complaint workflow", "Validates, locates, routes, stores and transitions complaints.", "Boundary check, nearest-cell snap, department routing, immutable events."],
          ["Live layer", "Serves current weather, nearby photos and sourced works.", "Five-minute weather cache; Commons geosearch with licence filtering and curated fallback."],
          ["Portals", "Renders 16 routes, maps, charts and forms.", "Parallel live hooks with per-source errors; bundled fallback scorer when the API is offline."],
@@ -255,10 +278,10 @@ BLOCKS_B = [
     ("p",
      "The spatial frame is the anchor. Each cell record contains its centre coordinate, elevation, slope, "
      "an impervious proxy, road density, locality id and a history weight. The 316 simulated incidents are "
-     "clearly labelled as simulation and are used only to make the prototype scorer and the interface "
-     "demonstrable; they are never presented as observed events. The 24 seed complaints, by contrast, are "
-     "ordinary database rows created through the same service used by the citizen form, so the workflow "
-     "they exercise is the real workflow."),
+     "clearly labelled as simulation and are used both to fit the three trained heads and to make the "
+     "interface demonstrable; they are never presented as observed events. The 24 seed complaints, by "
+     "contrast, are ordinary database rows created through the same service used by the citizen form, so "
+     "the workflow they exercise is the real workflow."),
     ("p",
      "The ingestion module is intentionally conservative. Open-Meteo responses are stored exactly as "
      "reported, with missing values left NULL. Land-use polygons are fetched once and sampled locally, so "
@@ -317,6 +340,43 @@ BLOCKS_B = [
      "for face validity against known low-lying parts of the city; they were not fitted to labels. That "
      "distinction is stated in the model card returned by every response."),
     ("p",
+     "Trained prediction heads. The main purpose of the platform is now prediction rather than screening. "
+     "Three binary labels are built by snapping each of the 316 recorded incidents to its nearest 250 m "
+     "cell: waterlogging when a cell contains a waterlogging or drainage report; road damage when it "
+     "contains a pothole or road-damage report; and contamination exposure when it contains a "
+     "waterlogging, drainage or garbage report. The third label is deliberately a weak proxy, because the "
+     "repository contains no water-quality sample, laboratory result or pollution measurement. Each cell "
+     "is described by six standardised features: low-lying ground (inverse normalised elevation), flat "
+     "terrain (inverse slope), drainage gap (inverse distance to a mapped waterway), road density, built-up "
+     "surface and a locality susceptibility prior."),
+    ("p",
+     "Each head is fitted separately with L2-regularised logistic regression using iteratively reweighted "
+     "least squares, implemented in pure Python so the training step has no NumPy or scikit-learn "
+     "dependency. The split is stratified and seeded: 70% train, 15% validation and 15% test, with every "
+     "class represented in each part. Because positives are rare, training uses balanced sample weights, "
+     "which would otherwise inflate the raw scores towards 0.5. A single intercept shift then restores the "
+     "observed prevalence; the shift is monotone, so ranking metrics are unchanged while the displayed "
+     "percentages and the Brier score become meaningful. The F1-maximising threshold is selected on the "
+     "validation split and the test split is scored once at that threshold. Risk levels are not absolute "
+     "cut-offs: they are percentiles of the 1,887 calibrated scores for that head, with the top 3% "
+     "critical, the next 12% high and the next 25% moderate. The bands and the threshold are stored in the "
+     "artefact and returned with every surface so the map, the cell panel and the API cannot disagree."),
+    ("p",
+     "Honesty about labels. Training on simulated incidents is a deliberate demonstration, not a claim "
+     "that real Indore outcomes are known. The model card states that the labels are simulated, that the "
+     "sample is small, that no verified municipal inventory exists and that the contamination head has no "
+     "water-quality labels. The held-out metrics in Chapter 6 describe that simulated dataset and nothing "
+     "else. The trained heads replace hand-tuned weights, which is a genuine methodological improvement, "
+     "but they do not turn an unvalidated problem into a validated one."),
+    ("p",
+     "Grounded explanation. The explanation layer never generates a number. It receives a compact JSON "
+     "context assembled by the training service: the calibrated probability, the relative band, the signed "
+     "coefficient contributions, the cell attributes, the label definition and the simulated-label caveat. "
+     "A system instruction requires two to four sentences, the two strongest drivers and one practical next "
+     "step, and forbids invented locations, dates or certainty. The contamination prompt must mention the "
+     "weak proxy and the absence of water-quality samples. Responses are cached for an hour; a missing key, "
+     "a rate limit or a server error falls back to a deterministic template built from the same context."),
+    ("p",
      "Worked example. On a dry day (r1 = r3 = r24 = 0), the live service returns a mean index of 0.1032 "
      "across 1,887 cells, with 906 cells carrying measured built-up share. The highest cell is I0494 at "
      "0.4485, classified high, driven by a high wetness rank, dense built-up share and proximity to a "
@@ -369,6 +429,39 @@ BLOCKS_B = [
      ")\n"
      "probability = 1 / (1 + exp(-z))"),
     ("p",
+     "The trained heads share one fit that is compact enough to audit. The intercept correction is the "
+     "step that makes a weighted fit readable:"),
+    ("code",
+     "beta = fit_logistic(train_x, train_y, weights)\n"
+     "train_mean = mean(predict(beta, row) for row in train_x)\n"
+     "prevalence = positives_train / len(train_y)\n"
+     "beta[0] += log(prevalence / (1 - prevalence)) \\\n"
+     "         - log(train_mean / (1 - train_mean))\n"
+     "\n"
+     "bands = {\n"
+     "    \"critical\": quantile(all_scores, 0.97),\n"
+     "    \"high\":     quantile(all_scores, 0.85),\n"
+     "    \"moderate\": quantile(all_scores, 0.60),\n"
+     "}"),
+    ("p",
+     "The prediction router is deliberately thin: it loads the artefact, scores the grid and returns the "
+     "model card alongside the cells, so a client can never render a number without its provenance."),
+    ("code",
+     "@router.get(\"/surface\")\n"
+     "def prediction_surface(\n"
+     "    target: PredictionTarget = Query(default=\"waterlogging\"),\n"
+     ") -> dict:\n"
+     "    artifact = training.load_artifact()\n"
+     "    return training.predict_surface(artifact, target)\n"
+     "\n"
+     "@router.post(\"/explain\")\n"
+     "def explain(payload: ExplainRequest) -> dict:\n"
+     "    artifact = training.load_artifact()\n"
+     "    context = training.cell_context(artifact, payload.target, payload.cell_id)\n"
+     "    if context is None:\n"
+     "        raise HTTPException(status_code=404, detail=\"Grid cell not found\")\n"
+     "    return gemini.explain_context(context)"),
+    ("p",
      "The API exposes the model card, the input rainfall, the summary and the cell list in one response. "
      "The router below is the public surface used by every map in the product:"),
     ("code",
@@ -396,7 +489,7 @@ BLOCKS_B = [
      "URL, because the API rejects anonymous clients. Each integration has a timeout, a typed error and a "
      "fallback path."),
     ("fig", "screenshots/12-future-risk-map.png", 5.2,
-     "Figure 5.1: Future risk map with the hydro-screening surface, legend and cell selection."),
+     "Figure 5.1: Trained prediction map with target switch, roads and waterlines toggles, model card and cell selection."),
     ("p",
      "The frontend integration follows the same principle. The City Pulse hook launches four requests in "
      "parallel, aborts each after twelve seconds and records an error per source rather than a single "
@@ -428,8 +521,9 @@ BLOCKS_B = [
          ["test_ingestion.py", "4", "Ingestion runs, feature summary, stored weather"],
          ["test_live.py", "6", "Hydrology, screening model, live weather, photo filtering, city works"],
          ["test_meta.py", "4", "Metadata, localities, grid and incidents"],
+         ["test_predictions.py", "8", "Three surfaces, calibration, bands, cell context, model card and fallback explanations"],
          ["test_risk.py", "7", "Surface, summary, cell detail and simulation"],
-         ["Total", "36", "All passing; ruff reports no issues"],
+         ["Total", "44", "All passing; ruff reports no issues"],
      ],
      [1.7, 0.7, 4.1],
      9.5),
@@ -443,7 +537,7 @@ BLOCKS_B = [
      ["ID", "Area", "Scenario", "Expected result", "Status"],
      [
          ["T-01", "Health", "GET /health", "200 with status ok", "Pass"],
-         ["T-02", "Meta", "GET /api/v1/meta", "Model card present; trained and validated false", "Pass"],
+         ["T-02", "Meta", "GET /api/v1/meta", "Model card lists three targets; validated false", "Pass"],
          ["T-03", "Meta", "GET /api/v1/localities", "20 localities returned", "Pass"],
          ["T-04", "Meta", "GET /api/v1/grid", "1,887 cells with coordinates", "Pass"],
          ["T-05", "Incidents", "Filter by category waterlogging", "Only matching simulated incidents", "Pass"],
@@ -466,34 +560,40 @@ BLOCKS_B = [
          ["T-22", "Ingestion", "Read ingestion runs", "Runs ordered with status and counts", "Pass"],
          ["T-23", "Ingestion", "Feature summary", "906 cells with land use reported", "Pass"],
          ["T-24", "Weather", "Forecast staleness flag", "Stale when fetched more than 12 h ago", "Pass"],
+         ["T-25", "Predictions", "GET /predictions/surface for each target", "1,887 cells, all four bands populated, trained true", "Pass"],
+         ["T-26", "Calibration", "Compare mean probability with prevalence", "Difference below 0.05 for all three heads", "Pass"],
+         ["T-27", "Predictions", "GET /predictions/cells/I0001", "Factor shares sum to 1 within tolerance", "Pass"],
+         ["T-28", "Explanations", "POST /assistant/explain without a key", "Rule-based text with the simulated-label caveat", "Pass"],
+         ["T-29", "Explanations", "Contamination explanation", "Mentions weak proxy and water-quality absence", "Pass"],
      ],
      [0.55, 0.9, 2.0, 2.25, 0.65],
      8.5),
     ("p",
-     "Three defects were found by testing and fixed. The first was a model bug: the surface endpoint treated "
-     "every cell_features row as measured, so unmapped cells received a zero built-up share instead of the "
-     "bundled proxy. Filtering to rows with a non-zero land-use share changed the dry-day mean from 7.76% "
-     "to 10.32% and the top cell from I1740 to I0494. The second was a map visibility problem: the "
-     "basemap style could load after the risk layer and leave a blank canvas. A plain fallback background "
-     "and an explicit layer order fixed it. The third was a timezone failure on Windows, where the "
-     "virtual environment lacked the tzdata package; a fixed IST offset removed the dependency. All three "
-     "are recorded here because a report that lists only passing tests is not credible."),
+     "Three defects were found by testing and fixed. The first was a calibration defect: balanced class "
+     "weights pushed the mean probability to about 0.49 while the simulated prevalence was near 0.11, so "
+     "most of the grid appeared high-risk. An intercept prior correction restored the prevalence and "
+     "percentile bands replaced the fixed cuts; a regression test now asserts that the mean probability "
+     "tracks prevalence for all three heads. The second was a map visibility problem: the basemap style "
+     "could load after the risk layer and leave a blank canvas. A plain fallback background and an explicit "
+     "layer order fixed it. The third was a timezone failure on Windows, where the virtual environment "
+     "lacked the tzdata package; a fixed IST offset removed the dependency. All three are recorded here "
+     "because a report that lists only passing tests is not credible."),
 
     ("h2", "6.3 Output Screenshots & Working Demonstration"),
     ("p",
      "The screenshots in this section were captured from the running system on the same day as the final "
      "test run. They show the citizen journey, the authority intelligence views and the live city layer. "
-     "The data visible in them include live weather, the current risk surface, the 24 seed complaints and "
-     "the eight curated photographs; the simulated incidents are labelled as simulation wherever they "
-     "appear."),
+     "The data visible in them include live weather, the trained prediction grid, the illustrative "
+     "rainfall scenario, the 24 seed complaints and the licensed Indore photographs; simulated incidents "
+     "and simulated-label model output are labelled wherever they appear."),
     ("fig", "screenshots/02-city-weather.png", 5.2,
-     "Figure 6.1: City Pulse with live temperature, 24-hour rainfall and the current risk ring."),
+     "Figure 6.1: City Pulse with live temperature, 24-hour rainfall and the physical-model risk ring."),
     ("fig", "screenshots/07-citizen-report.png", 5.2,
      "Figure 6.2: Report form with category, locality, map point and photo upload."),
     ("fig", "screenshots/09-complaint-detail.png", 5.2,
      "Figure 6.3: Complaint detail with the shared event timeline."),
     ("fig", "screenshots/10-locality-risk.png", 5.2,
-     "Figure 6.4: Locality risk view with drivers and plain-language advice."),
+     "Figure 6.4: Locality view with the 24-hour waterlogging scenario, drivers and plain-language advice."),
     ("fig", "screenshots/16-simulator.png", 5.2,
      "Figure 6.5: What-if simulator showing the change produced by heavier rainfall."),
     ("fig", "screenshots/18-complaint-management.png", 5.2,
@@ -506,11 +606,49 @@ BLOCKS_B = [
 
     ("h2", "6.4 Performance Evaluation & Comparative Results"),
     ("p",
+     "The three trained heads were fitted on 70% of the 316 simulated incidents, calibrated to the training "
+     "prevalence, tuned on the 15% validation split and scored once on the held-out 15% test split (283 "
+     "cells). Table 6.3 reports the F1-maximising operating threshold chosen on validation and the "
+     "corresponding precision, recall and F1 on test, together with the threshold-free ROC-AUC, PR-AUC "
+     "and Brier score. Every number describes the simulated dataset; none of it is a measurement of real "
+     "Indore outcomes."),
+    ("table",
+     "Table 6.3: Held-out test results for the three trained heads",
+     ["Head", "Positives", "Prevalence", "ROC-AUC", "PR-AUC", "Precision", "Recall", "F1", "Brier", "Threshold"],
+     [
+         ["Waterlogging", "203", "10.8%", "0.655", "0.189", "0.250", "0.400", "0.308", "0.093", "0.14"],
+         ["Road damage", "91", "4.8%", "0.614", "0.081", "0.133", "0.143", "0.138", "0.047", "0.08"],
+         ["Contamination (proxy)", "211", "11.2%", "0.641", "0.219", "0.141", "0.625", "0.230", "0.097", "0.11"],
+     ],
+     [1.55, 0.62, 0.72, 0.62, 0.62, 0.58, 0.52, 0.42, 0.48, 0.62],
+     9.5),
+    ("p",
+     "The honest reading is that all three heads rank held-out cells better than chance, but the signal is "
+     "modest. Waterlogging reaches ROC-AUC 0.655 and PR-AUC 0.189 against a 10.8% base rate; road damage "
+     "is weaker at 0.614 and 0.081, which is expected when only 91 positive cells exist in the whole grid; "
+     "the contamination proxy reaches 0.641 and 0.219. PR-AUC is far below ROC-AUC in every case because "
+     "positives are rare, and the report does not hide that gap behind a single accuracy figure. Because "
+     "the contamination label is built from waterlogging, drainage and garbage reports, its higher recall "
+     "describes report co-occurrence, not water quality. The Brier scores are low partly because the events "
+     "are rare and partly because the prior correction keeps the mean probability near the observed "
+     "prevalence."),
+    ("p",
+     "Probabilities are useful for ranking but not for absolute claims. A calibrated score of 0.14 means "
+     "“about one in seven cells with these features carried a simulated waterlogging label”, not “this "
+     "street will flood this week”. The map therefore adds relative bands computed from all 1,887 scores: "
+     "the top 3% are critical, the next 12% high and the next 25% moderate, which produces 58 critical, "
+     "225 high and 469 moderate waterlogging cells. Those counts are deliberately shown next to the mean "
+     "probability so a reader cannot mistake a percentile for a forecast. The same rule is stored per head "
+     "and returned by the API, so the map, the cell panel and the report cannot drift apart."),
+    ("fig", "screenshots/12-future-risk-map.png", 5.2,
+     "Figure 6.7: Trained prediction map for waterlogging. The target switch, roads and waterlines toggles, "
+     "held-out ROC-AUC, band distribution and map all read from the same /predictions/surface response."),
+    ("p",
      "Performance was measured on the development laptop with the backend and frontend running locally. "
      "Each endpoint was called repeatedly after warm-up; the figures below are representative medians, not "
      "benchmarks. They are sufficient to show that the architecture is not the bottleneck at this scale."),
     ("table",
-     "Table 6.3: Observed API performance",
+     "Table 6.4: Observed API performance",
      ["Endpoint", "Observed time", "Payload", "Notes"],
      [
          ["GET /health", "4-40 ms", "81 B", "Cold start excluded"],
@@ -518,6 +656,11 @@ BLOCKS_B = [
          ["GET /api/v1/localities", "4 ms", "6 KB", "Static dataset"],
          ["GET /api/v1/risk/surface", "184-216 ms", "376 KB", "1,887 cells, 12 top cells"],
          ["GET /api/v1/risk/summary", "216 ms", "10 KB", "Compact dashboard payload"],
+         ["GET /api/v1/predictions/surface", "1.7 s", "1.2 MB", "1,887 cells, factors and model card"],
+         ["GET /api/v1/predictions/models", "25 ms", "5.8 KB", "Model cards for all three heads"],
+         ["GET /api/v1/predictions/cells/{id}", "28 ms", "1.4 KB", "One cell with factor shares"],
+         ["POST /api/v1/assistant/explain (Gemini)", "5.8 s cold", "1.4 KB", "External call; cached for one hour"],
+         ["POST /api/v1/assistant/explain (cached)", "27 ms", "1.4 KB", "Same cell and target"],
          ["GET /api/v1/live/weather (cold)", "1.6 s", "2 KB", "External Open-Meteo call"],
          ["GET /api/v1/live/weather (cached)", "94 ms", "2 KB", "Five-minute TTL"],
          ["GET /api/v1/media/nearby", "72 ms warm", "Small", "Commons geosearch; cold call is slower"],
@@ -528,24 +671,27 @@ BLOCKS_B = [
      9),
     ("p",
      "The risk surface is the heaviest computation and still returns in about a fifth of a second because "
-     "the terrain is cached and the per-cell arithmetic is trivial. The 376 KB payload is the largest "
-     "response; it is acceptable on a local network but would be compressed or paginated in production. "
-     "The cold weather call is dominated by the external service, which is exactly why the five-minute "
-     "cache exists. A failed external call degrades one card, not the page."),
+     "the terrain is cached and the per-cell arithmetic is trivial. The prediction surface is larger (1.2 "
+     "MB) and slower (1.7 s) because it returns per-cell factor shares as well as probabilities; gzip "
+     "reduces it to roughly an eighth of that size, and a production build would omit the factor payload "
+     "from the list view and fetch it per cell. The cold weather call and the cold Gemini explanation are "
+     "dominated by the external service, which is exactly why both have caches. A failed external call "
+     "degrades one card, not the page: Commons falls back to curated photos, Open-Meteo to stored weather, "
+     "and Gemini to a deterministic explanation."),
     ("p",
-     "Table 6.4 compares Civic Lens with the alternatives from Chapter 2 on the dimensions that determine "
+     "Table 6.5 compares CivicLens with the alternatives from Chapter 2 on the dimensions that determine "
      "whether a ward officer could actually use it. The comparison is qualitative; it is not an accuracy "
      "benchmark, because no common labelled dataset exists."),
     ("table",
-     "Table 6.4: Qualitative comparison of deployed options",
-     ["Criterion", "Municipal portal", "Flood Hub / hydraulic", "Civic Lens"],
+     "Table 6.5: Qualitative comparison of deployed options",
+     ["Criterion", "Municipal portal", "Flood Hub / hydraulic", "CivicLens"],
      [
          ["Spatial resolution", "Point of complaint", "River reach or basin", "250 m cell and locality"],
-         ["Forward-looking signal", "None", "Yes, calibrated", "Screening index, uncalibrated"],
-         ["Explanation", "Status labels", "Expert model output", "Named factors and weights"],
+         ["Forward-looking signal", "None", "Yes, calibrated", "Three trained heads, calibrated to simulated prevalence"],
+         ["Explanation", "Status labels", "Expert model output", "Named model drivers plus a grounded Gemini explanation"],
          ["Citizen loop", "Status only", "None", "Report, track and read guidance"],
          ["Authority action loop", "Manual register", "Separate systems", "Work list, simulator and queue"],
-         ["Data requirement", "Complaint record", "Gauges, cross-sections, calibration", "Open DEM, OSM, live rainfall"],
+         ["Data requirement", "Complaint record", "Gauges, cross-sections, calibration", "Open DEM, OSM and simulated incident labels"],
          ["Licence cost", "Existing", "Service or software cost", "Zero"],
          ["Indore fit", "High for transactions", "Low at street scale", "Built for Indore"],
      ],
@@ -555,12 +701,16 @@ BLOCKS_B = [
      "The results support three conclusions. Functionally, the two portals close the loop: a report becomes "
      "a queue item, a queue action becomes a citizen-visible event, and both reference the same cell. "
      "Operationally, the system runs on free services and a laptop, with graceful failure and visible "
-     "provenance. Analytically, the surface is stable and explainable, but it is not validated. The mean "
-     "dry-day index of 10.32% and the top cell at 44.85% are reproducible outputs of a fixed formula, not "
-     "measurements of flood probability."),
+     "provenance. Analytically, the trained heads provide a reproducible, calibrated ranking of the grid: "
+     "the same artefact and the same six features always produce the same 1,887 scores, and the same bands "
+     "always produce the same four counts. What the results do not provide is evidence about real Indore. "
+     "The ROC-AUC values of 0.614 to 0.655 describe a seeded split of simulated labels and are reported as "
+     "such."),
     ("p",
-     "What testing does not prove is as important as what it does. It does not prove predictive accuracy, "
-     "because there are no verified Indore waterlogging labels. It does not prove production scalability, "
+     "What testing does not prove is as important as what it does. It does not prove accuracy on real "
+     "Indore outcomes, because every training label is simulated. It does not prove that the label rules "
+     "capture the underlying hazard: a waterlogging report is not a depth measurement, and the "
+     "contamination head has no water-quality sample at all. It does not prove production scalability, "
      "because SQLite and a single process are demonstration choices. It does not prove accessibility "
      "conformance, because the checks were manual. It does not prove the correctness of OpenStreetMap, "
      "Copernicus or Open-Meteo data. These limits are stated in the README, the model card and this report "
@@ -568,36 +718,41 @@ BLOCKS_B = [
 
     ("h2", "6.5 Threats to Validity"),
     ("p",
-     "Conclusion validity. Every quantitative claim in this report is bounded by the absence of verified "
-     "labels. The dry-day mean of 10.32% and the top cell at 44.85% are reproducible for a fixed formula "
-     "and fixed inputs, but they are not estimates of observed flood frequency. A statement such as "
-     "\"cell I0494 floods once in three years\" would be unsupported by this work."),
+     "Conclusion validity. Every quantitative claim about model quality is bounded by the absence of "
+     "verified labels. The ROC-AUC, PR-AUC, F1 and Brier figures in Table 6.3 are computed on a held-out "
+     "split of simulated incidents, and the test split contains only 283 cells (30, 14 and 32 positives "
+     "for the three heads). A single different random seed could move those numbers by several points. "
+     "The report therefore treats them as a demonstration that the pipeline learns and calibrates, not as "
+     "estimates of real-world skill."),
     ("p",
-     "Construct validity. The index measures terrain wetness, built-up share, drainage proximity, road "
-     "density and rainfall. These are accepted conditioning factors in the flood-susceptibility "
-     "literature, but they remain proxies. A blocked storm drain, a missing outfall or a silted culvert "
-     "can pond water on ground the index calls safe, and a well-drained low-lying street may never flood. "
-     "The model therefore measures exposure to the conditions that produce waterlogging, not waterlogging "
-     "itself."),
+     "Construct validity. The labels are incident categories snapped to a 250 m cell: a waterlogging or "
+     "drainage report for the waterlogging head, a pothole or road-damage report for road damage, and "
+     "waterlogging, drainage or garbage for the contamination proxy. None of these is a physical "
+     "measurement. A report can be missing, duplicated or mis-categorised; a flooded street may never be "
+     "reported; and garbage next to a drain is not a water-quality test. The contamination head is "
+     "therefore an exposure screen built on report co-occurrence, and the report says so wherever the "
+     "number appears."),
     ("p",
      "Internal validity. Land-use shares come from OpenStreetMap, whose completeness varies across the "
      "city. Only 906 of 1,887 cells carry any mapped land use, so a cell without a polygon is scored with "
-     "a proxy rather than a measured value; every response therefore reports the measured-cell count. "
-     "The terrain input is a 30 m DEM resampled to 250 m, which smooths drains and small depressions. "
-     "Rainfall comes from a gridded service rather than an Indore gauge, so a convective cell can be "
-     "missed entirely."),
+     "a proxy rather than a measured value; every response therefore reports the measured-cell count. The "
+     "terrain input is a 30 m DEM resampled to 250 m, which smooths drains and small depressions. The "
+     "training split is stratified and seeded, but the sample is small and the six features are "
+     "deliberately simple. Live rainfall is displayed beside the prediction map but is not an input to "
+     "the coefficients, so the heads describe static susceptibility, not a forecast for a particular "
+     "storm."),
     ("p",
-     "External validity. The study covers one city and one monsoon climate. The pipeline would transfer "
-     "to another Indian city through a different boundary and data adapter, but the weights would not. "
-     "They reflect published screening practice adjusted for this terrain, not a calibrated model, and "
-     "should be re-examined before use elsewhere."),
+     "External validity. The study covers one city and one simulated incident history. The pipeline would "
+     "transfer to another Indian city through a different boundary and data adapter, and the training "
+     "command would run unchanged, but the coefficients and relative bands would not transfer. They "
+     "reflect this grid and this label construction, and must be refitted before use elsewhere."),
     ("p",
      "Reliability of the evidence base. The automated suite proves that the code behaves as specified, "
-     "not that the specification is right. The complaint workflow, the API contracts and the model's "
-     "determinism are tested; the choice of weights is a judgement recorded in the model card. Where "
-     "judgement is involved, the report states the reasoning rather than presenting the number as a "
-     "measurement."),
+     "not that the specification is right. It checks determinism, calibration to the training prevalence, "
+     "band coverage and the shape of the API response; it does not check accuracy against the world. The "
+     "choice of label rules is a judgement recorded in the model card, and the report states the reasoning "
+     "rather than presenting the resulting metric as a measurement."),
     ("p",
-     "These threats do not invalidate a screening tool whose purpose is to rank locations for inspection. "
-     "They define the boundary of its claims and set the agenda for the work described in Chapter 7."),
+     "These threats do not invalidate a ranking tool whose purpose is to prioritise inspection. They "
+     "define the boundary of its claims and set the agenda for the work described in Chapter 7."),
 ]

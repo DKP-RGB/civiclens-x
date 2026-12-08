@@ -45,12 +45,12 @@ const GLOSSARY = [
     text: 'Indore is divided into 1,887 squares of about 250 m. Predictions and complaints are linked to the same squares so they can be compared.',
   },
   {
-    term: 'Waterlogging risk',
-    text: 'An illustrative 0–100% score for the chance that a cell sees standing water within the selected horizon. It is a screening aid, not a forecast guarantee.',
+    term: 'Prediction score',
+    text: 'A 0–100% score from a trained logistic model for waterlogging, road damage or water-contact contamination exposure. It ranks cells for inspection; it is not a forecast guarantee.',
   },
   {
-    term: 'Risk drivers',
-    text: 'The factors that push a cell’s score up or down: rainfall, low elevation, flat slope, drainage distance, built-up surface, road density and past reports.',
+    term: 'Model drivers',
+    text: 'The standardised inputs that push a cell’s trained score up or down: low elevation, flat slope, drainage distance, road density, built-up surface and a locality prior. Gemini explains them in plain language.',
   },
   {
     term: 'Uncertainty',
@@ -69,19 +69,19 @@ const GLOSSARY = [
 const FAQ = [
   {
     q: 'Is this live?',
-    a: 'No. The backend now ingests real Open-Meteo rainfall and OSM landuse, but this screen still runs on a labelled demo rainfall scenario and the illustrative scorer. Incidents and complaints are simulated; real public layers are the OSM boundary, roads, waterways, elevation, weather and landuse.',
+    a: 'The prediction map is served live by the backend and its three models are trained. But the training labels are simulated incidents, so the scores are a demonstration, not an operational forecast. Real public layers are the OSM boundary, roads, waterways and elevation; weather is live Open-Meteo.',
   },
   {
     q: 'Does it work for other cities?',
-    a: 'No. Civic Lens is built only for Indore. Locations outside the Indore study boundary are rejected.',
+    a: 'No. CivicLens is built only for Indore. Locations outside the Indore study boundary are rejected.',
   },
   {
     q: 'Is my complaint sent to the municipal corporation?',
     a: 'Not in this prototype. Complaints are stored in your browser so the full flow can be demonstrated. A backend API already exists, but the frontend is not connected to it yet.',
   },
   {
-    q: 'Why are there no accuracy numbers?',
-    a: 'Because no model has been trained and validated on Indore data yet. Precision, recall and PR-AUC stay blank until that happens. Claiming them now would be misleading.',
+    q: 'Are the accuracy numbers real?',
+    a: 'The prediction map reports held-out ROC-AUC, PR-AUC, F1 and Brier scores for a seeded 70/15/15 split. Those numbers describe simulated incident labels only. They are not a validated accuracy claim for real Indore outcomes, and the contamination head is a weak proxy screen.',
   },
   {
     q: 'Why is part of the map dimmed?',
@@ -111,12 +111,12 @@ export function GuidePage() {
           2-minute guide
         </div>
         <h1 className="mt-4 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-          How to use Civic Lens
+          How to use CivicLens
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Civic Lens shows where waterlogging and road damage are most likely in Indore, and lets
-          citizens report issues that feed the same map. This page explains the score, the colours and
-          which numbers are real.
+          CivicLens predicts road damage, waterlogging and water-contact contamination exposure for
+          Indore on one map, and lets citizens report issues that feed the same grid. This page explains
+          the score, the colours and which numbers are real.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
@@ -155,10 +155,10 @@ export function GuidePage() {
               icon={ShieldCheck}
               title="I plan or maintain the city"
               points={[
-                'See tomorrow’s hotspots on the risk map',
-                'Inspect the drivers behind a cell score',
+                'Switch between road, waterlogging and contamination surfaces',
+                'Toggle roads and waterlines and inspect a cell',
+                'Read a Gemini explanation grounded on model facts',
                 'Simulate rain and queue preventive work',
-                'Check which real public data has been ingested',
               ]}
               to="/authority"
               cta="Go to authority console"
@@ -170,7 +170,7 @@ export function GuidePage() {
           icon={Activity}
           eyebrow="The score"
           title="What the risk percentage means"
-          description="The score runs from 0% to 100% for a 250 m cell. It is a transparent prototype rule, not a trained model or an official warning."
+          description="The score runs from 0% to 100% for a 250 m cell. It comes from a trained logistic model on simulated incident labels, not an official warning."
         >
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {RISK_ORDER.map((level) => {
@@ -304,7 +304,7 @@ export function GuidePage() {
         </div>
 
         <p className="mt-6 text-center text-[10px] leading-relaxed text-muted-foreground">
-          Civic Lens · Indore Urban Intelligence · Prototype, not an operational warning system.
+          CivicLens · Indore Urban Intelligence · Prototype, not an operational warning system.
         </p>
       </main>
     </div>

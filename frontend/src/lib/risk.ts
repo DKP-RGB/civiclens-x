@@ -16,10 +16,9 @@ import { riskLevelFromProbability } from '@/lib/status'
 // ---------------------------------------------------------------------------
 // Illustrative frontend risk scoring.
 //
-// This is NOT the Phase 5 XGBoost model. It is a transparent, deterministic
-// scoring rule that uses real terrain/road/drainage features and simulated
-// incident history so the Phase 2 interface behaves like the final product.
-// The Phase 5 model replaces this module behind the same CellRisk shape.
+// This is the scenario scorer used by the citizen/simulator screens. It is not
+// the trained prediction API: that lives in backend/app/services/training.py and
+// is surfaced through /predictions/surface on the authority prediction map.
 // ---------------------------------------------------------------------------
 
 export interface RiskInputs {

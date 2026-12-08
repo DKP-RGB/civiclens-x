@@ -140,7 +140,7 @@ export function CitizenReport() {
       if (result.distanceMeters > 2000) {
         toast({
           title: 'Outside the supported area',
-          description: 'Civic Lens currently accepts reports inside the Indore City study boundary only.',
+          description: 'CivicLens currently accepts reports inside the Indore City study boundary only.',
           variant: 'error',
         })
         return
@@ -650,7 +650,8 @@ export function CitizenReport() {
                   <span className="text-xs font-medium">{cellRisk.cell.elevation.toFixed(0)} m</span>
                 </div>
                 <p className="pt-1 text-[10px] leading-relaxed text-muted-foreground">
-                  Illustrative scorer, not a trained model. The pin location is stored with the complaint.
+                  Scenario scorer. The trained prediction models are on the authority prediction map. The
+                  pin location is stored with the complaint.
                 </p>
               </CardContent>
             </Card>

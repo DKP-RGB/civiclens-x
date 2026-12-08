@@ -51,8 +51,8 @@ const SECTIONS: Array<{ label: string; items: NavItem[] }> = [
     items: [
       { to: '/authority', label: 'Overview', icon: LayoutDashboard, end: true },
       { to: '/city', label: 'Live city pulse', icon: Activity },
-      { to: '/authority/risk-map', label: 'Future risk map', icon: Map },
-      { to: '/authority/predictions', label: 'Prediction explorer', icon: Crosshair },
+      { to: '/authority/risk-map', label: 'Prediction map', icon: Map },
+      { to: '/authority/predictions', label: 'Cell explorer', icon: Crosshair },
     ],
   },
   {
@@ -170,7 +170,7 @@ export function AuthorityLayout() {
             <div className="mb-2 flex items-start gap-2 rounded-md bg-muted/40 px-2.5 py-2">
               <Database className="mt-0.5 h-3 w-3 shrink-0 text-muted-foreground" />
               <p className="text-[10px] leading-relaxed text-muted-foreground">
-                OSM · Copernicus DEM · Open-Meteo. Simulated incident and weather layers are labelled.
+                OSM · Copernicus DEM · Open-Meteo. Trained on simulated incident labels; provenance is labelled.
               </p>
             </div>
             <div className="flex items-center gap-1">
@@ -217,7 +217,7 @@ export function AuthorityLayout() {
               <div className="flex items-center gap-2">
                 <span className="hidden items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[10px] text-muted-foreground md:inline-flex">
                   <CloudRain className="h-3 w-3 text-primary" />
-                  Simulated forecast scenario
+                  Trained prediction models
                 </span>
                 <span className="hidden text-[10px] text-muted-foreground sm:inline">{dateLabel}</span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-[10px] font-medium text-primary">
@@ -243,13 +243,13 @@ export function AuthorityLayout() {
                 steps={[
                   {
                     icon: Map,
-                    title: 'See tomorrow’s hotspots',
-                    text: 'Open the future risk map to see the city-wide surface and top cells.',
+                    title: 'See the prediction surface',
+                    text: 'Open the prediction map to switch between waterlogging, road damage and contamination.',
                   },
                   {
                     icon: Crosshair,
                     title: 'Inspect the drivers',
-                    text: 'Click any cell to see rainfall, terrain, drainage and history factors.',
+                    text: 'Click any cell to see its model score, drivers and a grounded explanation.',
                   },
                   {
                     icon: SlidersHorizontal,
@@ -266,8 +266,9 @@ export function AuthorityLayout() {
 
           <footer className="border-t border-border px-4 py-4 lg:px-6">
             <p className="text-[10px] leading-relaxed text-muted-foreground">
-              Prototype decision-support interface. Risk scores are illustrative and must not be used for
-              operational warnings. Data provenance is shown on every screen.
+              Prototype decision-support interface. The prediction map uses trained models on simulated
+              labels; scenario scores elsewhere are illustrative. Not for operational warnings. Data
+              provenance is shown on every screen.
             </p>
           </footer>
         </div>
@@ -293,7 +294,7 @@ export function AuthorityLayout() {
               className="flex items-center gap-2 rounded-md px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
             >
               <BookOpen className="h-4 w-4" />
-              How to use Civic Lens
+              How to use CivicLens
             </Link>
             <Link
               to="/"

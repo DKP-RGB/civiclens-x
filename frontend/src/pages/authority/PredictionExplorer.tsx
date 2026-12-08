@@ -88,11 +88,11 @@ export function PredictionExplorer() {
               <Crosshair className="h-3 w-3 text-primary" />
               Prediction explorer
             </span>
-            <ProvenanceBadge kind="model_output" label="Illustrative scorer" />
+            <ProvenanceBadge kind="model_output" label="Scenario explorer" />
           </>
         }
         title="Why is this cell at risk?"
-        description="Inspect a single 250 m cell: its score, the drivers behind it, the uncertainty band and the recommended next step. This is the same context a future Gemini explanation will receive."
+        description="Inspect a single 250 m cell in the demo scenario: its score, drivers, uncertainty band and recommended next step. The trained three-head surface and Gemini explanations live on the prediction map."
         actions={
           <Select
             value={category}
@@ -285,8 +285,8 @@ export function PredictionExplorer() {
                       </p>
                       <InlineNote className="mt-2" tone="info">
                         <Info className="mt-0.5 h-3 w-3 shrink-0" />
-                        Rule-based narrative for now. Gemini will generate this text from the same
-                        structured context after the backend is connected.
+                        This page keeps the deterministic scenario narrative. The prediction map calls
+                        Gemini with the trained model's structured cell facts.
                       </InlineNote>
                     </CardContent>
                   </Card>
@@ -373,18 +373,20 @@ export function PredictionExplorer() {
               </div>
               <div className="flex items-center justify-between gap-2 text-2xs">
                 <span className="text-muted-foreground">Trained</span>
-                <span className="font-medium text-amber-600">Not yet</span>
+                <span className="font-medium text-emerald-600">Yes · simulated labels</span>
               </div>
               <div className="space-y-1 border-t border-border pt-2">
-                <p className="text-2xs font-medium">Reported metrics</p>
+                <p className="text-2xs font-medium">Waterlogging test metrics</p>
                 {MODEL_METRIC_ROWS.map((row) => (
                   <div key={row.key} className="flex items-center justify-between gap-2 text-2xs">
                     <span className="text-muted-foreground">{row.label}</span>
-                    <span className="font-medium text-muted-foreground">Not available</span>
+                    <span className="num font-medium">
+                      {MODEL_INFO.metrics[row.key]?.toFixed(3) ?? '—'}
+                    </span>
                   </div>
                 ))}
                 <p className="pt-1 text-[10px] leading-relaxed text-muted-foreground">
-                  No precision, recall or PR-AUC is claimed before a trained and validated model exists.
+                  Held-out split of simulated incidents only. Not a real Indore accuracy claim.
                 </p>
               </div>
             </CardContent>

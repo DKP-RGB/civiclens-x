@@ -11,9 +11,11 @@ def test_meta_reports_grid_and_model(client):
     assert body["city"] == "Indore"
     assert body["grid"]["totalCells"] == 1887
     assert body["grid"]["cellSizeMeters"] == 250
-    assert body["model"]["trainedAt"] is None
-    # No accuracy may be claimed before a trained model exists.
-    assert all(value is None for value in body["model"]["metrics"].values())
+    assert body["model"]["trainedAt"]
+    assert set(body["model"]["targets"]) == {"waterlogging", "road_damage", "contamination"}
+    # Metrics are reported, but only for the simulated label split.
+    assert body["model"]["metrics"]["prAuc"] is not None
+    assert "simulated" in body["model"]["disclaimer"].lower()
     assert len(body["provenance"]) >= 5
 
 

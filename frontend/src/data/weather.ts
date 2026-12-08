@@ -6,7 +6,7 @@ import { clamp } from '@/lib/utils'
 // replaces this with the Open-Meteo backend integration.
 
 export const WEATHER_SCENARIO_NOTE =
-  'Simulated monsoon spell for the Civic Lens demo. Live Open-Meteo forecast replaces this in Phase 3/9.'
+  'Simulated monsoon spell for the CivicLens demo. Live Open-Meteo forecast replaces this in Phase 3/9.'
 
 function startOfHour(date = new Date()) {
   const d = new Date(date)

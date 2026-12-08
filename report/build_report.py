@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Build the Civic Lens Integrated Skill Project report from the university template.
+"""Build the CivicLens Integrated Skill Project report from the university template.
 
 Usage:
     python report/build_report.py --out report/Civic_Lens_Project_Report.docx
@@ -29,7 +29,7 @@ from docx.shared import Inches, Pt, RGBColor  # noqa: E402
 
 BASE = Path(__file__).resolve().parent
 TEMPLATE = BASE / "Final_Integrated_Project_Report_format.docx"
-TITLE = "Civic Lens: A Predictive Urban Intelligence Platform for Indore"
+TITLE = "CivicLens: A Predictive Urban Intelligence Platform for Indore"
 
 sys.path.insert(0, str(BASE))
 from content_a import ABSTRACT, BLOCKS_A  # noqa: E402
@@ -505,11 +505,11 @@ def build(out_path: Path, pagemap: dict[str, int]):
             raise ValueError(f"Unknown block type: {kind}")
 
     props = doc.core_properties
-    props.title = "Civic Lens: A Predictive Urban Intelligence Platform for Indore"
+    props.title = "CivicLens: A Predictive Urban Intelligence Platform for Indore"
     props.subject = "Integrated Skill Project Report"
     props.author = "Student, School of Computer Science and Information Technology"
-    props.comments = "Indore-only predictive urban intelligence platform. Demonstration system; model unvalidated."
-    props.keywords = "Civic Lens; Indore; urban intelligence; waterlogging; FastAPI; React; GIS"
+    props.comments = "Indore-only predictive urban intelligence platform. Models trained on simulated labels; not validated on real Indore outcomes."
+    props.keywords = "CivicLens; Indore; urban intelligence; waterlogging; FastAPI; React; GIS"
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(out_path)
