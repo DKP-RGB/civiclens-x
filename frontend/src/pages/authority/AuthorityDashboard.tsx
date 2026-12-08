@@ -13,7 +13,6 @@ import {
   MapPinned,
   ShieldAlert,
   Waves,
-  Wrench,
 } from 'lucide-react'
 import type { CellRisk } from '@/types'
 import { PageHeader } from '@/components/layout/page-header'
@@ -44,8 +43,16 @@ import { useAppStore } from '@/store/app-store'
 import { formatNumber, pct, timeAgo } from '@/lib/utils'
 
 export function AuthorityDashboard() {
-  const { complaints, actions } = useAppStore()
+  const { complaints } = useAppStore()
   const [selectedRisk, setSelectedRisk] = React.useState<CellRisk | null>(null)
+  const [mapLayers, setMapLayers] = React.useState({
+    grid: true,
+    heatmap: true,
+    incidents: true,
+    labels: true,
+    roads: true,
+    waterlines: true,
+  })
 
   const weather = React.useMemo(() => getWeatherSnapshot(), [])
   const horizon = React.useMemo(() => getHorizonInputs(weather.hourly, '24h'), [weather])
@@ -77,7 +84,6 @@ export function AuthorityDashboard() {
   const urgentComplaints = openComplaints.filter(
     (complaint) => complaint.priority === 'urgent' || complaint.priority === 'high',
   )
-  const pendingActions = actions.filter((action) => action.status !== 'completed')
   const exposedPopulation = React.useMemo(() => {
     const cellPop = new Map<string, number>()
     for (const item of localities) {
@@ -106,7 +112,7 @@ export function AuthorityDashboard() {
           </>
         }
         title="Indore prediction overview"
-        description="Three trained models for road damage, waterlogging and water-contact contamination exposure, alongside open complaints and preventive work. Every number is traceable to its source layer."
+        description="Waterlogging risk, open complaints and city infrastructure on one screen."
         actions={
           <>
             <Link
@@ -210,7 +216,10 @@ export function AuthorityDashboard() {
                 localities={LOCALITIES}
                 theme="dark"
                 height={430}
-                layers={{ grid: true, heatmap: true, incidents: true, labels: true }}
+                layers={mapLayers}
+                onToggleLayer={(key) =>
+                  setMapLayers((current) => ({ ...current, [key]: !current[key] }))
+                }
                 onSelectCell={(cellId) => {
                   const next = risks.find((risk) => risk.cell.id === cellId)
                   if (next) setSelectedRisk(next)
@@ -408,33 +417,6 @@ export function AuthorityDashboard() {
                   <ComplaintStatusBadge status={complaint.status} />
                 </Link>
               ))}
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle>Preventive pipeline</CardTitle>
-              <p className="text-xs text-muted-foreground">
-                {pendingActions.length} actions open · rule-based queue
-              </p>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              {(['urgent', 'high', 'medium', 'low'] as const).map((priority) => {
-                const count = pendingActions.filter((action) => action.priority === priority).length
-                return (
-                  <div key={priority} className="flex items-center justify-between gap-2 text-xs">
-                    <span className="capitalize text-muted-foreground">{priority}</span>
-                    <span className="num font-medium">{count}</span>
-                  </div>
-                )
-              })}
-              <Link
-                to="/authority/actions"
-                className={buttonVariants({ variant: 'outline', size: 'sm', className: 'mt-1 w-full gap-1.5' })}
-              >
-                <Wrench className="h-3.5 w-3.5" />
-                Open action centre
-              </Link>
             </CardContent>
           </Card>
 

@@ -2,11 +2,8 @@ import * as React from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
-  BookOpen,
   ClipboardList,
   CloudRain,
-  Construction,
-  Droplets,
   MapPin,
   Radio,
   ShieldCheck,
@@ -22,7 +19,6 @@ import { useLiveWeather } from '@/lib/use-live-weather'
 import { usePredictionSurface } from '@/lib/use-prediction-surface'
 import { useRiskSurface } from '@/lib/use-risk-surface'
 import {
-  PREDICTION_TARGET_META,
   predictionCellsToRisks,
   predictionSummaryToRiskSummary,
 } from '@/lib/predictions'
@@ -42,22 +38,17 @@ const PORTALS = [
   {
     to: '/authority',
     title: 'Authority',
-    line: 'Use three trained prediction surfaces to queue prevention work.',
-    chips: ['Prediction map', 'Works queue'],
+    line: 'Explore Indore risk, complaints and infrastructure.',
+    chips: ['Prediction map', 'Complaints'],
     icon: ShieldCheck,
   },
 ]
-
-const TARGET_ICONS = {
-  waterlogging: Waves,
-  road_damage: Construction,
-  contamination: Droplets,
-} as const
 
 export function LandingPage() {
   const live = useLiveWeather()
   const surface = useRiskSurface()
   const prediction = usePredictionSurface('waterlogging')
+  const [mapLayers, setMapLayers] = React.useState({ roads: true, waterlines: true })
 
   const snapshot = React.useMemo(() => {
     const weather = getWeatherSnapshot()
@@ -155,13 +146,6 @@ export function LandingPage() {
             <Radio className="h-3.5 w-3.5" />
             Live city pulse
           </Link>
-          <Link
-            to="/guide"
-            className="hidden items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex"
-          >
-            <BookOpen className="h-3.5 w-3.5" />
-            Guide
-          </Link>
           <span className="hidden items-center gap-1.5 rounded-full border border-border bg-card/70 px-2.5 py-1 text-[10px] text-muted-foreground md:inline-flex">
             <MapPin className="h-3 w-3 text-primary" />
             Indore only
@@ -178,8 +162,7 @@ export function LandingPage() {
               <span className="text-primary">One Indore map.</span>
             </h1>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
-              Trained models for road damage, waterlogging and water contamination exposure — before
-              the complaint arrives. Switch roads and waterlines on the same map.
+              Waterlogging, road damage and water contamination risk across one Indore map.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -217,13 +200,12 @@ export function LandingPage() {
 
             <p className="mt-3 flex items-center gap-1.5 text-[10px] text-muted-foreground">
               <span className={`h-1.5 w-1.5 rounded-full ${isLive ? 'bg-emerald-400' : 'bg-amber-400'}`} />
-              {isTrainedModel
-                ? 'Trained logistic model on simulated incident labels · live weather shown separately'
-                : isLiveModel
-                  ? 'Terrain-wetness screening model with live Open-Meteo rain'
-                  : isLive
-                    ? `Rain input is live from Open-Meteo · updated ${new Date(live.data!.fetchedAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}`
-                    : 'Live model unavailable · showing the demo scenario'}
+              {isLive
+                ? `Live weather · updated ${new Date(live.data!.fetchedAt).toLocaleTimeString('en-IN', {
+                    hour: 'numeric',
+                    minute: '2-digit',
+                  })}`
+                : 'Demo weather scenario'}
             </p>
           </div>
 
@@ -236,7 +218,7 @@ export function LandingPage() {
                   </span>
                   <div>
                     <p className="text-xs font-medium">Indore prediction snapshot</p>
-                    <p className="text-[10px] text-muted-foreground">Waterlogging · trained model · 250 m grid</p>
+                    <p className="text-[10px] text-muted-foreground">Waterlogging · 250 m grid</p>
                   </div>
                 </div>
                 <span
@@ -255,10 +237,19 @@ export function LandingPage() {
                 riskCells={snapshot.risks}
                 theme="dark"
                 height={322}
-                interactive={false}
                 showLegend={false}
                 fitOnLoad
-                layers={{ grid: true, heatmap: false, incidents: false, labels: false }}
+                layers={{
+                  grid: true,
+                  heatmap: false,
+                  incidents: false,
+                  labels: false,
+                  roads: mapLayers.roads,
+                  waterlines: mapLayers.waterlines,
+                }}
+                onToggleLayer={(key) =>
+                  setMapLayers((current) => ({ ...current, [key]: !current[key] }))
+                }
                 className="rounded-xl border-border/70"
                 ariaLabel="Indore waterlogging prediction snapshot"
               />
@@ -280,13 +271,7 @@ export function LandingPage() {
             <div className="mt-2 flex items-center justify-between px-1 text-[10px] text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <CloudRain className="h-3 w-3" />
-                {isTrainedModel
-                  ? 'Simulated labels + public terrain'
-                  : isLiveModel
-                    ? 'Open-Meteo + terrain model'
-                    : isLive
-                      ? 'Open-Meteo nowcast'
-                      : 'Demo monsoon scenario'}
+                Live weather + terrain inputs
               </span>
               <Link to="/authority/risk-map" className="flex items-center gap-1 text-primary hover:underline">
                 Open prediction map
@@ -295,49 +280,6 @@ export function LandingPage() {
             </div>
           </div>
         </div>
-
-        <section className="mt-9" aria-label="Prediction targets">
-          <div className="mb-2 flex items-center justify-between gap-3">
-            <div>
-              <p className="text-2xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-                Primary purpose
-              </p>
-              <h2 className="mt-0.5 text-sm font-semibold">Three trained prediction surfaces</h2>
-            </div>
-            <Link
-              to="/authority/risk-map"
-              className="inline-flex items-center gap-1 text-2xs font-medium text-primary hover:underline"
-            >
-              Open all on one map
-              <ArrowRight className="h-3 w-3" />
-            </Link>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {(Object.keys(PREDICTION_TARGET_META) as Array<keyof typeof PREDICTION_TARGET_META>).map(
-              (target) => {
-                const meta = PREDICTION_TARGET_META[target]
-                const Icon = TARGET_ICONS[target]
-                return (
-                  <Link
-                    key={target}
-                    to="/authority/risk-map"
-                    className="group flex items-start gap-3 rounded-xl border border-border bg-card/70 p-3 transition-colors hover:border-primary/40 hover:bg-card"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-xs font-medium">{meta.label}</span>
-                      <span className="mt-0.5 block text-[10px] leading-relaxed text-muted-foreground">
-                        {meta.description}
-                      </span>
-                    </span>
-                  </Link>
-                )
-              },
-            )}
-          </div>
-        </section>
 
         <section className="mt-8 grid gap-3 md:grid-cols-2" aria-label="Choose a portal">
           {PORTALS.map((portal) => (
@@ -370,10 +312,7 @@ export function LandingPage() {
         </section>
 
         <footer className="mt-8 flex flex-col gap-1.5 border-t border-border pt-4 text-[10px] leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            Open data: OpenStreetMap · Copernicus DEM · Open-Meteo · Gemini explanations. Trained on
-            simulated incident labels; no paid map keys.
-          </p>
+          <p>Open data: OpenStreetMap · Copernicus DEM · Open-Meteo.</p>
           <p className="shrink-0">Prototype · not an operational warning system</p>
         </footer>
       </main>

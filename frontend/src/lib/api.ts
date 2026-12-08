@@ -3,9 +3,9 @@ import type { CellRisk, RiskCategory, RiskSummary } from '@/types'
 /**
  * Minimal typed client for the read-only Phase 4 endpoints.
  *
- * The Data health page and the authority overview use this; the other risk
- * screens still run on bundled data. Every call is short-lived and fails softly
- * so an offline API never blocks the rest of the demo.
+ * The authority overview uses this; the other risk screens still run on bundled
+ * data. Every call is short-lived and fails softly so an offline API never
+ * blocks the rest of the demo.
  */
 
 export const API_BASE_URL = (

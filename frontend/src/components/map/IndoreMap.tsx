@@ -2,7 +2,7 @@ import * as React from 'react'
 import * as maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import type { Feature, FeatureCollection, Point, Polygon } from 'geojson'
-import { Loader2, MapPin } from 'lucide-react'
+import { Loader2, MapPin, Route, Waves } from 'lucide-react'
 import type { CellRisk, Incident, LatLng, Locality, RiskLevel } from '@/types'
 import { RISK_LEVEL_META } from '@/lib/status'
 import { cn } from '@/lib/utils'
@@ -14,9 +14,9 @@ export interface MapLayers {
   heatmap: boolean
   incidents: boolean
   labels: boolean
-  /** Toggle the OpenStreetMap transportation layers in the basemap. */
+  /** Toggle the highlighted road lines on the map. */
   roads?: boolean
-  /** Toggle mapped water polygons and waterway lines in the basemap. */
+  /** Toggle the highlighted water and waterway lines on the map. */
   waterlines?: boolean
 }
 
@@ -44,10 +44,12 @@ export interface IndoreMapProps {
   interactive?: boolean
   focus?: { lng: number; lat: number; zoom?: number } | null
   ariaLabel?: string
+  /** Called when the on-map roads or waterlines toggle is pressed. */
+  onToggleLayer?: (key: 'roads' | 'waterlines') => void
 }
 
 const STYLE_URLS = {
-  dark: import.meta.env.VITE_MAP_STYLE_DARK || 'https://tiles.openfreemap.org/styles/dark',
+  dark: import.meta.env.VITE_MAP_STYLE_DARK || 'https://tiles.openfreemap.org/styles/fiord',
   light: import.meta.env.VITE_MAP_STYLE_LIGHT || 'https://tiles.openfreemap.org/styles/positron',
 }
 
@@ -170,6 +172,7 @@ export function IndoreMap({
   interactive = true,
   focus,
   ariaLabel = 'Indore risk map',
+  onToggleLayer,
 }: IndoreMapProps) {
   const containerRef = React.useRef<HTMLDivElement | null>(null)
   const mapRef = React.useRef<maplibregl.Map | null>(null)
@@ -221,6 +224,10 @@ export function IndoreMap({
       zoom: 12.1,
       minZoom: 9.5,
       maxZoom: 18,
+      maxBounds: [
+        [75.62, 22.54],
+        [76.03, 22.9],
+      ],
       attributionControl: false,
       dragRotate: false,
       pitchWithRotate: false,
@@ -249,6 +256,52 @@ export function IndoreMap({
       map.addSource('incidents', { type: 'geojson', data: EMPTY })
       map.addSource('localities', { type: 'geojson', data: EMPTY })
       map.addSource('selected', { type: 'geojson', data: EMPTY })
+
+      // Highlighted basemap lines. The OpenFreeMap dark styles draw roads and
+      // water in near-background colours, so these brighter overlays make the
+      // roads and waterlines readable whenever their toggle is on.
+      if (map.getSource('openmaptiles')) {
+        map.addLayer({
+          id: 'roads-highlight',
+          type: 'line',
+          source: 'openmaptiles',
+          'source-layer': 'transportation',
+          filter: [
+            'match',
+            ['get', 'class'],
+            ['motorway', 'trunk', 'primary', 'secondary', 'tertiary'],
+            true,
+            false,
+          ],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: {
+            'line-color': '#fbbf24',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.4, 13, 1.5, 18, 3.4],
+            'line-opacity': 0.85,
+          },
+        })
+        map.addLayer({
+          id: 'waterway-highlight',
+          type: 'line',
+          source: 'openmaptiles',
+          'source-layer': 'waterway',
+          filter: ['==', ['geometry-type'], 'LineString'],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: {
+            'line-color': '#38bdf8',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.6, 13, 2, 18, 4.5],
+            'line-opacity': 0.95,
+          },
+        })
+        map.addLayer({
+          id: 'water-highlight',
+          type: 'fill',
+          source: 'openmaptiles',
+          'source-layer': 'water',
+          filter: ['==', ['geometry-type'], 'Polygon'],
+          paint: { 'fill-color': '#0ea5e9', 'fill-opacity': 0.28 },
+        })
+      }
 
       map.addLayer({
         id: 'boundary-fill',
@@ -307,17 +360,17 @@ export function IndoreMap({
                   ['linear'],
                   ['get', 'risk'],
                   0,
-                  '#15803d',
+                  '#22c55e',
                   0.25,
-                  '#ca8a04',
+                  '#eab308',
                   0.5,
-                  '#ea580c',
+                  '#f97316',
                   0.7,
-                  '#dc2626',
+                  '#ef4444',
                   0.9,
-                  '#991b1b',
+                  '#b91c1c',
                 ],
-          'fill-opacity': 0.58,
+          'fill-opacity': 0.72,
         },
       })
       map.addLayer({
@@ -607,6 +660,22 @@ export function IndoreMap({
           {error}
         </div>
       ) : null}
+      {ready && onToggleLayer ? (
+        <div className="absolute left-3 top-3 z-10 flex items-center gap-1 rounded-lg border border-border bg-card/90 p-1 shadow-sm backdrop-blur">
+          <MapToggleButton
+            active={layers.roads ?? true}
+            icon={Route}
+            label="Roads"
+            onClick={() => onToggleLayer('roads')}
+          />
+          <MapToggleButton
+            active={layers.waterlines ?? true}
+            icon={Waves}
+            label="Waterlines"
+            onClick={() => onToggleLayer('waterlines')}
+          />
+        </div>
+      ) : null}
       {showLegend ? (
         <MapLegend
           colorMode={colorMode}
@@ -627,6 +696,35 @@ export function IndoreMap({
         </div>
       ) : null}
     </div>
+  )
+}
+
+function MapToggleButton({
+  active,
+  icon: Icon,
+  label,
+  onClick,
+}: {
+  active: boolean
+  icon: React.ComponentType<{ className?: string }>
+  label: string
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={cn(
+        'inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium transition-colors',
+        active
+          ? 'bg-primary/15 text-primary'
+          : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+      )}
+    >
+      <Icon className="h-3 w-3" />
+      {label}
+    </button>
   )
 }
 

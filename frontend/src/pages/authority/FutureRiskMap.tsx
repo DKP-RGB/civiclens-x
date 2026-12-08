@@ -4,7 +4,6 @@ import {
   BrainCircuit,
   Construction,
   Droplets,
-  Info,
   Layers,
   MapPinned,
   RefreshCw,
@@ -101,7 +100,6 @@ export function FutureRiskMap() {
   }, [selected, target])
 
   const summary = data?.summary
-  const testMetrics = data?.metrics.test
 
   function resetView() {
     setTarget('waterlogging')
@@ -122,8 +120,8 @@ export function FutureRiskMap() {
             <ProvenanceBadge kind="simulated" label="Training labels" />
           </>
         }
-        title="Three prediction surfaces for Indore"
-        description="Road damage, waterlogging and water-contact contamination exposure on one 250 m grid. Toggle roads and waterlines, tap a cell, and read a grounded explanation."
+        title="Indore prediction map"
+        description="Toggle roads and waterlines, then tap a cell to read its drivers."
         actions={
           <>
             <Select
@@ -160,7 +158,7 @@ export function FutureRiskMap() {
         </InlineNote>
       ) : null}
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid gap-3 sm:grid-cols-2">
         <MetricCard
           label="Mean score"
           value={summary ? pct(summary.meanProbability) : '—'}
@@ -170,16 +168,6 @@ export function FutureRiskMap() {
           label="High / critical"
           value={summary ? formatNumber(summary.highCells + summary.criticalCells) : '—'}
           hint={summary ? `${formatNumber(summary.totalCells)} cells scored` : 'Waiting for the model'}
-        />
-        <MetricCard
-          label="Training positives"
-          value={summary ? formatNumber(summary.trainingPositives) : '—'}
-          hint="Cells with a recorded simulated incident label"
-        />
-        <MetricCard
-          label="Test ROC-AUC"
-          value={testMetrics ? testMetrics.rocAuc.toFixed(3) : '—'}
-          hint="Held-out split of simulated labels only"
         />
       </div>
 
@@ -214,6 +202,9 @@ export function FutureRiskMap() {
                 layers={layers}
                 selectedCellId={selectedId ?? undefined}
                 onSelectCell={setSelectedId}
+                onToggleLayer={(key) =>
+                  setLayers((current) => ({ ...current, [key]: !(current[key] ?? true) }))
+                }
                 legendLabel={`${data?.title ?? 'Prediction'} score`}
                 ariaLabel={`${data?.title ?? 'Prediction'} map for Indore`}
               />
@@ -325,14 +316,6 @@ export function FutureRiskMap() {
               ) : null}
             </CardContent>
           </Card>
-
-          <InlineNote tone="warning">
-            <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />
-            Trained on simulated incident records. Probabilities are calibrated to that simulated
-            prevalence; Low / Moderate / High / Critical are relative bands within the 1,887 Indore
-            cells, not absolute flood or pavement probabilities. Contamination is a weak proxy screen,
-            not a water-quality measurement.
-          </InlineNote>
         </div>
       </div>
 
@@ -360,7 +343,6 @@ export function FutureRiskMap() {
           {selected && data ? (
             <PredictionPanel
               cell={selected}
-              target={target}
               title={data.title}
               explanation={explanation}
               status={explainStatus}
@@ -428,7 +410,6 @@ function PredictionCellButton({
 
 function PredictionPanel({
   cell,
-  target,
   title,
   explanation,
   status,
@@ -436,7 +417,6 @@ function PredictionPanel({
   onRetry,
 }: {
   cell: PredictionCell
-  target: PredictionTarget
   title: string
   explanation: ExplanationResponse | null
   status: 'idle' | 'loading' | 'ready' | 'error'
@@ -538,13 +518,6 @@ function PredictionPanel({
           </div>
         )}
       </div>
-
-      <InlineNote tone={target === 'contamination' ? 'warning' : 'muted'} className="mt-4">
-        <Info className="mt-0.5 h-3 w-3 shrink-0" />
-        {target === 'contamination'
-          ? 'Contamination uses a weak proxy label from waterlogging, drainage and garbage reports. No water-quality samples exist in this project; do not read this as a laboratory result.'
-          : 'Prediction from a logistic model trained on simulated incident labels. Terrain and land-use inputs are public/simulated; live rainfall is not an input to this static surface. The risk badge is a band relative to other Indore cells.'}
-      </InlineNote>
     </div>
   )
 }

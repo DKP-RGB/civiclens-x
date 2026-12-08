@@ -407,12 +407,6 @@ export function AuthorityComplaintDetail() {
 
           <div className="flex flex-col gap-2">
             <Link
-              to="/authority/actions"
-              className={buttonVariants({ variant: 'outline', size: 'sm', className: 'gap-1.5' })}
-            >
-              Open preventive actions
-            </Link>
-            <Link
               to="/authority/risk-map"
               className="inline-flex items-center justify-center gap-1.5 text-2xs font-medium text-primary hover:underline"
             >

@@ -56,14 +56,6 @@ const GLOSSARY = [
     term: 'Uncertainty',
     text: 'How much to trust a single cell score. It grows when data is incomplete or a cell has little history. A high score with high uncertainty deserves a field check.',
   },
-  {
-    term: 'What-if simulator',
-    text: 'Re-runs the same scorer with different rainfall, drainage and built-up assumptions so you can compare scenarios before a real storm.',
-  },
-  {
-    term: 'Preventive action',
-    text: 'A proposed task such as desilting a drain or inspecting a road. Actions are linked to the cells that triggered them.',
-  },
 ]
 
 const FAQ = [
@@ -157,8 +149,7 @@ export function GuidePage() {
               points={[
                 'Switch between road, waterlogging and contamination surfaces',
                 'Toggle roads and waterlines and inspect a cell',
-                'Read a Gemini explanation grounded on model facts',
-                'Simulate rain and queue preventive work',
+                'Read a grounded explanation for any cell',
               ]}
               to="/authority"
               cta="Go to authority console"

@@ -1,5 +1,4 @@
 import * as React from 'react'
-import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
   BrainCircuit,
@@ -15,7 +14,6 @@ import { PageHeader } from '@/components/layout/page-header'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input, Select } from '@/components/ui/input'
 import { InfoTip } from '@/components/ui/info-tip'
-import { buttonVariants } from '@/components/ui/button'
 import { InlineNote, ProvenanceBadge, RiskBadge } from '@/components/domain/badges'
 import { RiskGauge } from '@/components/domain/risk-gauge'
 import { FactorBars } from '@/components/domain/factor-bars'
@@ -408,14 +406,6 @@ export function PredictionExplorer() {
               ))}
             </CardContent>
           </Card>
-
-          <Link
-            to="/authority/simulator"
-            className={buttonVariants({ variant: 'outline', size: 'sm', className: 'w-full gap-1.5' })}
-          >
-            Try the what-if simulator
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
         </div>
       </div>
     </>

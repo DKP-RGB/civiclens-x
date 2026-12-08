@@ -10,9 +10,7 @@ import {
   CloudSun,
   Construction,
   Droplets,
-  ExternalLink,
   Gauge,
-  ImageIcon,
   MapPin,
   RefreshCw,
   Sun,
@@ -208,7 +206,7 @@ function Hotspot({ cell, rank }: { cell: SurfaceCell; rank: number }) {
 }
 
 export function CityPulse() {
-  const { weather, surface, works, photos, loading, errors, reload } = useCityPulse()
+  const { weather, surface, works, loading, errors, reload } = useCityPulse()
   const hotspots = surface?.topCells.slice(0, 5) ?? []
   const topLocality = hotspots[0] ? LOCALITY_NAME.get(hotspots[0].localityId) : null
   const dry = (weather?.nowcastMm.next24h ?? 0) < 0.1
@@ -227,12 +225,6 @@ export function CityPulse() {
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Link
-              to="/guide"
-              className="hidden rounded-md px-2.5 py-1.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex"
-            >
-              Guide
-            </Link>
             <Button variant="outline" size="sm" className="gap-1.5" onClick={reload} disabled={loading}>
               <RefreshCw className={cn('h-3.5 w-3.5', loading && 'animate-spin')} />
               Refresh
@@ -446,15 +438,7 @@ export function CityPulse() {
             </div>
             {sites.length === 0 ? (
               <p className="mt-1.5 text-[10px] leading-relaxed text-muted-foreground">
-                {loading ? (
-                  'Loading the mapped construction layer…'
-                ) : (
-                  <>
-                    No construction sites stored yet. Run{' '}
-                    <code className="rounded bg-muted px-1 py-0.5 font-mono">python -m app.ingestion.cli works</code>{' '}
-                    to load the live OpenStreetMap layer.
-                  </>
-                )}
+                {loading ? 'Loading the mapped construction layer…' : 'No construction sites stored yet.'}
               </p>
             ) : (
               <div className="mt-1.5 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
@@ -475,72 +459,9 @@ export function CityPulse() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border bg-card p-4 shadow-panel">
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <ImageIcon className="h-4 w-4 text-primary" />
-                {photos?.scope === 'city' ? 'Real Indore street photos' : `Real photos near ${topLocality ?? 'central Indore'}`}
-              </h2>
-              <p className="text-[10px] text-muted-foreground">
-                {photos?.scope === 'city'
-                  ? 'No relevant photos are geotagged at the top hotspot — showing licensed Indore street photos instead'
-                  : 'Licensed place photographs taken near the top hotspot, from Wikimedia Commons'}
-              </p>
-            </div>
-            {photos?.photos[0] ? (
-              <a
-                href={photos.photos[0].pageUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1 text-[10px] text-primary hover:underline"
-              >
-                View on Commons
-                <ExternalLink className="h-3 w-3" />
-              </a>
-            ) : null}
-          </div>
-
-          {photos && photos.photos.length > 0 ? (
-            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-              {photos.photos.map((photo) => (
-                <a
-                  key={photo.id}
-                  href={photo.pageUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group relative overflow-hidden rounded-lg border border-border bg-muted"
-                  title={`${photo.title} · ${photo.author} · ${photo.license}`}
-                >
-                  <img
-                    src={photo.thumbUrl}
-                    alt={photo.title}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-1.5 pb-1 pt-4 text-[8px] leading-tight text-white">
-                    <span className="block truncate">{photo.author}</span>
-                    <span className="block truncate opacity-70">{photo.license}</span>
-                  </span>
-                </a>
-              ))}
-            </div>
-          ) : (
-            <p className="mt-3 rounded-lg border border-dashed border-border px-3 py-6 text-center text-[11px] text-muted-foreground">
-              {loading ? 'Loading licensed photos…' : 'No licensed photos found near this point.'}
-            </p>
-          )}
-        </section>
-
         <footer className="flex flex-col gap-1.5 border-t border-border pt-3 text-[10px] leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            Live rain and temperature: Open-Meteo. Photos: Wikimedia Commons (licence per image).
-            Construction: OpenStreetMap contributors, ODbL. Project dates: cited sources only.
-          </p>
-          <p className="shrink-0">
-            Risk index is physically based and <span className="font-medium text-foreground">not validated</span> — no
-            verified Indore flood labels exist yet.
-          </p>
+          <p>Live weather: Open-Meteo. Construction: OpenStreetMap contributors, ODbL.</p>
+          <p className="shrink-0">Prototype · not an operational warning system</p>
         </footer>
       </main>
     </div>
